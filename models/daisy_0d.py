@@ -15,17 +15,35 @@ import numpy as np
 import pandas as pd
 
 
-def beta_growth(T):
-    """Parabolic temperature growth function beta(T) with optimum at 22.5 degC."""
-    if isinstance(T, (np.ndarray, list)):
-        return np.maximum(0.0, 1.0 - 0.003265 * ((22.5 - np.array(T)) ** 2))
+def _validate_albedo_order(alpha_b, alpha_u, alpha_w, alpha_g=None):
+    values = [alpha_b, alpha_u, alpha_w]
+    if alpha_g is not None:
+        values.append(alpha_g)
+    if not all(np.isfinite(value) and 0.0 <= value <= 1.0 for value in values):
+        raise ValueError("Daisy and ground albedos must be finite values in [0, 1]")
+    if not alpha_b < alpha_u < alpha_w:
+        raise ValueError("Albedo order must be black daisy < bare ground < white daisy")
+    if alpha_g is not None and not alpha_b < alpha_g < alpha_w:
+        raise ValueError("Albedo order must be black daisy < grey daisy < white daisy")
+
+
+def beta_growth(T, growth_function="quadratic"):
+    """Temperature growth response with an optimum at 22.5 degC."""
+    if growth_function not in ("quadratic", "hat"):
+        raise ValueError("growth_function must be 'quadratic' or 'hat'")
+
+    temperature = np.asarray(T, dtype=float)
+    if growth_function == "hat":
+        growth = np.maximum(0.0, 1.0 - np.abs(22.5 - temperature) / 17.5)
     else:
-        return max(0.0, 1.0 - 0.003265 * ((22.5 - float(T)) ** 2))
+        growth = np.maximum(0.0, 1.0 - 0.003265 * ((22.5 - temperature) ** 2))
+
+    return float(growth) if growth.ndim == 0 else growth
 
 
 def run_daisyworld(S0=917.0, L=1.0, alpha_w=0.75, alpha_b=0.25, alpha_u=0.5,
                    q=20.0, gamma=0.3, aw_init=0.01, ab_init=0.01, dt=0.1, itera=150,
-                   physics_mode="lovelock", epsilon=0.62):
+                   physics_mode="lovelock", epsilon=0.62, growth_function="quadratic"):
     """
     經典雙物種雛菊世界模擬器
     physics_mode:
@@ -35,6 +53,7 @@ def run_daisyworld(S0=917.0, L=1.0, alpha_w=0.75, alpha_b=0.25, alpha_u=0.5,
                      輻射平衡：Ts^4 = S0*L*(1-ap) / [4*sigma*(1 - epsilon/2)]
     epsilon: 灰體大氣放射率，僅在 physics_mode="grey" 時有效 (0 < epsilon <= 1)
     """
+    _validate_albedo_order(alpha_b, alpha_u, alpha_w)
     sigma = 5.670374e-8
     is_stull = (physics_mode == "stull")
     is_grey  = (physics_mode == "grey")
@@ -75,7 +94,8 @@ def run_daisyworld(S0=917.0, L=1.0, alpha_w=0.75, alpha_b=0.25, alpha_u=0.5,
             Tw = Tp_C + q * (alpha_p - alpha_w)
             Tb = Tp_C + q * (alpha_p - alpha_b)
 
-        beta_w, beta_b = beta_growth(Tw), beta_growth(Tb)
+        beta_w = beta_growth(Tw, growth_function)
+        beta_b = beta_growth(Tb, growth_function)
 
         t_list.append(step * dt)
         aw_list.append(aw)
@@ -120,7 +140,7 @@ def run_daisyworld(S0=917.0, L=1.0, alpha_w=0.75, alpha_b=0.25, alpha_u=0.5,
 
 def run_daisyworld_with_grey(S0=917.0, L=1.0, alpha_w=0.75, alpha_b=0.25, alpha_g=0.50, alpha_u=0.5,
                              q=20.0, gamma=0.3, aw_init=0.01, ab_init=0.01, ag_init=0.01, dt=0.1, itera=150,
-                             physics_mode="lovelock", epsilon=0.62):
+                             physics_mode="lovelock", epsilon=0.62, growth_function="quadratic"):
     """
     加入灰雛菊因子的三物種雛菊世界模擬器
     physics_mode:
@@ -129,6 +149,7 @@ def run_daisyworld_with_grey(S0=917.0, L=1.0, alpha_w=0.75, alpha_b=0.25, alpha_
         "grey"     — 半透明灰體大氣 (epsilon 可調，預設 0.62，S0=1368)
     epsilon: 灰體大氣放射率，僅在 physics_mode="grey" 時有效
     """
+    _validate_albedo_order(alpha_b, alpha_u, alpha_w, alpha_g)
     sigma = 5.670374e-8
     is_stull = (physics_mode == "stull")
     is_grey  = (physics_mode == "grey")
@@ -171,7 +192,9 @@ def run_daisyworld_with_grey(S0=917.0, L=1.0, alpha_w=0.75, alpha_b=0.25, alpha_
             Tb = Tp_C + q * (alpha_p - alpha_b)
             Tg = Tp_C + q * (alpha_p - alpha_g)
 
-        beta_w, beta_b, beta_g = beta_growth(Tw), beta_growth(Tb), beta_growth(Tg)
+        beta_w = beta_growth(Tw, growth_function)
+        beta_b = beta_growth(Tb, growth_function)
+        beta_g = beta_growth(Tg, growth_function)
 
         t_list.append(step * dt)
         aw_list.append(aw)
@@ -224,7 +247,7 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
                                 q=20.0, gamma=0.3, dt=0.1, itera_per_l=150,
                                 physics_mode="lovelock", epsilon=0.62,
                                 aw_init=0.01, ab_init=0.01,
-                                initialization_mode="continuation"):
+                                initialization_mode="continuation", growth_function="quadratic"):
     """
     Sweeps luminosity L to generate classic Daisyworld temperature regulation curve.
     initialization_mode:
@@ -234,6 +257,7 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
     """
     if initialization_mode not in ("fixed", "continuation"):
         raise ValueError("initialization_mode must be 'fixed' or 'continuation'")
+    _validate_albedo_order(alpha_b, alpha_u, alpha_w)
 
     sigma = 5.670374e-8
     is_stull = (physics_mode == "stull")
@@ -250,7 +274,8 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
         point_ab = curr_ab if initialization_mode == "continuation" else ab_init
         df, _ = run_daisyworld(S0=S0, L=l_val, alpha_w=alpha_w, alpha_b=alpha_b, alpha_u=alpha_u,
                                q=q, gamma=gamma, aw_init=point_aw, ab_init=point_ab,
-                               dt=dt, itera=itera_per_l, physics_mode=physics_mode, epsilon=epsilon)
+                               dt=dt, itera=itera_per_l, physics_mode=physics_mode, epsilon=epsilon,
+                               growth_function=growth_function)
         last_aw = df["白雛菊覆蓋率"].iloc[-1]
         last_ab = df["黑雛菊覆蓋率"].iloc[-1]
         last_au = df["裸地覆蓋率"].iloc[-1]
@@ -292,8 +317,8 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
         "白雛菊局地溫度 (℃)": tw_eq,
         "黑雛菊局地溫度 (℃)": tb_eq,
         "行星反照率": alpha_p_eq,
-        "白雛菊生長函數": beta_growth(np.asarray(tw_eq)),
-        "黑雛菊生長函數": beta_growth(np.asarray(tb_eq)),
+        "白雛菊生長函數": beta_growth(np.asarray(tw_eq), growth_function),
+        "黑雛菊生長函數": beta_growth(np.asarray(tb_eq), growth_function),
         "無生物溫度 (℃)": t_nobio_eq
     })
 
@@ -301,11 +326,18 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
 def sweep_daisyworld_grey_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
                                      alpha_w=0.75, alpha_b=0.25, alpha_g=0.50, alpha_u=0.5,
                                      q=20.0, gamma=0.3, dt=0.1, itera_per_l=150,
-                                     physics_mode="lovelock", epsilon=0.62):
+                                     physics_mode="lovelock", epsilon=0.62,
+                                     growth_function="quadratic", aw_init=0.01,
+                                     ab_init=0.01, ag_init=0.01,
+                                     initialization_mode="continuation"):
     """
     Sweeps luminosity L for 3-species Grey Daisyworld.
     epsilon: 灰體大氣放射率，僅在 physics_mode="grey" 時有效
     """
+    if initialization_mode not in ("fixed", "continuation"):
+        raise ValueError("initialization_mode must be 'fixed' or 'continuation'")
+    _validate_albedo_order(alpha_b, alpha_u, alpha_w, alpha_g)
+
     sigma = 5.670374e-8
     is_stull = (physics_mode == "stull")
     is_grey  = (physics_mode == "grey")
@@ -313,14 +345,17 @@ def sweep_daisyworld_grey_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
 
     aw_eq, ab_eq, ag_eq, au_eq, tp_eq, t_nobio_eq = [], [], [], [], [], []
 
-    curr_aw, curr_ab, curr_ag = 0.01, 0.01, 0.01
+    curr_aw, curr_ab, curr_ag = aw_init, ab_init, ag_init
 
     for l_val in l_vals:
+        point_aw = curr_aw if initialization_mode == "continuation" else aw_init
+        point_ab = curr_ab if initialization_mode == "continuation" else ab_init
+        point_ag = curr_ag if initialization_mode == "continuation" else ag_init
         df, _ = run_daisyworld_with_grey(S0=S0, L=l_val, alpha_w=alpha_w, alpha_b=alpha_b,
                                          alpha_g=alpha_g, alpha_u=alpha_u, q=q, gamma=gamma,
-                                         aw_init=curr_aw, ab_init=curr_ab, ag_init=curr_ag,
+                                         aw_init=point_aw, ab_init=point_ab, ag_init=point_ag,
                                          dt=dt, itera=itera_per_l, physics_mode=physics_mode,
-                                         epsilon=epsilon)
+                                         epsilon=epsilon, growth_function=growth_function)
         last_aw = df["白雛菊覆蓋率"].iloc[-1]
         last_ab = df["黑雛菊覆蓋率"].iloc[-1]
         last_ag = df["灰雛菊覆蓋率"].iloc[-1]
@@ -345,9 +380,10 @@ def sweep_daisyworld_grey_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
             t_dead = (((S0 * l_val * (1.0 - alpha_u)) / sigma) ** 0.25) - 273.15
         t_nobio_eq.append(t_dead)
 
-        curr_aw = max(0.01, last_aw)
-        curr_ab = max(0.01, last_ab)
-        curr_ag = max(0.01, last_ag)
+        if initialization_mode == "continuation":
+            curr_aw = max(0.001, last_aw)
+            curr_ab = max(0.001, last_ab)
+            curr_ag = max(0.001, last_ag)
 
     return pd.DataFrame({
         "L": l_vals,

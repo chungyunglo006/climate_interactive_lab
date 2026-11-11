@@ -17,9 +17,12 @@ from utils.media_export import inject_media_export_controls
 def get_interactive_daisy_grey_0d_html(
     s0=917.0, l_val=1.0, alpha_w=0.75, alpha_b=0.25, alpha_g=0.50, alpha_u=0.5,
     q_val=20.0, gamma_val=0.3, aw_init=0.01, ab_init=0.01, ag_init=0.01, dt=0.1, itera=150,
-    physics_mode="lovelock"
+    physics_mode="lovelock", growth_function="quadratic"
 ):
     """Generates self-contained 60 FPS hardware-accelerated interactive canvas HTML for 0D Grey Daisyworld."""
+    if growth_function not in ("quadratic", "hat"):
+        raise ValueError("growth_function must be 'quadratic' or 'hat'")
+    alpha_g = alpha_u
     opt_lovelock_sel = "selected" if physics_mode == "lovelock" else ""
     opt_stull_sel = "selected" if physics_mode == "stull" else ""
     badge_text = "🌻 Lovelock (1983)：S₀=917 W/m² (等效無大氣單一常數，光度 L=1.0 正處於三物種共存恆溫區)。" if physics_mode == "lovelock" else "🌍 Stull (2000)：S₀=1368 W/m² + 單層溫室效應 (T_s⁴ = 2T_e⁴) + 水平傳輸 Tr=0.6。在現代地球溫室下觀察灰雛菊競爭！"
@@ -464,24 +467,17 @@ canvas {{
             </div>
         </div>
         <div class="ctrl-item">
-            <span class="ctrl-label"><span>灰雛菊反照率 α_g</span><span>中性競爭者</span></span>
-            <div class="ctrl-input-row">
-                <input type="range" id="slider_ag" min="0.35" max="0.65" step="0.01" value="{alpha_g}">
-                <input type="number" class="val-input" id="num_ag" min="0.35" max="0.65" step="0.01" value="{alpha_g}">
-            </div>
-        </div>
-        <div class="ctrl-item">
             <span class="ctrl-label"><span>白雛菊反照率 α_w</span><span>反射比</span></span>
             <div class="ctrl-input-row">
-                <input type="range" id="slider_aw" min="0.5" max="0.9" step="0.01" value="{alpha_w}">
-                <input type="number" class="val-input" id="num_aw" min="0.5" max="0.9" step="0.01" value="{alpha_w}">
+                <input type="range" id="slider_aw" min="{alpha_u + 0.01:.2f}" max="1.0" step="0.01" value="{alpha_w}">
+                <input type="number" class="val-input" id="num_aw" min="{alpha_u + 0.01:.2f}" max="1.0" step="0.01" value="{alpha_w}">
             </div>
         </div>
         <div class="ctrl-item">
             <span class="ctrl-label"><span>黑雛菊反照率 α_b</span><span>反射比</span></span>
             <div class="ctrl-input-row">
-                <input type="range" id="slider_ab" min="0.1" max="0.45" step="0.01" value="{alpha_b}">
-                <input type="number" class="val-input" id="num_ab" min="0.1" max="0.45" step="0.01" value="{alpha_b}">
+                <input type="range" id="slider_ab" min="0.0" max="{alpha_u - 0.01:.2f}" step="0.01" value="{alpha_b}">
+                <input type="number" class="val-input" id="num_ab" min="0.0" max="{alpha_u - 0.01:.2f}" step="0.01" value="{alpha_b}">
             </div>
         </div>
         <div class="ctrl-item">
@@ -516,7 +512,6 @@ canvas {{
         <span style="color: #64748b; margin-left: 6px;">演變變數:</span>
         <select id="sel_anim_target">
             <option value="l_val">☀️ 太陽光度 L</option>
-            <option value="alpha_g">🔘 灰雛菊反照率 α_g</option>
             <option value="alpha_w">⚪ 白雛菊反照率 α_w</option>
             <option value="alpha_b">⚫ 黑雛菊反照率 α_b</option>
             <option value="alpha_u">🟤 裸地反照率 α_u</option>
@@ -726,6 +721,7 @@ let state = {{
     alpha_b: {alpha_b},
     alpha_g: {alpha_g},
     alpha_u: {alpha_u},
+    growthFunction: '{growth_function}',
     q_val: {q_val},
     gamma_val: {gamma_val},
     aw_init: {aw_init},
@@ -746,8 +742,6 @@ const selPhysicsMode = document.getElementById('sel_physics_mode');
 const physicsModeBadge = document.getElementById('physics_mode_badge');
 const sliderL = document.getElementById('slider_l');
 const numL = document.getElementById('num_l');
-const sliderAg = document.getElementById('slider_ag');
-const numAg = document.getElementById('num_ag');
 const sliderAw = document.getElementById('slider_aw');
 const numAw = document.getElementById('num_aw');
 const sliderAb = document.getElementById('slider_ab');
@@ -844,10 +838,14 @@ function resizeCanvases() {{
 }}
 
 function betaGrowth(T) {{
+    if (state.growthFunction === 'hat') {{
+        return Math.max(0.0, 1.0 - Math.abs(22.5 - T) / 17.5);
+    }}
     return Math.max(0.0, 1.0 - 0.003265 * Math.pow(22.5 - T, 2));
 }}
 
 function runSimulation() {{
+    state.alpha_g = state.alpha_u;
     let t = [];
     let awList = [], abList = [], agList = [], auList = [];
     let TpList = [], TwList = [], TbList = [], TgList = [];
@@ -1742,11 +1740,10 @@ function animationStep() {{
 
     let minV = 0.5, maxV = 1.8;
     if (target === 'l_val') {{ minV = 0.5; maxV = 1.8; }}
-    else if (target === 'alpha_g') {{ minV = 0.35; maxV = 0.65; }}
     else if (target === 'gamma_val') {{ minV = 0.05; maxV = 0.5; }}
-    else if (target === 'alpha_w') {{ minV = 0.5; maxV = 0.9; }}
-    else if (target === 'alpha_b') {{ minV = 0.1; maxV = 0.45; }}
-    else if (target === 'alpha_u') {{ minV = 0.2; maxV = 0.8; }}
+    else if (target === 'alpha_w') {{ minV = state.alpha_u + 0.01; maxV = 1.0; }}
+    else if (target === 'alpha_b') {{ minV = 0.0; maxV = state.alpha_u - 0.01; }}
+    else if (target === 'alpha_u') {{ minV = state.alpha_b + 0.01; maxV = state.alpha_w - 0.01; }}
     else if (target === 'q_val') {{ minV = 5.0; maxV = 40.0; }}
     else if (target === 'ag_init') {{ minV = 0.001; maxV = 0.45; }}
     else if (target === 'aw_init') {{ minV = 0.001; maxV = 0.45; }}
@@ -1767,6 +1764,7 @@ function animationStep() {{
     }}
 
     state[target] = curVal;
+    if (['alpha_b', 'alpha_u', 'alpha_w'].includes(target)) updateAlbedoControls();
     syncControls(target, curVal);
 
     runSimulation();
@@ -1779,8 +1777,6 @@ function animationStep() {{
 function syncControls(target, val) {{
     if (target === 'l_val') {{
         sliderL.value = val; numL.value = val.toFixed(2);
-    }} else if (target === 'alpha_g') {{
-        sliderAg.value = val; numAg.value = val.toFixed(2);
     }} else if (target === 'gamma_val') {{
         sliderGamma.value = val; numGamma.value = val.toFixed(2);
     }} else if (target === 'alpha_w') {{
@@ -1818,6 +1814,8 @@ function bindSync(slider, numInput, stateKey) {{
         const v = parseFloat(e.target.value);
         numInput.value = v;
         state[stateKey] = v;
+        if (stateKey === 'alpha_u') state.alpha_g = v;
+        if (['alpha_b', 'alpha_u', 'alpha_w'].includes(stateKey)) updateAlbedoControls();
         runSimulation();
         renderDynamicTraces();
     }});
@@ -1827,6 +1825,8 @@ function bindSync(slider, numInput, stateKey) {{
         if (!isNaN(v)) {{
             slider.value = v;
             state[stateKey] = v;
+            if (stateKey === 'alpha_u') state.alpha_g = v;
+            if (['alpha_b', 'alpha_u', 'alpha_w'].includes(stateKey)) updateAlbedoControls();
             runSimulation();
             renderDynamicTraces();
         }}
@@ -1836,7 +1836,6 @@ function bindSync(slider, numInput, stateKey) {{
 }}
 
 bindSync(sliderL, numL, 'l_val');
-bindSync(sliderAg, numAg, 'alpha_g');
 bindSync(sliderAw, numAw, 'alpha_w');
 bindSync(sliderAb, numAb, 'alpha_b');
 bindSync(sliderGamma, numGamma, 'gamma_val');
@@ -1848,6 +1847,24 @@ bindSync(sliderAbInit, numAbInit, 'ab_init');
 bindSync(sliderAu, numAu, 'alpha_u');
 bindSync(sliderDt, numDt, 'dt');
 bindSync(sliderItera, numItera, 'itera');
+
+function updateAlbedoControls() {{
+    const gap = 0.01;
+    state.alpha_b = Math.min(0.98, Math.max(0.0, state.alpha_b));
+    state.alpha_u = Math.min(0.99, Math.max(state.alpha_b + gap, state.alpha_u));
+    state.alpha_g = state.alpha_u;
+    state.alpha_w = Math.min(1.0, Math.max(state.alpha_u + gap, state.alpha_w));
+    [[sliderAb, numAb, 0.0, state.alpha_u - gap, state.alpha_b],
+     [sliderAu, numAu, state.alpha_b + gap, state.alpha_w - gap, state.alpha_u],
+     [sliderAw, numAw, state.alpha_u + gap, 1.0, state.alpha_w]].forEach(
+        ([slider, number, min, max, value]) => {{
+            slider.min = number.min = min.toFixed(2);
+            slider.max = number.max = max.toFixed(2);
+            slider.value = number.value = value.toFixed(2);
+        }}
+    );
+}}
+updateAlbedoControls();
 
 btnTogglePlay.addEventListener('click', togglePlay);
 
@@ -2054,9 +2071,10 @@ selPreset.addEventListener('change', e => {{
 function setParams(cfg) {{
     if (cfg.l !== undefined) {{ state.l_val = cfg.l; sliderL.value = cfg.l; numL.value = cfg.l; }}
     if (cfg.gamma !== undefined) {{ state.gamma_val = cfg.gamma; sliderGamma.value = cfg.gamma; numGamma.value = cfg.gamma; }}
-    if (cfg.ag !== undefined) {{ state.alpha_g = cfg.ag; sliderAg.value = cfg.ag; numAg.value = cfg.ag; }}
+    if (cfg.ag !== undefined) {{ state.alpha_u = cfg.ag; state.alpha_g = cfg.ag; sliderAu.value = cfg.ag; numAu.value = cfg.ag; }}
     if (cfg.aw !== undefined) {{ state.alpha_w = cfg.aw; sliderAw.value = cfg.aw; numAw.value = cfg.aw; }}
     if (cfg.ab !== undefined) {{ state.alpha_b = cfg.ab; sliderAb.value = cfg.ab; numAb.value = cfg.ab; }}
+    updateAlbedoControls();
     runSimulation();
     renderDynamicTraces();
 }}

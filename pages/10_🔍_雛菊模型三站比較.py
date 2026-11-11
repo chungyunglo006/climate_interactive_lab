@@ -141,14 +141,14 @@ render_hero(
         "逐式對照 Ginger Booth、Wisconsin Stull 教材範例與本實驗室 Python 模型；"
         "辨認哪些結果符合雛菊世界理論，哪些是模型假設或程式實作造成的差異。"
     ),
-    badges=["原始 JavaScript 稽核", "0D / 1D 模型", "理論判讀", "互動重播"],
+    badges=["原始 JavaScript 稽核", "0D 模型", "理論判讀", "互動重播"],
 )
 
 st.info(
     "先讀結論：Ginger 的 Classic DaisyWorld 實作了標準的反照率—局地溫度—族群回饋；"
     "Wisconsin 頁面的熱平衡式符合 Stull 單層溫室架構。它雖從零覆蓋率開始，"
     "但隨即將族群強制設為至少 1%，所以能運行但不能真正呈現物種滅絕。"
-    "本地模型提供有初始雛菊的可運算版本，並明確區分無大氣、單層溫室與 1D 緯度擴充。"
+    "本地模型提供有初始雛菊的可運算版本，並明確區分無大氣與單層溫室物理模式。"
 )
 
 with st.sidebar:
@@ -219,16 +219,10 @@ comparison = pd.DataFrame([
         "生態／數值": "白黑雛菊有非零初值；dt=0.1；覆蓋率設下限並將總覆蓋率限制在 0.99",
         "判讀": "可用於數值實驗；不同物理模式和數值防護不是同一組原始論文假設",
     },
-    {
-        "實作": "本地 climate_interactive_lab：1D",
-        "空間／氣候": "9 個離散緯度帶；Budyko 型線性長波冷卻 A+BT 與 K 緯向熱輸送",
-        "生態／數值": "每緯度獨立的局地生長及覆蓋率；緯度日照權重是模型輸入",
-        "判讀": "有空間結構的延伸模型，適合看生態位分化；不應把溫度數值直接當成另外兩個 0D 網站的對照",
-    },
 ])
 st.dataframe(comparison, hide_index=True, width="stretch")
 st.markdown("""
-**判斷摘要：** 三種實作都有相同的核心回饋概念，但不是完全相同的模型。Ginger 的無大氣能量收支與演算法在 Daisyworld 框架下合理，局地輻射式是可接受的近似而非原始線性 q 公式；Wisconsin 的 Stull 單層溫室平衡式成立於該理想化假設，但把低覆蓋率托底到 1%、把負出生率換成正值且未明確封頂總覆蓋率，會影響滅絕邊界與部分數值結果；本地程式提供可比較的完整 0D / 1D 版本，但其物理模式、最低族群與覆蓋率正規化亦是模型選擇。若要判斷數值平衡是否可信，應再降低 `dt`、增加迭代直到收斂，並確認總覆蓋率與能量收支，而不只看畫面是否穩定。
+**判斷摘要：** 三種實作都有相同的核心回饋概念，但不是完全相同的模型。Ginger 的無大氣能量收支與演算法在 Daisyworld 框架下合理，局地輻射式是可接受的近似而非原始線性 q 公式；Wisconsin 的 Stull 單層溫室平衡式成立於該理想化假設，但把低覆蓋率托底到 1%、把負出生率換成正值且未明確封頂總覆蓋率，會影響滅絕邊界與部分數值結果；本地程式提供可比較的 0D 版本，但其物理模式、最低族群與覆蓋率正規化亦是模型選擇。若要判斷數值平衡是否可信，應再降低 `dt`、增加迭代直到收斂，並確認總覆蓋率與能量收支，而不只看畫面是否穩定。
 """)
 
 st.subheader("二、互動重播：原始行為與顯式種源的對照")
@@ -339,8 +333,6 @@ with interpretation_cols[1]:
     st.markdown("""
     **三站溫度不同不等於哪站錯**：先核對入射通量是否除以 4、是否有溫室效應、裸地反照率、局地溫度式和時間步長。尤其 917 W/m² 的 Lovelock 參數化與 1368 W/m² 的現代太陽常數不是同一個變數慣例。
 
-    **1D 模型回答不同問題**：緯度日照、經向熱傳輸與局地雛菊競爭可形成空間分帶；它不再是單一全球平均溫度的原始 0D 模型。
-
     **理論結論的限度**：Daisyworld 是展示條件式負回饋的思想實驗，不是地球氣候預報，也不能單獨證明強式蓋亞假說。反照率、溫度適生範圍、死亡率與輸送係數皆是理想化參數。
     """)
 
@@ -349,7 +341,7 @@ st.markdown("""
 - [Ginger Booth — DaisyWorld Classic / DaisyBall 3D](https://gingerbooth.com/html5/daisy/daisy.html)：頁面可切換單點 Classic 與球面 DaisyBall；本頁查核 `daisylogic.js`、`daisy.js`、`daisy3dlogic.js` 及官方數學說明。
 - [Ginger Booth — DaisyWorld 的數學與演算法](https://gingerbooth.com/html5/daisy/help/daisyworldmath.html)：反照率、輻射平衡、局地溫度、出生率和逐光度收斂流程。
 - [University of Wisconsin — DaisyWorld](https://profhorn.aos.wisc.edu/wxwise/radiation/h5/daisyworld.html)：頁面所述參考 Stull, *Meteorology for Scientists and Engineers*, 2nd ed. (2000)；程式為 `daisyworld.js`。
-- 本地模型：`climate_interactive_lab/models/daisy_0d.py` 與 `models/daisy_1d.py`；以 0D 覆蓋率方程及 1D Budyko 型熱輸送作比較。
+- 本地模型：`climate_interactive_lab/models/daisy_0d.py`；以零維雛菊覆蓋率方程作比較。
 - 經典理論：Watson, A. J. & Lovelock, J. E. (1983), “Biological homeostasis of the global environment: the parable of Daisyworld,” *Tellus B*, 35(4), 284–289.
 
 外部程式碼檢視日期：2026-11-10。互動重播是依已檢視方程式在本頁重算；Wisconsin 原始曲線包含其 1% 覆蓋率下限，顯式種源曲線只比較啟動瞬態，兩者不冒充原網站的圖表輸出。

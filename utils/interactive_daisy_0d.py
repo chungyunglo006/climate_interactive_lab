@@ -12,11 +12,14 @@ from utils.media_export import inject_media_export_controls
 def get_interactive_daisy0d_html(
     s0=917.0, l_val=1.0, alpha_w=0.75, alpha_b=0.25, alpha_u=0.5,
     q_val=20.0, gamma_val=0.3, aw_init=0.01, ab_init=0.01, dt=0.1, itera=150,
-    physics_mode="lovelock", epsilon=0.62, initialization_mode="fixed"
+    physics_mode="lovelock", epsilon=0.62, initialization_mode="fixed",
+    growth_function="quadratic"
 ):
     """Generates self-contained hardware-accelerated interactive canvas HTML for 0D Daisyworld."""
     if initialization_mode not in ("fixed", "continuation"):
         raise ValueError("initialization_mode must be 'fixed' or 'continuation'")
+    if growth_function not in ("quadratic", "hat"):
+        raise ValueError("growth_function must be 'quadratic' or 'hat'")
 
     opt_lovelock_sel = "selected" if physics_mode == "lovelock" else ""
     opt_stull_sel = "selected" if physics_mode == "stull" else ""
@@ -465,10 +468,10 @@ canvas {{
                 <option value="extreme_cold">極端嚴寒 (L = 0.55 - 雛菊全數凍死)</option>
                 <option value="extreme_hot">極端酷熱 (L = 1.70 - 雛菊全數熱死)</option>
             </select>
-            <span style="font-size: 0.8rem; color: #94a3b8;">🌱 初始策略:</span>
+            <span style="font-size: 0.8rem; color: #94a3b8;">🌱 覆蓋率模式:</span>
             <select id="sel_initialization_mode">
-                <option value="fixed" {opt_fixed_sel}>每次固定初始覆蓋率</option>
-                <option value="continuation" {opt_continuation_sel}>沿用前次平衡覆蓋率</option>
+                <option value="fixed" {opt_fixed_sel}>單次覆蓋</option>
+                <option value="continuation" {opt_continuation_sel}>迭代覆蓋</option>
             </select>
         </div>
     </div>
@@ -498,22 +501,22 @@ canvas {{
         <div class="ctrl-item">
             <span class="ctrl-label"><span>白雛菊反照率 α_w</span><span>反射比</span></span>
             <div class="ctrl-input-row">
-                <input type="range" id="slider_aw" min="0.5" max="0.9" step="0.01" value="{alpha_w}">
-                <input type="number" class="val-input" id="num_aw" min="0.5" max="0.9" step="0.01" value="{alpha_w}">
+                <input type="range" id="slider_aw" min="{alpha_u + 0.01:.2f}" max="1.0" step="0.01" value="{alpha_w}">
+                <input type="number" class="val-input" id="num_aw" min="{alpha_u + 0.01:.2f}" max="1.0" step="0.01" value="{alpha_w}">
             </div>
         </div>
         <div class="ctrl-item">
             <span class="ctrl-label"><span>黑雛菊反照率 α_b</span><span>反射比</span></span>
             <div class="ctrl-input-row">
-                <input type="range" id="slider_ab" min="0.1" max="0.45" step="0.01" value="{alpha_b}">
-                <input type="number" class="val-input" id="num_ab" min="0.1" max="0.45" step="0.01" value="{alpha_b}">
+                <input type="range" id="slider_ab" min="0.0" max="{alpha_u - 0.01:.2f}" step="0.01" value="{alpha_b}">
+                <input type="number" class="val-input" id="num_ab" min="0.0" max="{alpha_u - 0.01:.2f}" step="0.01" value="{alpha_b}">
             </div>
         </div>
         <div class="ctrl-item">
             <span class="ctrl-label"><span>裸地反照率 α_u</span><span>反射比</span></span>
             <div class="ctrl-input-row">
-                <input type="range" id="slider_au" min="0.3" max="0.7" step="0.01" value="{alpha_u}">
-                <input type="number" class="val-input" id="num_au" min="0.3" max="0.7" step="0.01" value="{alpha_u}">
+                <input type="range" id="slider_au" min="{alpha_b + 0.01:.2f}" max="{alpha_w - 0.01:.2f}" step="0.01" value="{alpha_u}">
+                <input type="number" class="val-input" id="num_au" min="{alpha_b + 0.01:.2f}" max="{alpha_w - 0.01:.2f}" step="0.01" value="{alpha_u}">
             </div>
         </div>
         <div class="ctrl-item">
@@ -704,7 +707,8 @@ canvas {{
             <div class="chart-legend" id="legend_chart1">
                 <div class="legend-item"><div class="legend-color" style="background: #f8fafc;"></div> 白雛菊</div>
                 <div class="legend-item"><div class="legend-color" style="background: #475569;"></div> 黑雛菊</div>
-                <div class="legend-item"><div class="legend-color" style="background: #d97706; border-top: 1px dashed;"></div> 裸地資源</div>
+                <div class="legend-item"><div class="legend-color" style="background: #d97706;"></div> 裸地資源</div>
+                <div class="legend-item">光度遞增：實線／遞減：虛線</div>
             </div>
         </div>
         <div class="canvas-container" id="container1">
@@ -739,6 +743,7 @@ let state = {{
     alpha_w: {alpha_w},
     alpha_b: {alpha_b},
     alpha_u: {alpha_u},
+    growthFunction: '{growth_function}',
     q_val: {q_val},
     epsilon: {epsilon},
     gamma_val: {gamma_val},
@@ -857,7 +862,30 @@ function resizeCanvases() {{
 }}
 
 function betaGrowth(T) {{
+    if (state.growthFunction === 'hat') {{
+        return Math.max(0.0, 1.0 - Math.abs(22.5 - T) / 17.5);
+    }}
     return Math.max(0.0, 1.0 - 0.003265 * Math.pow(22.5 - T, 2));
+}}
+
+function strokeDirectionalSeries(ctx, points, getY, color, lineWidth, defaultDash = []) {{
+    if (points.length < 2) return;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    for (let i = 1; i < points.length; i++) {{
+        const previous = points[i - 1];
+        const current = points[i];
+        const x1 = margin.left + (width - margin.left - margin.right) * ((previous.l - 0.5) / 1.3);
+        const x2 = margin.left + (width - margin.left - margin.right) * ((current.l - 0.5) / 1.3);
+        const y1 = getY(previous);
+        const y2 = getY(current);
+        ctx.setLineDash(current.l < previous.l ? [6, 4] : defaultDash);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+    }}
+    ctx.setLineDash([]);
 }}
 
 function runSimulation() {{
@@ -1421,44 +1449,20 @@ function renderDynamicTraces() {{
         ctxFg1.clip();
 
         if (pts.length > 0) {{
-            // 1. Bare Ground line
-            ctxFg1.strokeStyle = '#d97706';
-            ctxFg1.lineWidth = 2.0;
-            ctxFg1.setLineDash([4, 3]);
-            ctxFg1.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - p.au);
-                if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-            }});
-            ctxFg1.stroke();
-            ctxFg1.setLineDash([]);
+            strokeDirectionalSeries(ctxFg1, pts,
+                p => margin.top + plotH * (1.0 - p.au), '#d97706', 2.0);
 
             // 2. Black Daisy line
             ctxFg1.shadowBlur = 6;
             ctxFg1.shadowColor = '#475569';
-            ctxFg1.strokeStyle = '#64748b';
-            ctxFg1.lineWidth = 2.8;
-            ctxFg1.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - p.ab);
-                if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-            }});
-            ctxFg1.stroke();
+            strokeDirectionalSeries(ctxFg1, pts,
+                p => margin.top + plotH * (1.0 - p.ab), '#64748b', 2.8);
 
             // 3. White Daisy line
             ctxFg1.shadowBlur = 8;
             ctxFg1.shadowColor = '#ffffff';
-            ctxFg1.strokeStyle = '#f8fafc';
-            ctxFg1.lineWidth = 3.0;
-            ctxFg1.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - p.aw);
-                if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-            }});
-            ctxFg1.stroke();
+            strokeDirectionalSeries(ctxFg1, pts,
+                p => margin.top + plotH * (1.0 - p.aw), '#f8fafc', 3.0);
             ctxFg1.shadowBlur = 0;
 
             // Draw Scatter Dots
@@ -1518,31 +1522,16 @@ function renderDynamicTraces() {{
         ctxFg2.clip();
 
         if (pts.length > 0) {{
-            // 1. Abiotic Baseline (Red dashed line)
-            ctxFg2.strokeStyle = '#ef4444';
-            ctxFg2.lineWidth = 2.0;
-            ctxFg2.setLineDash([5, 4]);
-            ctxFg2.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - (p.Tnobio - yMin2) / (yMax2 - yMin2));
-                if (i === 0) ctxFg2.moveTo(x, y); else ctxFg2.lineTo(x, y);
-            }});
-            ctxFg2.stroke();
-            ctxFg2.setLineDash([]);
+            strokeDirectionalSeries(ctxFg2, pts,
+                p => margin.top + plotH * (1.0 - (p.Tnobio - yMin2) / (yMax2 - yMin2)),
+                '#ef4444', 2.0, [5, 4]);
 
             // 2. Regulated Planet Temperature (Green glow line)
             ctxFg2.shadowBlur = 10;
             ctxFg2.shadowColor = '#22c55e';
-            ctxFg2.strokeStyle = '#22c55e';
-            ctxFg2.lineWidth = 3.2;
-            ctxFg2.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - (p.Tp - yMin2) / (yMax2 - yMin2));
-                if (i === 0) ctxFg2.moveTo(x, y); else ctxFg2.lineTo(x, y);
-            }});
-            ctxFg2.stroke();
+            strokeDirectionalSeries(ctxFg2, pts,
+                p => margin.top + plotH * (1.0 - (p.Tp - yMin2) / (yMax2 - yMin2)),
+                '#22c55e', 3.2);
             ctxFg2.shadowBlur = 0;
 
             // Scatter dots
@@ -1734,9 +1723,9 @@ function animationStep() {{
     let minV = 0.5, maxV = 1.8;
     if (target === 'l_val') {{ minV = 0.5; maxV = 1.8; }}
     else if (target === 'gamma_val') {{ minV = 0.05; maxV = 0.5; }}
-    else if (target === 'alpha_w') {{ minV = 0.5; maxV = 0.9; }}
-    else if (target === 'alpha_b') {{ minV = 0.1; maxV = 0.45; }}
-    else if (target === 'alpha_u') {{ minV = 0.2; maxV = 0.8; }}
+    else if (target === 'alpha_w') {{ minV = state.alpha_u + 0.01; maxV = 1.0; }}
+    else if (target === 'alpha_b') {{ minV = 0.0; maxV = state.alpha_u - 0.01; }}
+    else if (target === 'alpha_u') {{ minV = state.alpha_b + 0.01; maxV = state.alpha_w - 0.01; }}
     else if (target === 'q_val') {{ minV = 5.0; maxV = 40.0; }}
     else if (target === 'aw_init') {{ minV = 0.001; maxV = 0.45; }}
     else if (target === 'ab_init') {{ minV = 0.001; maxV = 0.45; }}
@@ -1756,6 +1745,7 @@ function animationStep() {{
     }}
 
     state[target] = curVal;
+    if (['alpha_b', 'alpha_u', 'alpha_w'].includes(target)) updateAlbedoControls();
     syncControls(target, curVal);
 
     runSimulation();
@@ -1803,6 +1793,7 @@ function bindSync(slider, numInput, stateKey) {{
         const v = parseFloat(e.target.value);
         numInput.value = v;
         state[stateKey] = v;
+        if (['alpha_b', 'alpha_u', 'alpha_w'].includes(stateKey)) updateAlbedoControls();
         if (state.initializationMode === 'continuation' && (stateKey === 'aw_init' || stateKey === 'ab_init')) {{
             state.continuationAw = state.aw_init;
             state.continuationAb = state.ab_init;
@@ -1816,6 +1807,7 @@ function bindSync(slider, numInput, stateKey) {{
         if (!isNaN(v)) {{
             slider.value = v;
             state[stateKey] = v;
+            if (['alpha_b', 'alpha_u', 'alpha_w'].includes(stateKey)) updateAlbedoControls();
             if (state.initializationMode === 'continuation' && (stateKey === 'aw_init' || stateKey === 'ab_init')) {{
                 state.continuationAw = state.aw_init;
                 state.continuationAb = state.ab_init;
@@ -1826,6 +1818,23 @@ function bindSync(slider, numInput, stateKey) {{
     }};
     numInput.addEventListener('input', updateFromNum);
     numInput.addEventListener('change', updateFromNum);
+}}
+
+function updateAlbedoControls() {{
+    const gap = 0.01;
+    state.alpha_b = Math.min(0.98, Math.max(0.0, state.alpha_b));
+    state.alpha_u = Math.min(0.99, Math.max(state.alpha_b + gap, state.alpha_u));
+    state.alpha_w = Math.min(1.0, Math.max(state.alpha_u + gap, state.alpha_w));
+
+    [[sliderAb, numAb, 0.0, state.alpha_u - gap, state.alpha_b],
+     [sliderAu, numAu, state.alpha_b + gap, state.alpha_w - gap, state.alpha_u],
+     [sliderAw, numAw, state.alpha_u + gap, 1.0, state.alpha_w]].forEach(
+        ([slider, number, min, max, value]) => {{
+            slider.min = number.min = min.toFixed(2);
+            slider.max = number.max = max.toFixed(2);
+            slider.value = number.value = value.toFixed(2);
+        }}
+    );
 }}
 
 bindSync(sliderL, numL, 'l_val');
@@ -1849,6 +1858,7 @@ bindSync(sliderAwInit, numAwInit, 'aw_init');
 bindSync(sliderAbInit, numAbInit, 'ab_init');
 bindSync(sliderDt, numDt, 'dt');
 bindSync(sliderItera, numItera, 'itera');
+updateAlbedoControls();
 
 btnTogglePlay.addEventListener('click', togglePlay);
 

@@ -94,12 +94,27 @@ with st.sidebar:
 
     s0 = render_sync_input("太陽常數 S₀ (W/m²)", "s0_dwg", 600.0, 1600.0, 1368.0 if physics_mode == "stull" else 917.0, 10.0, format="%.1f")
     l_val = render_sync_input("太陽光度因子 L", "l_val_dwg", 0.5, 1.8, 1.0, 0.02, format="%.2f")
+    growth_function_label = st.selectbox(
+        "🌱 生長函數",
+        ["二次型", "帽型（倒 V）"],
+        key="daisygrey0d_growth_function"
+    )
+    growth_function = "hat" if growth_function_label == "帽型（倒 V）" else "quadratic"
 
     with st.expander("🔬 反照率與初始覆蓋率 (滑桿 + 精確數值)", expanded=False):
-        alpha_w = render_sync_input("白雛菊反照率 α_w", "alpha_w_dwg", 0.5, 0.9, 0.75, 0.02, format="%.2f")
-        alpha_b = render_sync_input("黑雛菊反照率 α_b", "alpha_b_dwg", 0.1, 0.4, 0.25, 0.02, format="%.2f")
-        alpha_g = render_sync_input("灰雛菊反照率 α_g (中性物種)", "alpha_g_dwg", 0.3, 0.7, 0.50, 0.02, format="%.2f")
-        alpha_u = render_sync_input("裸地反照率 α_u", "alpha_u_dwg", 0.3, 0.7, 0.50, 0.02, format="%.2f")
+        alpha_b_default = float(st.session_state.get("alpha_b_dwg", 0.25))
+        set_param_value("alpha_b_dwg", min(0.98, max(0.0, alpha_b_default)))
+        alpha_b = render_sync_input("黑雛菊反照率 α_b", "alpha_b_dwg", 0.0, 0.98, 0.25, 0.01, format="%.2f")
+
+        alpha_u_default = float(st.session_state.get("alpha_u_dwg", 0.50))
+        set_param_value("alpha_u_dwg", min(0.99, max(alpha_b + 0.01, alpha_u_default)))
+        alpha_u = render_sync_input("裸地／灰雛菊反照率 α_u = α_g", "alpha_u_dwg", alpha_b + 0.01, 0.99, 0.50, 0.01, format="%.2f")
+
+        alpha_w_default = float(st.session_state.get("alpha_w_dwg", 0.75))
+        set_param_value("alpha_w_dwg", min(1.0, max(alpha_u + 0.01, alpha_w_default)))
+        alpha_w = render_sync_input("白雛菊反照率 α_w", "alpha_w_dwg", alpha_u + 0.01, 1.0, 0.75, 0.01, format="%.2f")
+        alpha_g = alpha_u
+        st.caption("黑、裸地／灰、白共用 0–1 反照率範圍，並強制黑雛菊 < 裸地／灰雛菊 < 白雛菊；灰雛菊反照率等於裸地。")
         q_val = render_sync_input("微氣候係數 q (℃)", "q_val_dwg", 5.0, 40.0, 20.0, 1.0, format="%.1f")
         gamma_val = render_sync_input("死亡率 γ", "gamma_val_dwg", 0.05, 0.6, 0.3, 0.02, format="%.2f")
         aw_init = render_sync_input("白雛菊初始值", "aw_init_dwg", 0.001, 0.3, 0.01, 0.005, format="%.3f")
@@ -118,7 +133,7 @@ with st.expander("📐 點擊展開：灰雛菊模型原理與演化論批判"):
     - **物理大氣體系**：
       - **🌻 Lovelock (1983) 等效無大氣**：$T_p = \left( \frac{S_0 L (1 - \alpha_p)}{\sigma} \right)^{1/4} - 273.15$
       - **🌍 Wisconsin Stull (2000) 單層溫室效應**：$q_{\text{flux}} = \frac{S_0 L}{4\sigma}, \quad T_s^4 = 2 q_{\text{flux}} (1 - \alpha_p), \quad T_p = (T_s^4)^{1/4} - 273.15$
-    - 局地微氣候方面，灰雛菊反照率 $\alpha_g \approx \alpha_u = 0.50$：
+    - 局地微氣候方面，灰雛菊與裸地共用中間反照率 $\alpha_g = \alpha_u$：
       - Lovelock 模式：$T_g = T_p + q(\alpha_p - \alpha_g)$
       - Stull 模式：$T_g^4 = \max(10^5, (1 - T_r) q_{\text{flux}} (\alpha_p - \alpha_g) + T_s^4)$（其中水平傳輸 $T_r = 0.6$）
     - 模擬證明：即使加入中性灰雛菊，在黑白雛菊建立的最適溫度環境下，灰雛菊能共存，但在偏離最適溫度的極端氣候下，具備**主動微氣候保溫/散熱優勢**的黑白雛菊依然能在局部取得更高生長率！
@@ -149,7 +164,7 @@ tab1, tab2, tab3 = st.tabs([
 df_grey, t_nobio = run_daisyworld_with_grey(
     S0=s0, L=l_val, alpha_w=alpha_w, alpha_b=alpha_b, alpha_g=alpha_g, alpha_u=alpha_u,
     q=q_val, gamma=gamma_val, aw_init=aw_init, ab_init=ab_init, ag_init=ag_init, itera=itera,
-    physics_mode=physics_mode
+    physics_mode=physics_mode, growth_function=growth_function
 )
 
 # Tab 1: Three-Species Dynamics
@@ -168,7 +183,7 @@ with tab1:
             get_interactive_daisy_grey_0d_html(
                 s0=s0, l_val=l_val, alpha_w=alpha_w, alpha_b=alpha_b, alpha_g=alpha_g, alpha_u=alpha_u,
                 q_val=q_val, gamma_val=gamma_val, aw_init=aw_init, ab_init=ab_init, ag_init=ag_init, itera=itera,
-                physics_mode=physics_mode
+                physics_mode=physics_mode, growth_function=growth_function
             ),
             height=2500,
             scrolling=False
@@ -228,18 +243,49 @@ with tab2:
     st.subheader("太陽光度連續掃描：雙物種 vs 三物種恆溫平台對比")
     st.markdown("觀察加入灰雛菊後，恆溫調節平台的範圍與穩定性是否改變。")
 
+    sweep_mode_label = st.radio(
+        "覆蓋率掃描模式",
+        ["單次覆蓋模式", "迭代覆蓋模式"],
+        horizontal=True,
+        key="daisygrey0d_sweep_initialization"
+    )
+    sweep_args = dict(
+        S0=s0, l_min=0.6, l_max=1.65, num_l=45,
+        alpha_w=alpha_w, alpha_b=alpha_b, alpha_g=alpha_g, alpha_u=alpha_u,
+        q=q_val, gamma=gamma_val, physics_mode=physics_mode,
+        growth_function=growth_function, aw_init=aw_init,
+        ab_init=ab_init, ag_init=ag_init,
+        initialization_mode="continuation" if sweep_mode_label == "迭代覆蓋模式" else "fixed"
+    )
     with st.spinner("計算三物種光度掃描中..."):
         df_l_grey = sweep_daisyworld_grey_luminosity(
-            S0=s0, l_min=0.6, l_max=1.65, num_l=45,
-            alpha_w=alpha_w, alpha_b=alpha_b, alpha_g=alpha_g, alpha_u=alpha_u,
-            q=q_val, gamma=gamma_val, physics_mode=physics_mode
+            **sweep_args
         )
+        df_l_grey_down = None
+        if sweep_mode_label == "迭代覆蓋模式":
+            df_l_grey_down = sweep_daisyworld_grey_luminosity(
+                **{
+                    **sweep_args,
+                    "l_min": 1.65,
+                    "l_max": 0.6,
+                    "aw_init": float(df_l_grey["白雛菊覆蓋率"].iloc[-1]),
+                    "ab_init": float(df_l_grey["黑雛菊覆蓋率"].iloc[-1]),
+                    "ag_init": float(df_l_grey["灰雛菊覆蓋率"].iloc[-1]),
+                    "initialization_mode": "continuation",
+                }
+            )
 
     l_fig = go.Figure()
-    l_fig.add_trace(go.Scatter(
-        x=df_l_grey["L"], y=df_l_grey["調控溫度 (℃)"],
-        mode="lines", line=dict(color="#00e5ff", width=3.5), name="三物種 (含灰雛菊) 調控溫度"
-    ))
+    branches = [(df_l_grey, "光度遞增", "solid")]
+    if df_l_grey_down is not None:
+        branches.append((df_l_grey_down, "光度遞減", "dash"))
+    st.caption("實線為光度遞增、虛線為光度遞減；迭代模式會從前一光度狀態接續覆蓋率。")
+    for branch_df, direction, dash in branches:
+        l_fig.add_trace(go.Scatter(
+            x=branch_df["L"], y=branch_df["調控溫度 (℃)"],
+            mode="lines", line=dict(color="#00e5ff", width=3.5, dash=dash),
+            name=f"{direction}：三物種調控溫度"
+        ))
     l_fig.add_trace(go.Scatter(
         x=df_l_grey["L"], y=df_l_grey["無生物溫度 (℃)"],
         mode="lines", line=dict(color="#ef4444", width=2, dash="dash"), name="無生物死星基線"
@@ -248,9 +294,10 @@ with tab2:
     render_plotly_chart(l_fig, key="dw0d_grey_l_fig")
 
     cov_fig = go.Figure()
-    cov_fig.add_trace(go.Scatter(x=df_l_grey["L"], y=df_l_grey["黑雛菊覆蓋率"], mode="lines", name="黑雛菊", line=dict(color="#475569")))
-    cov_fig.add_trace(go.Scatter(x=df_l_grey["L"], y=df_l_grey["白雛菊覆蓋率"], mode="lines", name="白雛菊", line=dict(color="#f8fafc")))
-    cov_fig.add_trace(go.Scatter(x=df_l_grey["L"], y=df_l_grey["灰雛菊覆蓋率"], mode="lines", name="灰雛菊", line=dict(color="#94a3b8", dash="dash")))
+    for branch_df, direction, dash in branches:
+        cov_fig.add_trace(go.Scatter(x=branch_df["L"], y=branch_df["黑雛菊覆蓋率"], mode="lines", name=f"{direction}：黑雛菊", line=dict(color="#475569", dash=dash)))
+        cov_fig.add_trace(go.Scatter(x=branch_df["L"], y=branch_df["白雛菊覆蓋率"], mode="lines", name=f"{direction}：白雛菊", line=dict(color="#f8fafc", dash=dash)))
+        cov_fig.add_trace(go.Scatter(x=branch_df["L"], y=branch_df["灰雛菊覆蓋率"], mode="lines", name=f"{direction}：灰雛菊", line=dict(color="#94a3b8", dash=dash)))
     cov_fig.update_layout(get_plotly_layout("三物種平衡覆蓋率隨光度之分佈", "太陽光度 L", "覆蓋率", x_range=[0.6, 1.65], y_range=[0.0, 1.0]))
     render_plotly_chart(cov_fig, key="dw0d_grey_cov_fig")
 
@@ -277,4 +324,3 @@ with tab3:
         file_name=f"daisyworld_grey_S0_{s0}_L_{l_val}.csv",
         mime="text/csv"
     )
-
