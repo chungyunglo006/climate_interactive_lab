@@ -301,6 +301,50 @@ with tab2:
     cov_fig.update_layout(get_plotly_layout("三物種平衡覆蓋率隨光度之分佈", "太陽光度 L", "覆蓋率", x_range=[0.6, 1.65], y_range=[0.0, 1.0]))
     render_plotly_chart(cov_fig, key="dw0d_grey_cov_fig")
 
+    st.markdown("#### 覆蓋模式比較疊圖")
+    st.caption("單次覆蓋模式以固定初始覆蓋率逐點計算；迭代覆蓋模式以前一光度狀態接續，實線為光度遞增、虛線為光度遞減。")
+    if sweep_mode_label == "單次覆蓋模式":
+        df_l_grey_fixed = df_l_grey
+        iterative_args = {**sweep_args, "initialization_mode": "continuation"}
+        df_l_grey_iterative = sweep_daisyworld_grey_luminosity(**iterative_args)
+        df_l_grey_iterative_down = sweep_daisyworld_grey_luminosity(
+            **{
+                **iterative_args,
+                "l_min": 1.65,
+                "l_max": 0.6,
+                "aw_init": float(df_l_grey_iterative["白雛菊覆蓋率"].iloc[-1]),
+                "ab_init": float(df_l_grey_iterative["黑雛菊覆蓋率"].iloc[-1]),
+                "ag_init": float(df_l_grey_iterative["灰雛菊覆蓋率"].iloc[-1]),
+            }
+        )
+    else:
+        fixed_args = {**sweep_args, "initialization_mode": "fixed"}
+        df_l_grey_fixed = sweep_daisyworld_grey_luminosity(**fixed_args)
+        df_l_grey_iterative = df_l_grey
+        df_l_grey_iterative_down = df_l_grey_down
+
+    comparison_fig = go.Figure()
+    comparison_fig.add_trace(go.Scatter(
+        x=df_l_grey_fixed["L"], y=df_l_grey_fixed["調控溫度 (℃)"],
+        mode="lines", line=dict(color="#f59e0b", width=3),
+        name="單次覆蓋：光度遞增"
+    ))
+    for branch_df, direction, dash in [
+        (df_l_grey_iterative, "光度遞增", "solid"),
+        (df_l_grey_iterative_down, "光度遞減", "dash"),
+    ]:
+        comparison_fig.add_trace(go.Scatter(
+            x=branch_df["L"], y=branch_df["調控溫度 (℃)"],
+            mode="lines", line=dict(color="#22c55e", width=3, dash=dash),
+            name=f"迭代覆蓋：{direction}"
+        ))
+    comparison_fig.update_layout(get_plotly_layout(
+        "單次與迭代覆蓋模式：光度－恆溫調節曲線",
+        "太陽光度 L", "調控溫度 (℃)",
+        x_range=[0.6, 1.65], y_range=[0.0, 60.0], height=480
+    ))
+    render_plotly_chart(comparison_fig, key="dw0d_grey_mode_comparison_chart")
+
 # Tab 3: Diagnostics
 with tab3:
     st.subheader("模擬數據矩陣")
