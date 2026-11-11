@@ -222,35 +222,50 @@ def run_daisyworld_with_grey(S0=917.0, L=1.0, alpha_w=0.75, alpha_b=0.25, alpha_
 def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
                                 alpha_w=0.75, alpha_b=0.25, alpha_u=0.5,
                                 q=20.0, gamma=0.3, dt=0.1, itera_per_l=150,
-                                physics_mode="lovelock", epsilon=0.62):
+                                physics_mode="lovelock", epsilon=0.62,
+                                aw_init=0.01, ab_init=0.01,
+                                initialization_mode="continuation"):
     """
     Sweeps luminosity L to generate classic Daisyworld temperature regulation curve.
-    Uses sequential continuation (each step initializes with previous equilibrium).
+    initialization_mode:
+        "fixed"        — each luminosity starts from the same aw_init / ab_init.
+        "continuation" — each luminosity starts from the previous point's final coverage.
     epsilon: 灰體大氣放射率，僅在 physics_mode="grey" 時有效
     """
+    if initialization_mode not in ("fixed", "continuation"):
+        raise ValueError("initialization_mode must be 'fixed' or 'continuation'")
+
     sigma = 5.670374e-8
     is_stull = (physics_mode == "stull")
     is_grey  = (physics_mode == "grey")
     l_vals = np.linspace(l_min, l_max, num_l)
 
-    aw_eq, ab_eq, au_eq, tp_eq, t_nobio_eq = [], [], [], [], []
+    aw_eq, ab_eq, au_eq, tp_eq, tw_eq, tb_eq, alpha_p_eq, t_nobio_eq = [], [], [], [], [], [], [], []
 
-    curr_aw = 0.01
-    curr_ab = 0.01
+    curr_aw = aw_init
+    curr_ab = ab_init
 
     for l_val in l_vals:
+        point_aw = curr_aw if initialization_mode == "continuation" else aw_init
+        point_ab = curr_ab if initialization_mode == "continuation" else ab_init
         df, _ = run_daisyworld(S0=S0, L=l_val, alpha_w=alpha_w, alpha_b=alpha_b, alpha_u=alpha_u,
-                               q=q, gamma=gamma, aw_init=curr_aw, ab_init=curr_ab,
+                               q=q, gamma=gamma, aw_init=point_aw, ab_init=point_ab,
                                dt=dt, itera=itera_per_l, physics_mode=physics_mode, epsilon=epsilon)
         last_aw = df["白雛菊覆蓋率"].iloc[-1]
         last_ab = df["黑雛菊覆蓋率"].iloc[-1]
         last_au = df["裸地覆蓋率"].iloc[-1]
         last_tp = df["行星平均溫度 (℃)"].iloc[-1]
+        last_tw = df["白雛菊溫度 (℃)"].iloc[-1]
+        last_tb = df["黑雛菊溫度 (℃)"].iloc[-1]
+        last_alpha_p = df["行星反照率"].iloc[-1]
 
         aw_eq.append(last_aw)
         ab_eq.append(last_ab)
         au_eq.append(last_au)
         tp_eq.append(last_tp)
+        tw_eq.append(last_tw)
+        tb_eq.append(last_tb)
+        alpha_p_eq.append(last_alpha_p)
 
         if is_stull:
             q_dead = (S0 * l_val) / (4.0 * sigma)
@@ -264,8 +279,9 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
             t_dead = (((S0 * l_val * (1.0 - alpha_u)) / sigma) ** 0.25) - 273.15
         t_nobio_eq.append(t_dead)
 
-        curr_aw = max(0.01, last_aw)
-        curr_ab = max(0.01, last_ab)
+        if initialization_mode == "continuation":
+            curr_aw = max(0.001, last_aw)
+            curr_ab = max(0.001, last_ab)
 
     return pd.DataFrame({
         "L": l_vals,
@@ -273,6 +289,11 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
         "黑雛菊覆蓋率": ab_eq,
         "裸地覆蓋率": au_eq,
         "調控溫度 (℃)": tp_eq,
+        "白雛菊局地溫度 (℃)": tw_eq,
+        "黑雛菊局地溫度 (℃)": tb_eq,
+        "行星反照率": alpha_p_eq,
+        "白雛菊生長函數": beta_growth(np.asarray(tw_eq)),
+        "黑雛菊生長函數": beta_growth(np.asarray(tb_eq)),
         "無生物溫度 (℃)": t_nobio_eq
     })
 
