@@ -157,8 +157,13 @@ with st.expander("📐 點擊展開：經典雛菊世界數學原理與生物物
       - Lovelock 模式：$T_w = T_p + q(\alpha_p - \alpha_w), \quad T_b = T_p + q(\alpha_p - \alpha_b)$
       - Stull / Grey 模式：$T_w^4 = \max(10^5, (1 - T_r) q_{\text{flux}} (\alpha_p - \alpha_w) + T_s^4), \quad T_b^4 = \max(10^5, (1 - T_r) q_{\text{flux}} (\alpha_p - \alpha_b) + T_s^4)$（其中水平傳輸 $T_r = 0.6$）
     - **溫度生長函數**（最適溫度為 $22.5^\circ\text{C}$，可選二次型或帽型倒 V）：
-      $$\beta_{\text{二次}}(T)=\max\left(0,1-0.003265(22.5-T)^2\right),\quad
-      \beta_{\text{帽型}}(T)=\max\left(0,1-\frac{|22.5-T|}{17.5}\right)$$
+      $$
+      \begin{aligned}
+      \beta_{\text{二次}}(T) &= \max\left(0,1-0.003265(22.5-T)^2\right),\\
+      \beta_{\text{帽型}}(T) &= \max\left(0,1-\frac{|22.5-T|}{17.5}\right)
+      \end{aligned}
+      $$
+      帽型函數在 $22.5^\circ\text{C}$ 達到 1，於 $5^\circ\text{C}$ 與 $40^\circ\text{C}$ 降至 0，區間外維持 0。
     - **族群消長方程式**：
       $$\frac{da_w}{dt} = a_w(a_u \beta(T_w) - \gamma), \quad \frac{da_b}{dt} = a_b(a_u \beta(T_b) - \gamma)$$
 

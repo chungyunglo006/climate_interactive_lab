@@ -14,6 +14,10 @@ Implements:
 import numpy as np
 import pandas as pd
 
+_OPTIMUM_GROWTH_TEMP_C = 22.5
+_GROWTH_TEMP_HALF_WIDTH_C = 17.5
+_QUADRATIC_GROWTH_COEFFICIENT = 0.003265
+
 
 def _validate_albedo_order(alpha_b, alpha_u, alpha_w, alpha_g=None):
     values = [alpha_b, alpha_u, alpha_w]
@@ -28,15 +32,21 @@ def _validate_albedo_order(alpha_b, alpha_u, alpha_w, alpha_g=None):
 
 
 def beta_growth(T, growth_function="quadratic"):
-    """Temperature growth response with an optimum at 22.5 degC."""
+    """Temperature growth response; the hat form reaches zero at 5 and 40 degC."""
     if growth_function not in ("quadratic", "hat"):
         raise ValueError("growth_function must be 'quadratic' or 'hat'")
 
     temperature = np.asarray(T, dtype=float)
     if growth_function == "hat":
-        growth = np.maximum(0.0, 1.0 - np.abs(22.5 - temperature) / 17.5)
+        growth = np.maximum(
+            0.0,
+            1.0 - np.abs(_OPTIMUM_GROWTH_TEMP_C - temperature) / _GROWTH_TEMP_HALF_WIDTH_C
+        )
     else:
-        growth = np.maximum(0.0, 1.0 - 0.003265 * ((22.5 - temperature) ** 2))
+        growth = np.maximum(
+            0.0,
+            1.0 - _QUADRATIC_GROWTH_COEFFICIENT * ((_OPTIMUM_GROWTH_TEMP_C - temperature) ** 2)
+        )
 
     return float(growth) if growth.ndim == 0 else growth
 
