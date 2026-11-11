@@ -12,12 +12,17 @@ from utils.media_export import inject_media_export_controls
 def get_interactive_daisy0d_html(
     s0=917.0, l_val=1.0, alpha_w=0.75, alpha_b=0.25, alpha_u=0.5,
     q_val=20.0, gamma_val=0.3, aw_init=0.01, ab_init=0.01, dt=0.1, itera=150,
-    physics_mode="lovelock", epsilon=0.62
+    physics_mode="lovelock", epsilon=0.62, initialization_mode="fixed"
 ):
     """Generates self-contained hardware-accelerated interactive canvas HTML for 0D Daisyworld."""
+    if initialization_mode not in ("fixed", "continuation"):
+        raise ValueError("initialization_mode must be 'fixed' or 'continuation'")
+
     opt_lovelock_sel = "selected" if physics_mode == "lovelock" else ""
     opt_stull_sel = "selected" if physics_mode == "stull" else ""
     opt_grey_sel = "selected" if physics_mode == "grey" else ""
+    opt_fixed_sel = "selected" if initialization_mode == "fixed" else ""
+    opt_continuation_sel = "selected" if initialization_mode == "continuation" else ""
     if physics_mode == "lovelock":
         badge_text = "🌻 Lovelock (1983)：S₀=917 W/m²（等效無大氣）；採用局地微氣候溫度反饋。"
         badge_border = "#00e5ff"
@@ -460,6 +465,11 @@ canvas {{
                 <option value="extreme_cold">極端嚴寒 (L = 0.55 - 雛菊全數凍死)</option>
                 <option value="extreme_hot">極端酷熱 (L = 1.70 - 雛菊全數熱死)</option>
             </select>
+            <span style="font-size: 0.8rem; color: #94a3b8;">🌱 初始策略:</span>
+            <select id="sel_initialization_mode">
+                <option value="fixed" {opt_fixed_sel}>每次固定初始覆蓋率</option>
+                <option value="continuation" {opt_continuation_sel}>沿用前次平衡覆蓋率</option>
+            </select>
         </div>
     </div>
 
@@ -734,6 +744,9 @@ let state = {{
     gamma_val: {gamma_val},
     aw_init: {aw_init},
     ab_init: {ab_init},
+    initializationMode: '{initialization_mode}',
+    continuationAw: null,
+    continuationAb: null,
     dt: {dt},
     itera: {itera},
     physicsMode: '{physics_mode}', // 'lovelock' or 'stull'
@@ -760,6 +773,7 @@ const numAu = document.getElementById('num_au');
 const sliderQ = document.getElementById('slider_q');
 const numQ = document.getElementById('num_q');
 const selPreset = document.getElementById('sel_preset');
+const selInitializationMode = document.getElementById('sel_initialization_mode');
 const selPhysicsMode = document.getElementById('sel_physics_mode');
 const physicsModeBadge = document.getElementById('physics_mode_badge');
 
@@ -851,8 +865,10 @@ function runSimulation() {{
     let awList = [], abList = [], auList = [];
     let TpList = [], TwList = [], TbList = [];
 
-    let aw = state.aw_init;
-    let ab = state.ab_init;
+    let aw = state.initializationMode === 'continuation' && state.continuationAw !== null
+        ? state.continuationAw : state.aw_init;
+    let ab = state.initializationMode === 'continuation' && state.continuationAb !== null
+        ? state.continuationAb : state.ab_init;
 
     const isStull = state.physicsMode === 'stull';
     const isGrey = state.physicsMode === 'grey';
@@ -940,6 +956,10 @@ function runSimulation() {{
         finalTb: TbList[TbList.length - 1],
         Tnobio: Tnobio
     }};
+    if (state.initializationMode === 'continuation') {{
+        state.continuationAw = state.simData.finalAw;
+        state.continuationAb = state.simData.finalAb;
+    }}
 
     drawPlanetDisk();
     drawThermometer();
@@ -1783,6 +1803,10 @@ function bindSync(slider, numInput, stateKey) {{
         const v = parseFloat(e.target.value);
         numInput.value = v;
         state[stateKey] = v;
+        if (state.initializationMode === 'continuation' && (stateKey === 'aw_init' || stateKey === 'ab_init')) {{
+            state.continuationAw = state.aw_init;
+            state.continuationAb = state.ab_init;
+        }}
         runSimulation();
         renderDynamicTraces();
     }});
@@ -1792,6 +1816,10 @@ function bindSync(slider, numInput, stateKey) {{
         if (!isNaN(v)) {{
             slider.value = v;
             state[stateKey] = v;
+            if (state.initializationMode === 'continuation' && (stateKey === 'aw_init' || stateKey === 'ab_init')) {{
+                state.continuationAw = state.aw_init;
+                state.continuationAb = state.ab_init;
+            }}
             runSimulation();
             renderDynamicTraces();
         }}
@@ -1823,6 +1851,14 @@ bindSync(sliderDt, numDt, 'dt');
 bindSync(sliderItera, numItera, 'itera');
 
 btnTogglePlay.addEventListener('click', togglePlay);
+
+selInitializationMode.addEventListener('change', e => {{
+    state.initializationMode = e.target.value;
+    state.continuationAw = null;
+    state.continuationAb = null;
+    runSimulation();
+    renderDynamicTraces();
+}});
 
 // Physics Framework Switch
 selPhysicsMode.addEventListener('change', e => {{
@@ -2050,6 +2086,8 @@ function setParams(cfg) {{
 
 btnReset.addEventListener('click', () => {{
     selPreset.value = 'standard';
+    state.continuationAw = state.aw_init;
+    state.continuationAb = state.ab_init;
     setParams({{ l: 1.0, gamma: 0.3, aw: 0.75, ab: 0.25, au: 0.50 }});
 }});
 

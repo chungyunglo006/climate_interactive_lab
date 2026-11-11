@@ -36,11 +36,13 @@ st.sidebar.markdown("""
 - **6. 1D 緯度灰雛菊世界**
 # - **7. 2D 氣候與雛菊世界模型 (已暫時註解隱藏)**
 - **8. 動畫與圖表匯出工坊**
+- **9. 0D 雙雛菊初始條件動態比較**
+- **10. 雛菊模型三站比較與判讀**
 """)
 
 col1, col2, col3, col4 = st.columns(4)
 with col1:
-    render_stat_card("實驗模組總數", "6 大核心模型", "涵蓋 0D / 1D 空間模型")
+    render_stat_card("實驗模組總數", "6 模型 + 比較工具", "涵蓋 0D / 1D 空間模型")
 with col2:
     render_stat_card("物理機制", "冰雪反照率反饋", "S-Curve 遲滯迴線")
 with col3:
@@ -75,6 +77,20 @@ with exp_cols[0]:
           1. 蓋亞假說（Gaia Hypothesis）：無意識生命活動如何維持行星宜居性。
           2. 太陽光度 $L$ 掃描（0.6 ~ 1.6）：雛菊恆溫平台 vs 無生物死星對比。
           3. 局地微氣候溫差 $q(\\alpha_p - \\alpha_i)$ 與最適生長溫控曲線 $\\beta(T)$。
+        """)
+
+    with st.container():
+        st.markdown("""
+        ### 🌱 [0D 雙雛菊初始條件動態比較](9_🌼_0D_雙雛菊初始條件動態比較)
+        - **互動實驗**：在經典雛菊動態演變畫布上，切換固定初值與前次平衡覆蓋率延續策略。
+        - **彈性操作**：調整模型參數、播放／暫停參數演變，檢視並匯出動態軌跡與實驗紀錄。
+        """)
+
+    with st.container():
+        st.markdown("""
+        ### 🔍 [雛菊模型三站比較與判讀](10_🔍_雛菊模型三站比較)
+        - **比較對象**：Ginger Booth、Wisconsin Stull 教材範例與本地 Python 模型。
+        - **研究內容**：逐式對照輻射／生長方程、互動重播原始 JavaScript 行為，並檢查 Wisconsin 範例的族群下限與覆蓋率限制。
         """)
 
     with st.container():
