@@ -51,7 +51,7 @@ body {{
     border-radius: 14px;
     padding: 18px 20px;
     margin-bottom: 18px;
-    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 1);
 }}
 
 .panel-header {{
@@ -106,7 +106,7 @@ input[type="range"] {{
     accent-color: #2563eb;
     cursor: pointer;
     height: 6px;
-    background: rgba(255, 255, 255, 0.1);
+    background: #f1f5f9;
     border-radius: 3px;
 }}
 
@@ -236,7 +236,7 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .chart-card {{
-    background: rgba(15, 23, 42, 0.55);
+    background: #f1f5f9;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 16px;
@@ -293,7 +293,7 @@ canvas {{
 #tooltip {{
     position: absolute;
     display: none;
-    background: rgba(15, 23, 42, 0.95);
+    background: #f1f5f9;
     border: 1px solid #2563eb;
     padding: 8px 12px;
     border-radius: 8px;
@@ -403,7 +403,7 @@ canvas {{
         <input type="number" class="inline-input" id="num_anim_speed" value="0.002" step="0.001" min="0.0005" max="0.05" style="width: 85px;">
     </div>
     <!-- Advanced Experimental Parameters Collapsible Panel -->
-    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: rgba(15, 23, 42, 0.7); border: 1px dashed rgba(37, 99, 235, 0.35); border-radius: 10px;">
+    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: #f1f5f9; border: 1px dashed rgba(37, 99, 235, 0.35); border-radius: 10px;">
         <div style="font-size: 0.82rem; font-weight: 700; color: #2563eb; margin-bottom: 12px;">⚙️ 進階實驗變數面板 (長波出射反饋與數值模擬參數微調)</div>
         <div class="ctrl-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
             <div class="ctrl-item">
@@ -641,7 +641,7 @@ function drawStaticBackgrounds() {{
 
     // --- Chart 1 Static BG (Temperature) ---
     ctxBg1.clearRect(0, 0, width, height);
-    ctxBg1.fillStyle = 'rgba(15, 23, 42, 0.45)';
+    ctxBg1.fillStyle = 'rgba(255, 255, 255, 1)';
     ctxBg1.fillRect(margin.left, margin.top, plotW, plotH);
 
     const yMin1 = -60, yMax1 = 45;
@@ -651,7 +651,7 @@ function drawStaticBackgrounds() {{
     ctxBg1.fillStyle = '#64748b';
     ctxBg1.textAlign = 'right';
     ctxBg1.textBaseline = 'middle';
-    ctxBg1.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+    ctxBg1.strokeStyle = 'rgba(148, 163, 184, 0.25)';
     ctxBg1.lineWidth = 1;
 
     yTicks1.forEach(val => {{
@@ -692,13 +692,13 @@ function drawStaticBackgrounds() {{
         ctxBg1.fillText(lbl, x, margin.top + plotH + 8);
     }});
 
-    ctxBg1.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctxBg1.strokeStyle = 'rgba(148, 163, 184, 0.25)';
     ctxBg1.strokeRect(margin.left, margin.top, plotW, plotH);
 
 
     // --- Chart 2 Static BG (Albedo) ---
     ctxBg2.clearRect(0, 0, width, height);
-    ctxBg2.fillStyle = 'rgba(15, 23, 42, 0.45)';
+    ctxBg2.fillStyle = 'rgba(255, 255, 255, 1)';
     ctxBg2.fillRect(margin.left, margin.top, plotW, plotH);
 
     const yTicks2 = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0];
@@ -707,7 +707,7 @@ function drawStaticBackgrounds() {{
     ctxBg2.fillStyle = '#64748b';
     ctxBg2.textAlign = 'right';
     ctxBg2.textBaseline = 'middle';
-    ctxBg2.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+    ctxBg2.strokeStyle = 'rgba(148, 163, 184, 0.25)';
     ctxBg2.lineWidth = 1;
 
     yTicks2.forEach(val => {{
@@ -729,7 +729,7 @@ function drawStaticBackgrounds() {{
         ctxBg2.fillText(lbl, x, margin.top + plotH + 8);
     }});
 
-    ctxBg2.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctxBg2.strokeStyle = 'rgba(148, 163, 184, 0.25)';
     ctxBg2.strokeRect(margin.left, margin.top, plotW, plotH);
 }}
 
@@ -991,7 +991,7 @@ function exportSnapshotPng() {{
     const ctx = outCv.getContext('2d');
     ctx.scale(dpr, dpr);
 
-    ctx.fillStyle = '#0b1120';
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, totalW, totalH);
 
     ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
@@ -1033,7 +1033,7 @@ function initRecordCanvas() {{
 
 function updateRecordFrame() {{
     if (!isRecording || !recordCtx || !state.simData) return;
-    recordCtx.fillStyle = '#0b1120';
+    recordCtx.fillStyle = '#ffffff';
     recordCtx.fillRect(0, 0, 1200, 680);
 
     recordCtx.fillStyle = '#2563eb';

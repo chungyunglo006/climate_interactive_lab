@@ -6,7 +6,7 @@ Features:
 - Wisconsin AOS Planetary Live Disk with White, Black, and Grey Daisies
 - Precision Mercury Thermometer
 - Real-Time Auto-Equilibrium Data Logger & CSV Exporter
-- Dual-View Phase Curves (L vs Equilibrium) & Time Dynamics
+- Equilibrium phase curves (luminosity vs. equilibrium state)
 - Advanced Experimental Parameters Collapsible Panel
 - Full Dual-Physics Support (Lovelock 1983 Airless vs Wisconsin Stull 2000 Atmosphere)
 - PNG Snapshot & Dynamic WebM Video Animation Recording
@@ -60,7 +60,7 @@ body {{
     border-radius: 14px;
     padding: 18px 20px;
     margin-bottom: 18px;
-    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 1);
 }}
 
 .panel-header {{
@@ -109,7 +109,7 @@ input[type="range"] {{
     flex: 1;
     -webkit-appearance: none;
     height: 5px;
-    background: rgba(255, 255, 255, 0.12);
+    background: #f1f5f9;
     border-radius: 3px;
     outline: none;
     cursor: pointer;
@@ -188,8 +188,8 @@ input[type="range"]::-webkit-slider-thumb:hover {{
 }}
 
 .btn-secondary:hover {{
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: #f1f5f9;
+    border-color: #e2e8f0;
 }}
 
 select, input[type="number"].inline-input {{
@@ -221,7 +221,7 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .dash-box {{
-    background: linear-gradient(135deg, rgba(21, 28, 44, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 100%);
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 12px;
@@ -261,14 +261,14 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .auto-table th {{
-    background: rgba(15, 23, 42, 0.95);
+    background: #f1f5f9;
     color: #64748b;
     padding: 5px 6px;
     text-align: right;
     position: sticky;
     top: 0;
     font-weight: 600;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid #e2e8f0;
 }}
 
 .auto-table th:first-child {{
@@ -278,7 +278,7 @@ select:focus, input[type="number"].inline-input:focus {{
 .auto-table td {{
     padding: 4px 6px;
     text-align: right;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid #e2e8f0;
 }}
 
 .auto-table td:first-child {{
@@ -298,8 +298,8 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .stat-card {{
-    background: rgba(15, 23, 42, 0.75);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 12px 14px;
     border-left: 3px solid #2563eb;
@@ -331,7 +331,7 @@ select:focus, input[type="number"].inline-input:focus {{
     justify-content: space-between;
     align-items: center;
     background: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid #e2e8f0;
     border-radius: 10px;
     padding: 6px 14px;
     margin-bottom: 14px;
@@ -345,8 +345,8 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .view-btn {{
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
     color: #64748b;
     padding: 5px 12px;
     border-radius: 6px;
@@ -375,7 +375,7 @@ select:focus, input[type="number"].inline-input:focus {{
     border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 16px;
-    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 1);
 }}
 
 .chart-header {{
@@ -427,7 +427,7 @@ canvas {{
 #tooltip {{
     position: absolute;
     display: none;
-    background: rgba(15, 23, 42, 0.95);
+    background: #f1f5f9;
     border: 1px solid #2563eb;
     padding: 8px 12px;
     border-radius: 8px;
@@ -446,7 +446,7 @@ canvas {{
     <div class="panel-header">
         <div class="panel-title">⚪ 0D 灰雛菊世界物理參數面板 (三物種競爭 - 滑桿 + 精確數值直接輸入)</div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <span style="font-size: 0.8rem; color: #94a3b8;">🎯 預設情境:</span>
+            <span style="font-size: 0.8rem; color: #64748b;">🎯 預設情境:</span>
             <select id="sel_preset">
                 <option value="standard" selected>標準光度 (L = 1.0 - 灰雛菊與黑白共生)</option>
                 <option value="mid_opt">最適恆溫區間 (L = 1.05 - 灰雛菊大繁茂)</option>
@@ -534,7 +534,7 @@ canvas {{
     </div>
 
     <!-- Advanced Experimental Parameters Collapsible Panel -->
-    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: rgba(15, 23, 42, 0.7); border: 1px dashed rgba(37, 99, 235, 0.35); border-radius: 10px;">
+    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: #f1f5f9; border: 1px dashed rgba(37, 99, 235, 0.35); border-radius: 10px;">
         <div style="font-size: 0.82rem; font-weight: 700; color: #2563eb; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
             <span>⚙️ 進階實驗變數面板 (三物種初始覆蓋率與數值微調 - 支援滑桿與數字直接輸入)</span>
         </div>
@@ -584,7 +584,7 @@ canvas {{
         </div>
     </div>
 
-    <div id="physics_mode_badge" style="font-size: 0.75rem; color: #64748b; background: rgba(15, 23, 42, 0.6); border-radius: 6px; padding: 6px 10px; border-left: 3px solid {badge_border}; margin-top: 12px; width: 100%;">
+    <div id="physics_mode_badge" style="font-size: 0.75rem; color: #64748b; background: #f1f5f9; border-radius: 6px; padding: 6px 10px; border-left: 3px solid {badge_border}; margin-top: 12px; width: 100%;">
         {badge_text}
     </div>
 </div>
@@ -597,7 +597,7 @@ canvas {{
         <div style="position: relative; width: 170px; height: 170px;">
             <canvas id="cv_planet" width="170" height="170" style="position: static;"></canvas>
         </div>
-        <div id="planet_disk_caption" style="font-size: 0.70rem; color: #94a3b8; font-family: 'JetBrains Mono', monospace; margin-top: 6px; text-align: center;">
+        <div id="planet_disk_caption" style="font-size: 0.70rem; color: #64748b; font-family: 'JetBrains Mono', monospace; margin-top: 6px; text-align: center;">
             灰: --% | 白: --% | 黑: --%
         </div>
     </div>
@@ -650,12 +650,12 @@ canvas {{
     </div>
     <div class="stat-card">
         <div class="stat-title">灰雛菊覆蓋率 (中性競爭者)</div>
-        <div class="stat-val" id="stat_ag" style="color: #94a3b8;">-- %</div>
+        <div class="stat-val" id="stat_ag" style="color: #64748b;">-- %</div>
         <div class="stat-sub" id="stat_tg">局地溫: -- ℃</div>
     </div>
     <div class="stat-card">
         <div class="stat-title">白雛菊覆蓋率 (散熱)</div>
-        <div class="stat-val" id="stat_aw" style="color: #94a3b8;">-- %</div>
+        <div class="stat-val" id="stat_aw" style="color: #7c3aed;">-- %</div>
         <div class="stat-sub" id="stat_tw">局地溫: -- ℃</div>
     </div>
     <div class="stat-card">
@@ -668,10 +668,9 @@ canvas {{
 <!-- Chart View Switch Bar -->
 <div class="chart-view-switch-bar">
     <div class="switch-btn-group">
-        <button class="view-btn active" id="btn_view_curves">☀️ 光度平衡曲線相圖 (L vs 平衡狀態)</button>
-        <button class="view-btn" id="btn_view_timeseries">⏱️ 單次演化時間動態消長 (Time Dynamics)</button>
+        <span class="view-btn active" style="cursor: default;">☀️ 光度平衡曲線相圖 (L vs 平衡狀態)</span>
     </div>
-    <div id="view_mode_hint" style="font-size: 0.75rem; color: #94a3b8;">
+    <div id="view_mode_hint" style="font-size: 0.75rem; color: #64748b;">
         隨著太陽光度演變，自動即時記錄三物種平衡點並直接描繪出相圖消長與恆溫倒 U 型曲線！
     </div>
 </div>
@@ -681,8 +680,8 @@ canvas {{
         <div class="chart-header">
             <div class="chart-title" id="title_chart1">⚪ 各光度平衡覆蓋率相圖曲線 (三物種演替消長)</div>
             <div class="chart-legend" id="legend_chart1">
-                <div class="legend-item"><div class="legend-color" style="background: #94a3b8;"></div> 灰雛菊</div>
-                <div class="legend-item"><div class="legend-color" style="background: #f8fafc;"></div> 白雛菊</div>
+                <div class="legend-item"><div class="legend-color" style="background: #64748b;"></div> 灰雛菊</div>
+                <div class="legend-item"><div class="legend-color" style="background: #7c3aed;"></div> 白雛菊</div>
                 <div class="legend-item"><div class="legend-color" style="background: #475569;"></div> 黑雛菊</div>
                 <div class="legend-item"><div class="legend-color" style="background: #d97706; border-top: 1px dashed;"></div> 裸地</div>
             </div>
@@ -733,7 +732,6 @@ let state = {{
     isPlaying: false,
     pingPongDir: 1,
     simData: null,
-    chartView: 'curves',
     recordedPoints: []
 }};
 
@@ -787,13 +785,6 @@ const btnExportCsv = document.getElementById('btn_export_csv');
 const lblPointCount = document.getElementById('lbl_point_count');
 const tablePointsBody = document.getElementById('table_points_body');
 
-const btnViewCurves = document.getElementById('btn_view_curves');
-const btnViewTimeseries = document.getElementById('btn_view_timeseries');
-const viewModeHint = document.getElementById('view_mode_hint');
-const titleChart1 = document.getElementById('title_chart1');
-const titleChart2 = document.getElementById('title_chart2');
-const legendChart1 = document.getElementById('legend_chart1');
-const legendChart2 = document.getElementById('legend_chart2');
 
 const statTp = document.getElementById('stat_tp');
 const statGaeaEval = document.getElementById('stat_gaea_eval');
@@ -950,9 +941,9 @@ function drawPlanetDisk() {{
     const r = 58;
 
     const Tp = d.finalTp;
-    let haloColor = 'rgba(34, 197, 94, 0.35)';
+    let haloColor = 'rgba(124, 58, 237, 0.35)';
     if (Tp < 5.0) haloColor = 'rgba(56, 189, 248, 0.45)';
-    else if (Tp > 35.0) haloColor = 'rgba(239, 68, 68, 0.45)';
+    else if (Tp > 35.0) haloColor = 'rgba(217, 119, 6, 0.45)';
 
     // Halo
     const gradHalo = ctxPlanet.createRadialGradient(cx, cy, r * 0.85, cx, cy, r * 1.35);
@@ -979,7 +970,7 @@ function drawPlanetDisk() {{
 
     // Grey Daisy slice
     const angleG = ag * Math.PI * 2;
-    ctxPlanet.fillStyle = '#94a3b8';
+    ctxPlanet.fillStyle = '#64748b';
     ctxPlanet.beginPath();
     ctxPlanet.moveTo(cx, cy);
     ctxPlanet.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + angleG);
@@ -988,7 +979,7 @@ function drawPlanetDisk() {{
 
     // White Daisy slice
     const angleW = aw * Math.PI * 2;
-    ctxPlanet.fillStyle = '#94a3b8';
+    ctxPlanet.fillStyle = '#f8fafc';
     ctxPlanet.beginPath();
     ctxPlanet.moveTo(cx, cy);
     ctxPlanet.arc(cx, cy, r, -Math.PI / 2 + angleG, -Math.PI / 2 + angleG + angleW);
@@ -1021,7 +1012,7 @@ function drawPlanetDisk() {{
     ctxPlanet.arc(cx, cy, r, 0, Math.PI * 2);
     ctxPlanet.stroke();
 
-    planetDiskCaption.innerHTML = `灰: <b style="color:#94a3b8;">${{(ag*100).toFixed(1)}}%</b> | 白: <b style="color:#94a3b8;">${{(aw*100).toFixed(1)}}%</b> | 黑: <b style="color:#475569;">${{(ab*100).toFixed(1)}}%</b>`;
+    planetDiskCaption.innerHTML = `灰: <b style="color:#64748b;">${{(ag*100).toFixed(1)}}%</b> | 白: <b style="color:#7c3aed;">${{(aw*100).toFixed(1)}}%</b> | 黑: <b style="color:#475569;">${{(ab*100).toFixed(1)}}%</b>`;
 }}
 
 // Draw Precision Mercury Thermometer
@@ -1046,7 +1037,7 @@ function drawThermometer() {{
     // Green zone 5 to 40 degC
     const y5 = getY(5.0);
     const y40 = getY(40.0);
-    ctxThermo.fillStyle = 'rgba(34, 197, 94, 0.12)';
+    ctxThermo.fillStyle = 'rgba(37, 99, 235, 0.10)';
     ctxThermo.fillRect(tubeX - 2, y40, tubeW + 4, y5 - y40);
 
     // Ticks
@@ -1057,7 +1048,7 @@ function drawThermometer() {{
 
     ticks.forEach(tv => {{
         const y = getY(tv);
-        ctxThermo.strokeStyle = tv === 0 ? '#38bdf8' : (tv === 20 ? '#2563eb' : 'rgba(255, 255, 255, 0.15)');
+        ctxThermo.strokeStyle = tv === 0 ? '#38bdf8' : (tv === 20 ? '#2563eb' : 'rgba(100, 116, 139, 0.45)');
         ctxThermo.lineWidth = tv === 0 ? 1.5 : 1;
         ctxThermo.beginPath();
         ctxThermo.moveTo(tubeX - 8, y);
@@ -1082,7 +1073,7 @@ function drawThermometer() {{
     ctxThermo.fillText('22.5°', tubeX + tubeW + 16, yOpt);
 
     // Glass Tube
-    ctxThermo.fillStyle = 'rgba(15, 23, 42, 0.7)';
+    ctxThermo.fillStyle = 'rgba(255, 255, 255, 1)';
     ctxThermo.fillRect(tubeX, tubeY, tubeW, tubeH);
 
     // Dead planet marker
@@ -1093,13 +1084,13 @@ function drawThermometer() {{
     // Mercury column
     const yBio = Math.max(tubeY, Math.min(tubeY + tubeH, getY(d.finalTp)));
     const gradMerc = ctxThermo.createLinearGradient(tubeX, 0, tubeX + tubeW / 2, 0);
-    gradMerc.addColorStop(0, '#4ade80');
+    gradMerc.addColorStop(0, '#7c3aed');
     gradMerc.addColorStop(1, '#2563eb');
     ctxThermo.fillStyle = gradMerc;
     ctxThermo.fillRect(tubeX, yBio, tubeW / 2, (tubeY + tubeH) - yBio);
 
     // Border
-    ctxThermo.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+    ctxThermo.strokeStyle = 'rgba(100, 116, 139, 0.45)';
     ctxThermo.lineWidth = 1.5;
     ctxThermo.strokeRect(tubeX, tubeY, tubeW, tubeH);
 
@@ -1108,7 +1099,7 @@ function drawThermometer() {{
     ctxThermo.arc(tubeX + tubeW / 2, bulbY, bulbR, 0, Math.PI * 2);
     ctxThermo.fillStyle = '#2563eb';
     ctxThermo.fill();
-    ctxThermo.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+    ctxThermo.strokeStyle = 'rgba(100, 116, 139, 0.45)';
     ctxThermo.lineWidth = 1.5;
     ctxThermo.stroke();
 
@@ -1157,8 +1148,8 @@ function updateTablePoints() {{
         const rowStyle = isCur ? 'style="background: rgba(37, 99, 235, 0.16); font-weight: bold;"' : '';
         html += `<tr ${{rowStyle}}>
             <td style="color: #2563eb; font-weight: 600;">${{p.l.toFixed(2)}}</td>
-            <td style="color: #94a3b8;">${{(p.ag * 100).toFixed(1)}}%</td>
-            <td style="color: #94a3b8;">${{(p.aw * 100).toFixed(1)}}%</td>
+            <td style="color: #64748b;">${{(p.ag * 100).toFixed(1)}}%</td>
+            <td style="color: #7c3aed;">${{(p.aw * 100).toFixed(1)}}%</td>
             <td style="color: #475569;">${{(p.ab * 100).toFixed(1)}}%</td>
             <td style="color: #d97706;">${{(p.au * 100).toFixed(1)}}%</td>
             <td style="color: #2563eb;">${{p.Tp.toFixed(2)}}℃</td>
@@ -1187,45 +1178,13 @@ function exportPointsToCsv() {{
     document.body.removeChild(link);
 }}
 
-function setChartView(view) {{
-    state.chartView = view;
-    if (view === 'curves') {{
-        btnViewCurves.classList.add('active');
-        btnViewTimeseries.classList.remove('active');
-        titleChart1.innerText = '⚪ 各光度平衡覆蓋率相圖曲線 (三物種演替消長)';
-        titleChart2.innerText = '🌡️ 蓋亞恆溫調控相圖曲線 (Luminosity vs 平衡溫度)';
-        legendChart2.innerHTML = `
-            <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> 調節 Tp</div>
-            <div class="legend-item"><div class="legend-color" style="background: #d97706; border-top: 1px dashed;"></div> 死星基線</div>
-            <div class="legend-item"><div class="legend-color" style="background: #2563eb; border-radius: 50%;"></div> 當前 L</div>
-        `;
-        viewModeHint.innerText = '隨著太陽光度演變，自動即時記錄三物種平衡點並直接描繪出相圖消長與恆溫倒 U 型曲線！';
-    }} else {{
-        btnViewTimeseries.classList.add('active');
-        btnViewCurves.classList.remove('active');
-        titleChart1.innerText = '⚪ 三物種覆蓋率時間消長 (Time Dynamics)';
-        titleChart2.innerText = '🌡️ 行星與物種溫度時間動態 (Time Dynamics)';
-        legendChart2.innerHTML = `
-            <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> 行星均溫 Tp</div>
-            <div class="legend-item"><div class="legend-color" style="background: #f8fafc;"></div> 白雛菊 Tw</div>
-            <div class="legend-item"><div class="legend-color" style="background: #64748b;"></div> 黑雛菊 Tb</div>
-            <div class="legend-item"><div class="legend-color" style="background: #94a3b8; border-top: 1px dashed;"></div> 灰雛菊 Tg</div>
-            <div class="legend-item"><div class="legend-color" style="background: #d97706; border-top: 1px dashed;"></div> 死星基線</div>
-        `;
-        viewModeHint.innerText = `展示當前光度下 ${{state.itera}} 步時間動態數值演變歷程。`;
-    }}
-    drawStaticBackgrounds();
-    renderDynamicTraces();
-}}
-
 function drawStaticBackgrounds() {{
     const plotW = width - margin.left - margin.right;
     const plotH = height - margin.top - margin.bottom;
-    const isCurves = state.chartView === 'curves';
 
     // Chart 1 BG
     ctxBg1.clearRect(0, 0, width, height);
-    ctxBg1.fillStyle = 'rgba(15, 23, 42, 0.45)';
+    ctxBg1.fillStyle = 'rgba(255, 255, 255, 1)';
     ctxBg1.fillRect(margin.left, margin.top, plotW, plotH);
 
     const yTicks1 = [0.0, 0.2, 0.4, 0.6, 0.8, 1.0];
@@ -1233,7 +1192,7 @@ function drawStaticBackgrounds() {{
     ctxBg1.fillStyle = '#64748b';
     ctxBg1.textAlign = 'right';
     ctxBg1.textBaseline = 'middle';
-    ctxBg1.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+    ctxBg1.strokeStyle = 'rgba(148, 163, 184, 0.25)';
     ctxBg1.lineWidth = 1;
 
     yTicks1.forEach(val => {{
@@ -1248,61 +1207,45 @@ function drawStaticBackgrounds() {{
     ctxBg1.textAlign = 'center';
     ctxBg1.textBaseline = 'top';
 
-    if (isCurves) {{
-        const lMin = 0.5, lMax = 1.8;
-        const lTicks = [0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8];
-        lTicks.forEach(lv => {{
-            const x = margin.left + plotW * ((lv - lMin) / (lMax - lMin));
-            ctxBg1.beginPath();
-            ctxBg1.moveTo(x, margin.top);
-            ctxBg1.lineTo(x, margin.top + plotH);
-            ctxBg1.stroke();
-            ctxBg1.fillText(lv.toFixed(1), x, margin.top + plotH + 8);
-        }});
-        const x1 = margin.left + plotW * ((1.0 - lMin) / (lMax - lMin));
-        ctxBg1.save();
-        ctxBg1.setLineDash([2, 4]);
-        ctxBg1.strokeStyle = 'rgba(37, 99, 235, 0.25)';
+    const lMin = 0.5, lMax = 1.8;
+    const lTicks = [0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8];
+    lTicks.forEach(lv => {{
+        const x = margin.left + plotW * ((lv - lMin) / (lMax - lMin));
         ctxBg1.beginPath();
-        ctxBg1.moveTo(x1, margin.top);
-        ctxBg1.lineTo(x1, margin.top + plotH);
+        ctxBg1.moveTo(x, margin.top);
+        ctxBg1.lineTo(x, margin.top + plotH);
         ctxBg1.stroke();
-        ctxBg1.restore();
+        ctxBg1.fillText(lv.toFixed(1), x, margin.top + plotH + 8);
+    }});
+    const x1 = margin.left + plotW * ((1.0 - lMin) / (lMax - lMin));
+    ctxBg1.save();
+    ctxBg1.setLineDash([2, 4]);
+    ctxBg1.strokeStyle = 'rgba(37, 99, 235, 0.25)';
+    ctxBg1.beginPath();
+    ctxBg1.moveTo(x1, margin.top);
+    ctxBg1.lineTo(x1, margin.top + plotH);
+    ctxBg1.stroke();
+    ctxBg1.restore();
 
-        ctxBg1.fillStyle = '#2563eb';
-        ctxBg1.font = '11px "Plus Jakarta Sans", sans-serif';
-        ctxBg1.fillText('太陽光度 L (Luminosity)', margin.left + plotW / 2, margin.top + plotH + 24);
-    }} else {{
-        const xMax = Math.max(state.itera * window.visibleIterationFraction, 1e-9);
-        const xStep = Math.max(2, Math.round(xMax / 6));
-        for (let xVal = 0; xVal <= xMax; xVal += xStep) {{
-            const x = margin.left + plotW * (xVal / xMax);
-            ctxBg1.beginPath();
-            ctxBg1.moveTo(x, margin.top);
-            ctxBg1.lineTo(x, margin.top + plotH);
-            ctxBg1.stroke();
-            ctxBg1.fillText(xVal, x, margin.top + plotH + 8);
-        }}
-        ctxBg1.fillStyle = '#64748b';
-        ctxBg1.fillText('迭代步數 (Iterations)', margin.left + plotW / 2, margin.top + plotH + 24);
-    }}
-
-    ctxBg1.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctxBg1.fillStyle = '#2563eb';
+    ctxBg1.font = '11px "Plus Jakarta Sans", sans-serif';
+    ctxBg1.fillText('太陽光度 L (Luminosity)', margin.left + plotW / 2, margin.top + plotH + 24);
+    ctxBg1.strokeStyle = 'rgba(148, 163, 184, 0.25)';
     ctxBg1.strokeRect(margin.left, margin.top, plotW, plotH);
 
     // Chart 2 BG
     ctxBg2.clearRect(0, 0, width, height);
-    ctxBg2.fillStyle = 'rgba(15, 23, 42, 0.45)';
+    ctxBg2.fillStyle = 'rgba(255, 255, 255, 1)';
     ctxBg2.fillRect(margin.left, margin.top, plotW, plotH);
 
-    const yMin2 = isCurves ? 0.0 : -40.0, yMax2 = 50.0;
-    const yTicks2 = isCurves ? [0, 10, 20, 30, 40, 50] : [-40, -20, 0, 20, 40];
+    const yMin2 = 0.0, yMax2 = 50.0;
+    const yTicks2 = [0, 10, 20, 30, 40, 50];
 
     ctxBg2.font = '11px "JetBrains Mono", monospace';
     ctxBg2.fillStyle = '#64748b';
     ctxBg2.textAlign = 'right';
     ctxBg2.textBaseline = 'middle';
-    ctxBg2.strokeStyle = 'rgba(255, 255, 255, 0.07)';
+    ctxBg2.strokeStyle = 'rgba(148, 163, 184, 0.25)';
     ctxBg2.lineWidth = 1;
 
     yTicks2.forEach(val => {{
@@ -1330,46 +1273,27 @@ function drawStaticBackgrounds() {{
     ctxBg2.textAlign = 'center';
     ctxBg2.textBaseline = 'top';
 
-    if (isCurves) {{
-        const lMin = 0.5, lMax = 1.8;
-        const lTicks = [0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8];
-        lTicks.forEach(lv => {{
-            const x = margin.left + plotW * ((lv - lMin) / (lMax - lMin));
-            ctxBg2.beginPath();
-            ctxBg2.moveTo(x, margin.top);
-            ctxBg2.lineTo(x, margin.top + plotH);
-            ctxBg2.stroke();
-            ctxBg2.fillText(lv.toFixed(1), x, margin.top + plotH + 8);
-        }});
-        const x1 = margin.left + plotW * ((1.0 - lMin) / (lMax - lMin));
-        ctxBg2.save();
-        ctxBg2.setLineDash([2, 4]);
-        ctxBg2.strokeStyle = 'rgba(37, 99, 235, 0.25)';
+    lTicks.forEach(lv => {{
+        const x = margin.left + plotW * ((lv - lMin) / (lMax - lMin));
         ctxBg2.beginPath();
-        ctxBg2.moveTo(x1, margin.top);
-        ctxBg2.lineTo(x1, margin.top + plotH);
+        ctxBg2.moveTo(x, margin.top);
+        ctxBg2.lineTo(x, margin.top + plotH);
         ctxBg2.stroke();
-        ctxBg2.restore();
+        ctxBg2.fillText(lv.toFixed(1), x, margin.top + plotH + 8);
+    }});
+    ctxBg2.save();
+    ctxBg2.setLineDash([2, 4]);
+    ctxBg2.strokeStyle = 'rgba(37, 99, 235, 0.25)';
+    ctxBg2.beginPath();
+    ctxBg2.moveTo(x1, margin.top);
+    ctxBg2.lineTo(x1, margin.top + plotH);
+    ctxBg2.stroke();
+    ctxBg2.restore();
 
-        ctxBg2.fillStyle = '#2563eb';
-        ctxBg2.font = '11px "Plus Jakarta Sans", sans-serif';
-        ctxBg2.fillText('太陽光度 L (Luminosity)', margin.left + plotW / 2, margin.top + plotH + 24);
-    }} else {{
-        const xMax = Math.max(state.itera * window.visibleIterationFraction, 1e-9);
-        const xStep = Math.max(2, Math.round(xMax / 6));
-        for (let xVal = 0; xVal <= xMax; xVal += xStep) {{
-            const x = margin.left + plotW * (xVal / xMax);
-            ctxBg2.beginPath();
-            ctxBg2.moveTo(x, margin.top);
-            ctxBg2.lineTo(x, margin.top + plotH);
-            ctxBg2.stroke();
-            ctxBg2.fillText(xVal, x, margin.top + plotH + 8);
-        }}
-        ctxBg2.fillStyle = '#64748b';
-        ctxBg2.fillText('迭代步數 (Iterations)', margin.left + plotW / 2, margin.top + plotH + 24);
-    }}
-
-    ctxBg2.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctxBg2.fillStyle = '#2563eb';
+    ctxBg2.font = '11px "Plus Jakarta Sans", sans-serif';
+    ctxBg2.fillText('太陽光度 L (Luminosity)', margin.left + plotW / 2, margin.top + plotH + 24);
+    ctxBg2.strokeStyle = 'rgba(148, 163, 184, 0.25)';
     ctxBg2.strokeRect(margin.left, margin.top, plotW, plotH);
 }}
 
@@ -1379,237 +1303,42 @@ function renderDynamicTraces() {{
     const plotW = width - margin.left - margin.right;
     const plotH = height - margin.top - margin.bottom;
     const d = state.simData;
-    const isCurves = state.chartView === 'curves';
 
-    if (isCurves) {{
-        const lMin = 0.5, lMax = 1.8;
-        const pts = state.recordedPoints;
+    const lMin = 0.5, lMax = 1.8;
+    const pts = state.recordedPoints;
 
-        // Chart 1: Coverages vs L
-        ctxFg1.clearRect(0, 0, width, height);
-        ctxFg1.save();
-        ctxFg1.beginPath();
-        ctxFg1.rect(margin.left, margin.top, plotW, plotH);
-        ctxFg1.clip();
+    // Chart 1: Coverages vs L
+    ctxFg1.clearRect(0, 0, width, height);
+    ctxFg1.save();
+    ctxFg1.beginPath();
+    ctxFg1.rect(margin.left, margin.top, plotW, plotH);
+    ctxFg1.clip();
 
-        if (pts.length > 0) {{
-            // Bare ground
-            ctxFg1.strokeStyle = '#d97706';
-            ctxFg1.lineWidth = 1.8;
-            ctxFg1.setLineDash([4, 3]);
-            ctxFg1.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - p.au);
-                if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-            }});
-            ctxFg1.stroke();
-            ctxFg1.setLineDash([]);
-
-            // Grey Daisy
-            ctxFg1.shadowBlur = 6;
-            ctxFg1.shadowColor = '#94a3b8';
-            ctxFg1.strokeStyle = '#94a3b8';
-            ctxFg1.lineWidth = 2.8;
-            ctxFg1.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - p.ag);
-                if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-            }});
-            ctxFg1.stroke();
-
-            // Black Daisy
-            ctxFg1.shadowBlur = 6;
-            ctxFg1.shadowColor = '#475569';
-            ctxFg1.strokeStyle = '#475569';
-            ctxFg1.lineWidth = 2.6;
-            ctxFg1.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - p.ab);
-                if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-            }});
-            ctxFg1.stroke();
-
-            // White Daisy
-            ctxFg1.shadowBlur = 8;
-            ctxFg1.shadowColor = '#ffffff';
-            ctxFg1.strokeStyle = '#94a3b8';
-            ctxFg1.lineWidth = 3.0;
-            ctxFg1.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - p.aw);
-                if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-            }});
-            ctxFg1.stroke();
-            ctxFg1.shadowBlur = 0;
-
-            // Dots
-            pts.forEach(p => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                ctxFg1.fillStyle = '#94a3b8';
-                ctxFg1.beginPath();
-                ctxFg1.arc(x, margin.top + plotH * (1.0 - p.ag), 2.5, 0, Math.PI * 2);
-                ctxFg1.fill();
-
-                ctxFg1.fillStyle = '#94a3b8';
-                ctxFg1.beginPath();
-                ctxFg1.arc(x, margin.top + plotH * (1.0 - p.aw), 2.5, 0, Math.PI * 2);
-                ctxFg1.fill();
-
-                ctxFg1.fillStyle = '#475569';
-                ctxFg1.beginPath();
-                ctxFg1.arc(x, margin.top + plotH * (1.0 - p.ab), 2.5, 0, Math.PI * 2);
-                ctxFg1.fill();
-
-                ctxFg1.fillStyle = '#d97706';
-                ctxFg1.beginPath();
-                ctxFg1.arc(x, margin.top + plotH * (1.0 - p.au), 2.0, 0, Math.PI * 2);
-                ctxFg1.fill();
-            }});
-        }}
-
-        // Cursor line
-        const xCur1 = margin.left + plotW * ((state.l_val - lMin) / (lMax - lMin));
-        if (xCur1 >= margin.left && xCur1 <= margin.left + plotW) {{
-            ctxFg1.save();
-            ctxFg1.setLineDash([3, 3]);
-            ctxFg1.strokeStyle = '#2563eb';
-            ctxFg1.lineWidth = 1.5;
-            ctxFg1.beginPath();
-            ctxFg1.moveTo(xCur1, margin.top);
-            ctxFg1.lineTo(xCur1, margin.top + plotH);
-            ctxFg1.stroke();
-            ctxFg1.restore();
-
-            const yCurG = margin.top + plotH * (1.0 - d.finalAg);
-            const yCurW = margin.top + plotH * (1.0 - d.finalAw);
-            const yCurB = margin.top + plotH * (1.0 - d.finalAb);
-            const yCurU = margin.top + plotH * (1.0 - d.finalAu);
-            ctxFg1.fillStyle = '#2563eb';
-            [yCurG, yCurW, yCurB, yCurU].forEach(yPos => {{
-                ctxFg1.beginPath();
-                ctxFg1.arc(xCur1, yPos, 4.0, 0, Math.PI * 2);
-                ctxFg1.fill();
-            }});
-        }}
-        ctxFg1.restore();
-
-        // Chart 2: Temperature vs L
-        ctxFg2.clearRect(0, 0, width, height);
-        const yMin2 = 0.0, yMax2 = 50.0;
-        ctxFg2.save();
-        ctxFg2.beginPath();
-        ctxFg2.rect(margin.left, margin.top, plotW, plotH);
-        ctxFg2.clip();
-
-        if (pts.length > 0) {{
-            // Abiotic Baseline
-            ctxFg2.strokeStyle = '#d97706';
-            ctxFg2.lineWidth = 2.0;
-            ctxFg2.setLineDash([5, 4]);
-            ctxFg2.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - (p.Tnobio - yMin2) / (yMax2 - yMin2));
-                if (i === 0) ctxFg2.moveTo(x, y); else ctxFg2.lineTo(x, y);
-            }});
-            ctxFg2.stroke();
-            ctxFg2.setLineDash([]);
-
-            // Regulated Temperature
-            ctxFg2.shadowBlur = 10;
-            ctxFg2.shadowColor = '#2563eb';
-            ctxFg2.strokeStyle = '#2563eb';
-            ctxFg2.lineWidth = 3.2;
-            ctxFg2.beginPath();
-            pts.forEach((p, i) => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                const y = margin.top + plotH * (1.0 - (p.Tp - yMin2) / (yMax2 - yMin2));
-                if (i === 0) ctxFg2.moveTo(x, y); else ctxFg2.lineTo(x, y);
-            }});
-            ctxFg2.stroke();
-            ctxFg2.shadowBlur = 0;
-
-            // Dots
-            pts.forEach(p => {{
-                const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                ctxFg2.fillStyle = '#d97706';
-                ctxFg2.beginPath();
-                ctxFg2.arc(x, margin.top + plotH * (1.0 - (p.Tnobio - yMin2) / (yMax2 - yMin2)), 2.5, 0, Math.PI * 2);
-                ctxFg2.fill();
-
-                ctxFg2.fillStyle = '#2563eb';
-                ctxFg2.beginPath();
-                ctxFg2.arc(x, margin.top + plotH * (1.0 - (p.Tp - yMin2) / (yMax2 - yMin2)), 3.5, 0, Math.PI * 2);
-                ctxFg2.fill();
-            }});
-        }}
-
-        const xCur2 = margin.left + plotW * ((state.l_val - lMin) / (lMax - lMin));
-        if (xCur2 >= margin.left && xCur2 <= margin.left + plotW) {{
-            ctxFg2.save();
-            ctxFg2.setLineDash([3, 3]);
-            ctxFg2.strokeStyle = '#2563eb';
-            ctxFg2.lineWidth = 1.5;
-            ctxFg2.beginPath();
-            ctxFg2.moveTo(xCur2, margin.top);
-            ctxFg2.lineTo(xCur2, margin.top + plotH);
-            ctxFg2.stroke();
-            ctxFg2.restore();
-
-            const yCurTp = margin.top + plotH * (1.0 - (d.finalTp - yMin2) / (yMax2 - yMin2));
-            const yCurDead = margin.top + plotH * (1.0 - (d.Tnobio - yMin2) / (yMax2 - yMin2));
-            ctxFg2.fillStyle = '#2563eb';
-            ctxFg2.shadowBlur = 8;
-            ctxFg2.shadowColor = '#2563eb';
-            ctxFg2.beginPath();
-            ctxFg2.arc(xCur2, yCurTp, 5.5, 0, Math.PI * 2);
-            ctxFg2.fill();
-            ctxFg2.beginPath();
-            ctxFg2.arc(xCur2, yCurDead, 4.0, 0, Math.PI * 2);
-            ctxFg2.fill();
-            ctxFg2.shadowBlur = 0;
-        }}
-        ctxFg2.restore();
-
-    }} else {{
-        // Timeseries mode
-        const xMax = Math.max(state.itera * window.visibleIterationFraction, 1e-9);
-
-        // Chart 1
-        ctxFg1.clearRect(0, 0, width, height);
-        ctxFg1.save();
-        ctxFg1.beginPath();
-        ctxFg1.rect(margin.left, margin.top, plotW, plotH);
-        ctxFg1.clip();
-
+    if (pts.length > 0) {{
         // Bare ground
         ctxFg1.strokeStyle = '#d97706';
         ctxFg1.lineWidth = 1.8;
         ctxFg1.setLineDash([4, 3]);
         ctxFg1.beginPath();
-        for (let i = 0; i < d.t.length; i++) {{
-            const x = margin.left + plotW * (i / xMax);
-            const y = margin.top + plotH * (1.0 - d.au[i]);
+        pts.forEach((p, i) => {{
+            const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
+            const y = margin.top + plotH * (1.0 - p.au);
             if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-        }}
+        }});
         ctxFg1.stroke();
         ctxFg1.setLineDash([]);
 
         // Grey Daisy
         ctxFg1.shadowBlur = 6;
-        ctxFg1.shadowColor = '#94a3b8';
-        ctxFg1.strokeStyle = '#94a3b8';
+        ctxFg1.shadowColor = '#64748b';
+        ctxFg1.strokeStyle = '#64748b';
         ctxFg1.lineWidth = 2.8;
         ctxFg1.beginPath();
-        for (let i = 0; i < d.t.length; i++) {{
-            const x = margin.left + plotW * (i / xMax);
-            const y = margin.top + plotH * (1.0 - d.ag[i]);
+        pts.forEach((p, i) => {{
+            const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
+            const y = margin.top + plotH * (1.0 - p.ag);
             if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-        }}
+        }});
         ctxFg1.stroke();
 
         // Black Daisy
@@ -1618,94 +1347,155 @@ function renderDynamicTraces() {{
         ctxFg1.strokeStyle = '#475569';
         ctxFg1.lineWidth = 2.6;
         ctxFg1.beginPath();
-        for (let i = 0; i < d.t.length; i++) {{
-            const x = margin.left + plotW * (i / xMax);
-            const y = margin.top + plotH * (1.0 - d.ab[i]);
+        pts.forEach((p, i) => {{
+            const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
+            const y = margin.top + plotH * (1.0 - p.ab);
             if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-        }}
+        }});
         ctxFg1.stroke();
 
         // White Daisy
         ctxFg1.shadowBlur = 8;
         ctxFg1.shadowColor = '#ffffff';
-        ctxFg1.strokeStyle = '#94a3b8';
+        ctxFg1.strokeStyle = '#7c3aed';
         ctxFg1.lineWidth = 3.0;
         ctxFg1.beginPath();
-        for (let i = 0; i < d.t.length; i++) {{
-            const x = margin.left + plotW * (i / xMax);
-            const y = margin.top + plotH * (1.0 - d.aw[i]);
+        pts.forEach((p, i) => {{
+            const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
+            const y = margin.top + plotH * (1.0 - p.aw);
             if (i === 0) ctxFg1.moveTo(x, y); else ctxFg1.lineTo(x, y);
-        }}
+        }});
+        ctxFg1.stroke();
+        ctxFg1.shadowBlur = 0;
+
+        // Dots
+        pts.forEach(p => {{
+            const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
+            ctxFg1.fillStyle = '#64748b';
+            ctxFg1.beginPath();
+            ctxFg1.arc(x, margin.top + plotH * (1.0 - p.ag), 2.5, 0, Math.PI * 2);
+            ctxFg1.fill();
+
+            ctxFg1.fillStyle = '#7c3aed';
+            ctxFg1.beginPath();
+            ctxFg1.arc(x, margin.top + plotH * (1.0 - p.aw), 2.5, 0, Math.PI * 2);
+            ctxFg1.fill();
+
+            ctxFg1.fillStyle = '#475569';
+            ctxFg1.beginPath();
+            ctxFg1.arc(x, margin.top + plotH * (1.0 - p.ab), 2.5, 0, Math.PI * 2);
+            ctxFg1.fill();
+
+            ctxFg1.fillStyle = '#d97706';
+            ctxFg1.beginPath();
+            ctxFg1.arc(x, margin.top + plotH * (1.0 - p.au), 2.0, 0, Math.PI * 2);
+            ctxFg1.fill();
+        }});
+    }}
+
+    // Cursor line
+    const xCur1 = margin.left + plotW * ((state.l_val - lMin) / (lMax - lMin));
+    if (xCur1 >= margin.left && xCur1 <= margin.left + plotW) {{
+        ctxFg1.save();
+        ctxFg1.setLineDash([3, 3]);
+        ctxFg1.strokeStyle = '#2563eb';
+        ctxFg1.lineWidth = 1.5;
+        ctxFg1.beginPath();
+        ctxFg1.moveTo(xCur1, margin.top);
+        ctxFg1.lineTo(xCur1, margin.top + plotH);
         ctxFg1.stroke();
         ctxFg1.restore();
 
-        // Chart 2
-        ctxFg2.clearRect(0, 0, width, height);
-        const yMin2 = -40.0, yMax2 = 50.0;
-        ctxFg2.save();
-        ctxFg2.beginPath();
-        ctxFg2.rect(margin.left, margin.top, plotW, plotH);
-        ctxFg2.clip();
+        const yCurG = margin.top + plotH * (1.0 - d.finalAg);
+        const yCurW = margin.top + plotH * (1.0 - d.finalAw);
+        const yCurB = margin.top + plotH * (1.0 - d.finalAb);
+        const yCurU = margin.top + plotH * (1.0 - d.finalAu);
+        ctxFg1.fillStyle = '#2563eb';
+        [yCurG, yCurW, yCurB, yCurU].forEach(yPos => {{
+            ctxFg1.beginPath();
+            ctxFg1.arc(xCur1, yPos, 4.0, 0, Math.PI * 2);
+            ctxFg1.fill();
+        }});
+    }}
+    ctxFg1.restore();
 
-        const yDead = margin.top + plotH * (1.0 - (d.Tnobio - yMin2) / (yMax2 - yMin2));
-        ctxFg2.setLineDash([5, 4]);
+    // Chart 2: Temperature vs L
+    ctxFg2.clearRect(0, 0, width, height);
+    const yMin2 = 0.0, yMax2 = 50.0;
+    ctxFg2.save();
+    ctxFg2.beginPath();
+    ctxFg2.rect(margin.left, margin.top, plotW, plotH);
+    ctxFg2.clip();
+
+    if (pts.length > 0) {{
+        // Abiotic Baseline
         ctxFg2.strokeStyle = '#d97706';
         ctxFg2.lineWidth = 2.0;
+        ctxFg2.setLineDash([5, 4]);
         ctxFg2.beginPath();
-        ctxFg2.moveTo(margin.left, yDead);
-        ctxFg2.lineTo(margin.left + plotW, yDead);
+        pts.forEach((p, i) => {{
+            const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
+            const y = margin.top + plotH * (1.0 - (p.Tnobio - yMin2) / (yMax2 - yMin2));
+            if (i === 0) ctxFg2.moveTo(x, y); else ctxFg2.lineTo(x, y);
+        }});
         ctxFg2.stroke();
         ctxFg2.setLineDash([]);
 
-        // Grey daisy local temp
-        ctxFg2.setLineDash([3, 3]);
-        ctxFg2.strokeStyle = '#94a3b8';
-        ctxFg2.lineWidth = 1.8;
-        ctxFg2.beginPath();
-        for (let i = 0; i < d.t.length; i++) {{
-            const x = margin.left + plotW * (i / xMax);
-            const y = margin.top + plotH * (1.0 - (d.Tg[i] - yMin2) / (yMax2 - yMin2));
-            if (i === 0) ctxFg2.moveTo(x, y); else ctxFg2.lineTo(x, y);
-        }}
-        ctxFg2.stroke();
-        ctxFg2.setLineDash([]);
-
-        // White daisy local temperature
-        ctxFg2.strokeStyle = '#94a3b8';
-        ctxFg2.lineWidth = 2.2;
-        ctxFg2.beginPath();
-        for (let i = 0; i < d.t.length; i++) {{
-            const x = margin.left + plotW * (i / xMax);
-            const y = margin.top + plotH * (1.0 - (d.Tw[i] - yMin2) / (yMax2 - yMin2));
-            if (i === 0) ctxFg2.moveTo(x, y); else ctxFg2.lineTo(x, y);
-        }}
-        ctxFg2.stroke();
-
-        // Black daisy local temperature
-        ctxFg2.strokeStyle = '#64748b';
-        ctxFg2.lineWidth = 2.2;
-        ctxFg2.beginPath();
-        for (let i = 0; i < d.t.length; i++) {{
-            const x = margin.left + plotW * (i / xMax);
-            const y = margin.top + plotH * (1.0 - (d.Tb[i] - yMin2) / (yMax2 - yMin2));
-            if (i === 0) ctxFg2.moveTo(x, y); else ctxFg2.lineTo(x, y);
-        }}
-        ctxFg2.stroke();
-
-        // Planet temp
-        ctxFg2.shadowBlur = 8;
+        // Regulated Temperature
+        ctxFg2.shadowBlur = 10;
         ctxFg2.shadowColor = '#2563eb';
         ctxFg2.strokeStyle = '#2563eb';
         ctxFg2.lineWidth = 3.2;
         ctxFg2.beginPath();
-        for (let i = 0; i < d.t.length; i++) {{
-            const x = margin.left + plotW * (i / xMax);
-            const y = margin.top + plotH * (1.0 - (d.Tp[i] - yMin2) / (yMax2 - yMin2));
+        pts.forEach((p, i) => {{
+            const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
+            const y = margin.top + plotH * (1.0 - (p.Tp - yMin2) / (yMax2 - yMin2));
             if (i === 0) ctxFg2.moveTo(x, y); else ctxFg2.lineTo(x, y);
-        }}
+        }});
+        ctxFg2.stroke();
+        ctxFg2.shadowBlur = 0;
+
+        // Dots
+        pts.forEach(p => {{
+            const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
+            ctxFg2.fillStyle = '#d97706';
+            ctxFg2.beginPath();
+            ctxFg2.arc(x, margin.top + plotH * (1.0 - (p.Tnobio - yMin2) / (yMax2 - yMin2)), 2.5, 0, Math.PI * 2);
+            ctxFg2.fill();
+
+            ctxFg2.fillStyle = '#2563eb';
+            ctxFg2.beginPath();
+            ctxFg2.arc(x, margin.top + plotH * (1.0 - (p.Tp - yMin2) / (yMax2 - yMin2)), 3.5, 0, Math.PI * 2);
+            ctxFg2.fill();
+        }});
+    }}
+
+    const xCur2 = margin.left + plotW * ((state.l_val - lMin) / (lMax - lMin));
+    if (xCur2 >= margin.left && xCur2 <= margin.left + plotW) {{
+        ctxFg2.save();
+        ctxFg2.setLineDash([3, 3]);
+        ctxFg2.strokeStyle = '#2563eb';
+        ctxFg2.lineWidth = 1.5;
+        ctxFg2.beginPath();
+        ctxFg2.moveTo(xCur2, margin.top);
+        ctxFg2.lineTo(xCur2, margin.top + plotH);
         ctxFg2.stroke();
         ctxFg2.restore();
+
+        const yCurTp = margin.top + plotH * (1.0 - (d.finalTp - yMin2) / (yMax2 - yMin2));
+        const yCurDead = margin.top + plotH * (1.0 - (d.Tnobio - yMin2) / (yMax2 - yMin2));
+        ctxFg2.fillStyle = '#2563eb';
+        ctxFg2.shadowBlur = 8;
+        ctxFg2.shadowColor = '#2563eb';
+        ctxFg2.beginPath();
+        ctxFg2.arc(xCur2, yCurTp, 5.5, 0, Math.PI * 2);
+        ctxFg2.fill();
+        ctxFg2.beginPath();
+        ctxFg2.arc(xCur2, yCurDead, 4.0, 0, Math.PI * 2);
+        ctxFg2.fill();
+        ctxFg2.shadowBlur = 0;
     }}
+    ctxFg2.restore();
 
     // Update Stats
     statTp.innerText = d.finalTp.toFixed(2) + ' ℃';
@@ -1902,7 +1692,7 @@ function exportSnapshotPng() {{
     const ctx = outCv.getContext('2d');
     ctx.scale(dpr, dpr);
 
-    ctx.fillStyle = '#0b1120';
+    ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, totalW, totalH);
 
     ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
@@ -1911,7 +1701,7 @@ function exportSnapshotPng() {{
     ctx.fillText(`Daisyworld 0D 灰雛菊三物種世界實測 - [${{modeName}}]`, pad, pad + 18);
 
     ctx.font = '12px "JetBrains Mono", monospace';
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#64748b';
     ctx.fillText(`光度 L: ${{state.l_val.toFixed(2)}} | Tp: ${{state.simData.finalTp.toFixed(2)}}℃ | 死星基線: ${{state.simData.Tnobio.toFixed(1)}}℃ | 灰: ${{(state.simData.finalAg*100).toFixed(1)}}% | 白: ${{(state.simData.finalAw*100).toFixed(1)}}% | 黑: ${{(state.simData.finalAb*100).toFixed(1)}}%`, pad, pad + 40);
 
     ctx.drawImage(bg1, pad, pad + headerH, width, height);
@@ -1945,13 +1735,13 @@ function initRecordCanvas() {{
 
 function updateRecordFrame() {{
     if (!isRecording || !recordCtx || !state.simData) return;
-    recordCtx.fillStyle = '#0b1120';
+    recordCtx.fillStyle = '#ffffff';
     recordCtx.fillRect(0, 0, 1200, 680);
 
     recordCtx.fillStyle = '#2563eb';
     recordCtx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
     recordCtx.fillText('Daisyworld Dynamic Evolution Lab (0D Grey - 3 Species)', 25, 35);
-    recordCtx.fillStyle = '#94a3b8';
+    recordCtx.fillStyle = '#64748b';
     recordCtx.font = '13px "JetBrains Mono", monospace';
     recordCtx.fillText(`L=${{state.l_val.toFixed(2)}} | Tp=${{state.simData.finalTp.toFixed(2)}}℃ | Ag=${{(state.simData.finalAg*100).toFixed(1)}}% | Aw=${{(state.simData.finalAw*100).toFixed(1)}}% | Ab=${{(state.simData.finalAb*100).toFixed(1)}}%`, 25, 60);
 
@@ -2037,8 +1827,6 @@ btnClearPoints.addEventListener('click', () => {{
 }});
 
 btnExportCsv.addEventListener('click', exportPointsToCsv);
-btnViewCurves.addEventListener('click', () => setChartView('curves'));
-btnViewTimeseries.addEventListener('click', () => setChartView('timeseries'));
 
 btnToggleAdv.addEventListener('click', () => {{
     const isHidden = advancedPanel.style.display === 'none';
@@ -2090,33 +1878,19 @@ fg1.addEventListener('mousemove', e => {{
     const mouseX = e.clientX - rect.left;
     const plotW = width - margin.left - margin.right;
     if (mouseX >= margin.left && mouseX <= margin.left + plotW) {{
-        if (state.chartView === 'curves') {{
-            const lMin = 0.5, lMax = 1.8;
-            const targetL = lMin + ((mouseX - margin.left) / plotW) * (lMax - lMin);
-            let closest = null, minDist = 0.08;
-            state.recordedPoints.forEach(p => {{
-                const dist = Math.abs(p.l - targetL);
-                if (dist < minDist) {{ minDist = dist; closest = p; }}
-            }});
-            if (closest) {{
-                tooltip.style.display = 'block';
-                tooltip.style.left = (e.clientX + 14) + 'px';
-                tooltip.style.top = (e.clientY - 25) + 'px';
-                tooltip.innerHTML = `<b style="color: #2563eb;">平衡光度 L: ${{closest.l.toFixed(2)}}</b><br>灰雛菊: ${{(closest.ag * 100).toFixed(1)}}%<br>白雛菊: ${{(closest.aw * 100).toFixed(1)}}%<br>黑雛菊: ${{(closest.ab * 100).toFixed(1)}}%<br>裸地: ${{(closest.au * 100).toFixed(1)}}%`;
-                return;
-            }}
-        }} else {{
-            const normX = (mouseX - margin.left) / plotW;
-            const visibleSteps = Math.round(state.itera * window.visibleIterationFraction);
-            const idx = Math.min(visibleSteps, Math.max(0, Math.round(normX * visibleSteps)));
-            const d = state.simData;
-            if (d && d.t && d.t[idx] !== undefined) {{
-                tooltip.style.display = 'block';
-                tooltip.style.left = (e.clientX + 14) + 'px';
-                tooltip.style.top = (e.clientY - 25) + 'px';
-                tooltip.innerHTML = `時間: ${{d.t[idx].toFixed(1)}}<br>灰雛菊: ${{(d.ag[idx] * 100).toFixed(1)}}%<br>白雛菊: ${{(d.aw[idx] * 100).toFixed(1)}}%<br>黑雛菊: ${{(d.ab[idx] * 100).toFixed(1)}}%<br>裸地: ${{(d.au[idx] * 100).toFixed(1)}}%<br>均溫: ${{d.Tp[idx].toFixed(2)}}℃`;
-                return;
-            }}
+        const lMin = 0.5, lMax = 1.8;
+        const targetL = lMin + ((mouseX - margin.left) / plotW) * (lMax - lMin);
+        let closest = null, minDist = 0.08;
+        state.recordedPoints.forEach(p => {{
+            const dist = Math.abs(p.l - targetL);
+            if (dist < minDist) {{ minDist = dist; closest = p; }}
+        }});
+        if (closest) {{
+            tooltip.style.display = 'block';
+            tooltip.style.left = (e.clientX + 14) + 'px';
+            tooltip.style.top = (e.clientY - 25) + 'px';
+            tooltip.innerHTML = `<b style="color: #2563eb;">平衡光度 L: ${{closest.l.toFixed(2)}}</b><br>灰雛菊: ${{(closest.ag * 100).toFixed(1)}}%<br>白雛菊: ${{(closest.aw * 100).toFixed(1)}}%<br>黑雛菊: ${{(closest.ab * 100).toFixed(1)}}%<br>裸地: ${{(closest.au * 100).toFixed(1)}}%`;
+            return;
         }}
     }}
     tooltip.style.display = 'none';
@@ -2132,34 +1906,20 @@ fg2.addEventListener('mousemove', e => {{
     const mouseX = e.clientX - rect.left;
     const plotW = width - margin.left - margin.right;
     if (mouseX >= margin.left && mouseX <= margin.left + plotW) {{
-        if (state.chartView === 'curves') {{
-            const lMin = 0.5, lMax = 1.8;
-            const targetL = lMin + ((mouseX - margin.left) / plotW) * (lMax - lMin);
-            let closest = null, minDist = 0.08;
-            state.recordedPoints.forEach(p => {{
-                const dist = Math.abs(p.l - targetL);
-                if (dist < minDist) {{ minDist = dist; closest = p; }}
-            }});
-            if (closest) {{
-                tooltip.style.display = 'block';
-                tooltip.style.left = (e.clientX + 14) + 'px';
-                tooltip.style.top = (e.clientY - 25) + 'px';
-                const diff = closest.Tp - closest.Tnobio;
-                tooltip.innerHTML = `<b style="color: #2563eb;">平衡光度 L: ${{closest.l.toFixed(2)}}</b><br>調控均溫: <span style="color:#2563eb;">${{closest.Tp.toFixed(2)}}℃</span><br>死星基線: <span style="color:#d97706;">${{closest.Tnobio.toFixed(1)}}℃</span><br>調節溫差: ${{(diff >= 0 ? '+' : '')}}${{diff.toFixed(2)}}℃`;
-                return;
-            }}
-        }} else {{
-            const normX = (mouseX - margin.left) / plotW;
-            const visibleSteps = Math.round(state.itera * window.visibleIterationFraction);
-            const idx = Math.min(visibleSteps, Math.max(0, Math.round(normX * visibleSteps)));
-            const d = state.simData;
-            if (d && d.t && d.t[idx] !== undefined) {{
-                tooltip.style.display = 'block';
-                tooltip.style.left = (e.clientX + 14) + 'px';
-                tooltip.style.top = (e.clientY - 25) + 'px';
-                tooltip.innerHTML = `時間: ${{d.t[idx].toFixed(1)}}<br>行星均溫: ${{d.Tp[idx].toFixed(2)}}℃<br>灰雛菊局地: ${{d.Tg[idx].toFixed(2)}}℃<br>白雛菊局地: ${{d.Tw[idx].toFixed(2)}}℃<br>黑雛菊局地: ${{d.Tb[idx].toFixed(2)}}℃<br>死星基線: ${{d.Tnobio.toFixed(1)}}℃`;
-                return;
-            }}
+        const lMin = 0.5, lMax = 1.8;
+        const targetL = lMin + ((mouseX - margin.left) / plotW) * (lMax - lMin);
+        let closest = null, minDist = 0.08;
+        state.recordedPoints.forEach(p => {{
+            const dist = Math.abs(p.l - targetL);
+            if (dist < minDist) {{ minDist = dist; closest = p; }}
+        }});
+        if (closest) {{
+            tooltip.style.display = 'block';
+            tooltip.style.left = (e.clientX + 14) + 'px';
+            tooltip.style.top = (e.clientY - 25) + 'px';
+            const diff = closest.Tp - closest.Tnobio;
+            tooltip.innerHTML = `<b style="color: #2563eb;">平衡光度 L: ${{closest.l.toFixed(2)}}</b><br>調控均溫: <span style="color:#2563eb;">${{closest.Tp.toFixed(2)}}℃</span><br>死星基線: <span style="color:#d97706;">${{closest.Tnobio.toFixed(1)}}℃</span><br>調節溫差: ${{(diff >= 0 ? '+' : '')}}${{diff.toFixed(2)}}℃`;
+            return;
         }}
     }}
     tooltip.style.display = 'none';
