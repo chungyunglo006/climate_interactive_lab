@@ -207,7 +207,7 @@ MEDIA_EXPORT_SCRIPT = r"""
             isRecording = true;
             updateRecordFrame();
             btnRecordVideo.innerText = '⏹️ 停止並下載 GIF';
-            btnRecordVideo.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+            btnRecordVideo.style.background = 'linear-gradient(135deg, #d97706 0%, #b91c1c 100%)';
             captureGifFrame();
             gifTimer = setInterval(captureGifFrame, 1000 / Math.min(15, Number(fpsSelect.value) || 10));
             if (!state.isPlaying) togglePlay();
@@ -256,7 +256,7 @@ MEDIA_EXPORT_SCRIPT = r"""
         mediaRecorder.start(100);
         isRecording = true;
         btnRecordVideo.innerText = '⏹️ 停止並下載 WebM';
-        btnRecordVideo.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+        btnRecordVideo.style.background = 'linear-gradient(135deg, #d97706 0%, #b91c1c 100%)';
         if (!state.isPlaying) togglePlay();
     };
 

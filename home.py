@@ -119,7 +119,7 @@ with preview_col2:
     fig.add_trace(go.Scatter(
         x=df_w["時間 (年)"], y=df_w["溫度 (℃)"],
         mode="lines", name="暖起點 (290 K) 演化軌跡",
-        line=dict(color="#ef4444", width=2.5)
+        line=dict(color="#d97706", width=2.5)
     ))
     fig.add_trace(go.Scatter(
         x=df_c["時間 (年)"], y=df_c["溫度 (℃)"],

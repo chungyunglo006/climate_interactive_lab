@@ -196,8 +196,8 @@ with tab1:
         ))
         fig_zonation.add_trace(go.Scatter(
             x=lats_1d, y=final_step["aw"],
-            mode="lines+markers", marker=dict(size=8, color="#f8fafc"),
-            line=dict(color="#f8fafc", width=3), name="白雛菊覆蓋率 (赤道優勢降溫)"
+            mode="lines+markers", marker=dict(size=8, color="#7c3aed"),
+            line=dict(color="#7c3aed", width=3), name="白雛菊覆蓋率 (赤道優勢降溫)"
         ))
         fig_zonation.add_trace(go.Scatter(
             x=lats_1d, y=final_step["au"],
@@ -229,15 +229,15 @@ with tab2:
     fig_t_comp = go.Figure()
     fig_t_comp.add_trace(go.Scatter(
         x=lats_1d, y=final_step["temp"],
-        mode="lines+markers", marker=dict(size=9, color="#22c55e"),
-        line=dict(color="#22c55e", width=3.5), name="雛菊調控緯度溫度剖面"
+        mode="lines+markers", marker=dict(size=9, color="#2563eb"),
+        line=dict(color="#2563eb", width=3.5), name="雛菊調控緯度溫度剖面"
     ))
     fig_t_comp.add_trace(go.Scatter(
         x=lats_1d, y=temp_nobio,
-        mode="lines+markers", marker=dict(size=8, color="#ef4444"),
-        line=dict(color="#ef4444", width=2.5, dash="dash"), name="無生命行星溫度剖面 (Bare Earth)"
+        mode="lines+markers", marker=dict(size=8, color="#d97706"),
+        line=dict(color="#d97706", width=2.5, dash="dash"), name="無生命行星溫度剖面 (Bare Earth)"
     ))
-    fig_t_comp.add_hline(y=22.5, line_dash="dot", line_color="#00e5ff", annotation_text="最適生長溫度 (22.5℃)")
+    fig_t_comp.add_hline(y=22.5, line_dash="dot", line_color="#2563eb", annotation_text="最適生長溫度 (22.5℃)")
     fig_t_comp.update_layout(get_plotly_layout(
         "各緯度溫度剖面對比 (生態調控 vs 死星基線)",
         "緯度 (度)", "溫度 (℃)", height=500,
@@ -255,7 +255,7 @@ with tab3:
     with step_c1:
         fig_s_cov = go.Figure()
         fig_s_cov.add_trace(go.Scatter(x=lats_1d, y=step_data["ab"], mode="lines+markers", name="黑雛菊", line=dict(color="#475569", width=2.5)))
-        fig_s_cov.add_trace(go.Scatter(x=lats_1d, y=step_data["aw"], mode="lines+markers", name="白雛菊", line=dict(color="#f8fafc", width=2.5)))
+        fig_s_cov.add_trace(go.Scatter(x=lats_1d, y=step_data["aw"], mode="lines+markers", name="白雛菊", line=dict(color="#7c3aed", width=2.5)))
         fig_s_cov.add_trace(go.Scatter(x=lats_1d, y=step_data["au"], mode="lines+markers", name="裸地", line=dict(color="#d97706", width=2, dash="dash")))
         fig_s_cov.update_layout(get_plotly_layout(f"步數 {selected_idx} 各緯度覆蓋率", "緯度 (度)", "覆蓋率", x_range=[-90, 90], y_range=[0.0, 1.0]))
         render_plotly_chart(fig_s_cov, key="dw1d_s_cov_chart")

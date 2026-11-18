@@ -241,7 +241,7 @@ with tab1:
             ))
             fig_cov.add_trace(go.Scatter(
                 x=df_dw["時間"], y=df_dw["白雛菊覆蓋率"],
-                mode="lines", line=dict(color="#f8fafc", width=3), name="白雛菊 (White Daisy)"
+                mode="lines", line=dict(color="#7c3aed", width=3), name="白雛菊 (White Daisy)"
             ))
             fig_cov.add_trace(go.Scatter(
                 x=df_dw["時間"], y=df_dw["裸地覆蓋率"],
@@ -254,10 +254,10 @@ with tab1:
             fig_tp = go.Figure()
             fig_tp.add_trace(go.Scatter(
                 x=df_dw["時間"], y=df_dw["行星平均溫度 (℃)"],
-                mode="lines", line=dict(color="#22c55e", width=3), name="雛菊調節後行星均溫 $T_p$"
+                mode="lines", line=dict(color="#2563eb", width=3), name="雛菊調節後行星均溫 $T_p$"
             ))
-            fig_tp.add_hline(y=t_nobio, line_dash="dash", line_color="#ef4444", annotation_text=f"無生物死星基線 ({t_nobio:.1f}℃)")
-            fig_tp.add_hline(y=22.5, line_dash="dot", line_color="#00e5ff", annotation_text="最適生長溫度 (22.5℃)")
+            fig_tp.add_hline(y=t_nobio, line_dash="dash", line_color="#d97706", annotation_text=f"無生物死星基線 ({t_nobio:.1f}℃)")
+            fig_tp.add_hline(y=22.5, line_dash="dot", line_color="#2563eb", annotation_text="最適生長溫度 (22.5℃)")
             fig_tp.update_layout(get_plotly_layout("行星溫度調控效應 vs 死星基線", "時間", "溫度 (℃)", y_range=[0.0, 50.0]))
             render_plotly_chart(fig_tp, key="dw0d_tp_chart")
 
@@ -266,12 +266,6 @@ with tab2:
     st.subheader("太陽光度連續掃描：恆溫調節相圖 (Homeostasis Curve)")
     st.markdown("觀察隨恆星演化光度 $L$ 逐漸增強（0.6 至 1.6 倍）時，生命如何自動切換主導物種（冷時黑雛菊繁茂吸熱、熱時白雛菊繁茂散熱），維持幾乎恆定的宜居溫度！")
 
-    sweep_mode_label = st.radio(
-        "覆蓋率掃描模式",
-        ["單次覆蓋模式", "迭代覆蓋模式"],
-        horizontal=True,
-        key="daisy0d_sweep_initialization"
-    )
     sweep_args = dict(
         S0=s0, l_min=0.6, l_max=1.65, num_l=50,
         alpha_w=alpha_w, alpha_b=alpha_b, alpha_u=alpha_u,
@@ -282,34 +276,26 @@ with tab2:
 
     with st.spinner("正在計算太陽光度連續平衡態..."):
         df_l = sweep_daisyworld_luminosity(
-            **sweep_args,
-            initialization_mode="continuation" if sweep_mode_label == "迭代覆蓋模式" else "fixed"
+            **sweep_args
         )
-        df_l_down = None
-        if sweep_mode_label == "迭代覆蓋模式":
-            df_l_down = sweep_daisyworld_luminosity(
-                **{
-                    **sweep_args,
-                    "l_min": 1.65,
-                    "l_max": 0.6,
-                    "aw_init": float(df_l["白雛菊覆蓋率"].iloc[-1]),
-                    "ab_init": float(df_l["黑雛菊覆蓋率"].iloc[-1]),
-                },
-                initialization_mode="continuation"
-            )
+        df_l_down = sweep_daisyworld_luminosity(
+            **{
+                **sweep_args,
+                "l_min": 1.65,
+                "l_max": 0.6,
+                "aw_init": float(df_l["白雛菊覆蓋率"].iloc[-1]),
+                "ab_init": float(df_l["黑雛菊覆蓋率"].iloc[-1]),
+            }
+        )
 
-    if df_l_down is None:
-        sweep_branches = [(df_l, "光度遞增", "solid")]
-        st.caption("每個光度點皆由相同初始覆蓋率開始，曲線為光度遞增方向。")
-    else:
-        sweep_branches = [
-            (df_l, "光度遞增", "solid"),
-            (df_l_down, "光度遞減", "dash"),
-        ]
-        st.caption(
-            f"光度遞增時由初始覆蓋率開始；到達最高光度後，遞減支線從遞增末態接續。"
-            f"每一光度點迭代 {itera} 步；實線為遞增、虛線為遞減。"
-        )
+    sweep_branches = [
+        (df_l, "光度遞增", "solid"),
+        (df_l_down, "光度遞減", "dash"),
+    ]
+    st.caption(
+        f"光度遞增時由初始覆蓋率開始；到達最高光度後，遞減支線從遞增末態接續。"
+        f"每一光度點迭代 {itera} 步；實線為遞增、虛線為遞減。"
+    )
 
     l_col1, l_col2 = st.columns(2)
     with l_col1:
@@ -317,14 +303,14 @@ with tab2:
         for sweep_df, direction, dash in sweep_branches:
             fig_l_temp.add_trace(go.Scatter(
                 x=sweep_df["L"], y=sweep_df["調控溫度 (℃)"],
-                mode="lines", line=dict(color="#22c55e", width=3.5, dash=dash),
+                mode="lines", line=dict(color="#2563eb", width=3.5, dash=dash),
                 name=f"{direction}：雛菊調控行星溫度 $T_p$"
             ))
         fig_l_temp.add_trace(go.Scatter(
             x=df_l["L"], y=df_l["無生物溫度 (℃)"],
-            mode="lines", line=dict(color="#ef4444", width=2.5, dash="dash"), name="無生物死星對照線"
+            mode="lines", line=dict(color="#d97706", width=2.5, dash="dash"), name="無生物死星對照線"
         ))
-        fig_l_temp.add_vline(x=l_val, line_dash="dash", line_color="#00e5ff", annotation_text=f"目前 L: {l_val:.2f}")
+        fig_l_temp.add_vline(x=l_val, line_dash="dash", line_color="#2563eb", annotation_text=f"目前 L: {l_val:.2f}")
         fig_l_temp.update_layout(get_plotly_layout("光度 L vs 行星平衡溫度 (蓋亞恆溫平台)", "太陽光度 L", "平衡溫度 (℃)", x_range=[0.6, 1.65], y_range=[0.0, 60.0]))
         render_plotly_chart(fig_l_temp, key="dw0d_l_temp_chart")
 
@@ -338,10 +324,10 @@ with tab2:
             ))
             fig_l_cov.add_trace(go.Scatter(
                 x=sweep_df["L"], y=sweep_df["白雛菊覆蓋率"],
-                mode="lines", line=dict(color="#f8fafc", width=2.5, dash=dash),
+                mode="lines", line=dict(color="#7c3aed", width=2.5, dash=dash),
                 name=f"{direction}：白雛菊 (高光度散熱)"
             ))
-        fig_l_cov.add_vline(x=l_val, line_dash="dash", line_color="#00e5ff")
+        fig_l_cov.add_vline(x=l_val, line_dash="dash", line_color="#2563eb")
         fig_l_cov.update_layout(get_plotly_layout("物種隨光度演化的接替消長", "太陽光度 L", "平衡覆蓋率", x_range=[0.6, 1.65], y_range=[0.0, 1.0]))
         render_plotly_chart(fig_l_cov, key="dw0d_l_cov_chart")
 
@@ -351,16 +337,16 @@ with tab2:
     for sweep_df, direction, dash in sweep_branches:
         fig_l_temp_cov.add_trace(go.Scatter(
             x=sweep_df["L"], y=sweep_df["調控溫度 (℃)"], mode="lines",
-            line=dict(color="#22c55e", width=3.5, dash=dash),
+            line=dict(color="#2563eb", width=3.5, dash=dash),
             name=f"{direction}：調控行星溫度 $T_p$"
         ), secondary_y=False)
     fig_l_temp_cov.add_trace(go.Scatter(
         x=df_l["L"], y=df_l["無生物溫度 (℃)"], mode="lines",
-        line=dict(color="#ef4444", width=2, dash="dash"), name="無生物溫度"
+        line=dict(color="#d97706", width=2, dash="dash"), name="無生物溫度"
     ), secondary_y=False)
     for sweep_df, direction, dash in sweep_branches:
         for column, name, color in [
-            ("白雛菊覆蓋率", "白雛菊覆蓋率", "#f8fafc"),
+            ("白雛菊覆蓋率", "白雛菊覆蓋率", "#7c3aed"),
             ("黑雛菊覆蓋率", "黑雛菊覆蓋率", "#64748b"),
             ("裸地覆蓋率", "裸地覆蓋率", "#d97706"),
         ]:
@@ -369,7 +355,7 @@ with tab2:
                 line=dict(color=color, width=2.2, dash=dash),
                 name=f"{direction}：{name}"
             ), secondary_y=True)
-    fig_l_temp_cov.add_vline(x=l_val, line_dash="dot", line_color="#00e5ff", annotation_text=f"目前 L={l_val:.2f}")
+    fig_l_temp_cov.add_vline(x=l_val, line_dash="dot", line_color="#2563eb", annotation_text=f"目前 L={l_val:.2f}")
     fig_l_temp_cov.update_layout(get_plotly_layout(
         "整合光度相圖：行星溫度與物種覆蓋率", "太陽光度 L", "平衡溫度 (℃)",
         x_range=[0.6, 1.65], y_range=[0.0, 60.0], height=540
@@ -384,12 +370,12 @@ with tab2:
     for sweep_df, direction, dash in sweep_branches:
         fig_l_albedo.add_trace(go.Scatter(
             x=sweep_df["L"], y=sweep_df["調控溫度 (℃)"], mode="lines",
-            line=dict(color="#22c55e", width=3.5, dash=dash),
+            line=dict(color="#2563eb", width=3.5, dash=dash),
             name=f"{direction}：調控行星溫度 $T_p$"
         ), secondary_y=False)
     fig_l_albedo.add_trace(go.Scatter(
         x=df_l["L"], y=df_l["無生物溫度 (℃)"], mode="lines",
-        line=dict(color="#ef4444", width=2, dash="dash"), name="無生物溫度"
+        line=dict(color="#d97706", width=2, dash="dash"), name="無生物溫度"
     ), secondary_y=False)
     for sweep_df, direction, dash in sweep_branches:
         fig_l_albedo.add_trace(go.Scatter(
@@ -397,7 +383,7 @@ with tab2:
             line=dict(color="#f59e0b", width=3, dash=dash),
             name=f"{direction}：行星反照率 $\\alpha_p$"
         ), secondary_y=True)
-    fig_l_albedo.add_vline(x=l_val, line_dash="dot", line_color="#00e5ff", annotation_text=f"目前 L={l_val:.2f}")
+    fig_l_albedo.add_vline(x=l_val, line_dash="dot", line_color="#2563eb", annotation_text=f"目前 L={l_val:.2f}")
     fig_l_albedo.update_layout(get_plotly_layout(
         "整合光度相圖：行星溫度與行星反照率", "太陽光度 L", "平衡溫度 (℃)",
         x_range=[0.6, 1.65], y_range=[0.0, 60.0], height=520
@@ -412,12 +398,12 @@ with tab2:
     for sweep_df, direction, dash in sweep_branches:
         fig_l_growth.add_trace(go.Scatter(
             x=sweep_df["L"], y=sweep_df["調控溫度 (℃)"], mode="lines",
-            line=dict(color="#22c55e", width=3.5, dash=dash),
+            line=dict(color="#2563eb", width=3.5, dash=dash),
             name=f"{direction}：調控行星溫度 $T_p$"
         ), secondary_y=False)
         fig_l_growth.add_trace(go.Scatter(
             x=sweep_df["L"], y=sweep_df["白雛菊生長函數"], mode="lines",
-            line=dict(color="#f8fafc", width=2.5, dash=dash),
+            line=dict(color="#7c3aed", width=2.5, dash=dash),
             name=f"{direction}：白雛菊 $\\beta(T_w)$"
         ), secondary_y=True)
         fig_l_growth.add_trace(go.Scatter(
@@ -425,7 +411,7 @@ with tab2:
             line=dict(color="#64748b", width=2.5, dash=dash),
             name=f"{direction}：黑雛菊 $\\beta(T_b)$"
         ), secondary_y=True)
-    fig_l_growth.add_vline(x=l_val, line_dash="dot", line_color="#00e5ff", annotation_text=f"目前 L={l_val:.2f}")
+    fig_l_growth.add_vline(x=l_val, line_dash="dot", line_color="#2563eb", annotation_text=f"目前 L={l_val:.2f}")
     fig_l_growth.update_layout(get_plotly_layout(
         "整合光度相圖：行星溫度與雛菊生長函數", "太陽光度 L", "行星均溫 (℃)",
         x_range=[0.6, 1.65], y_range=[0.0, 60.0], height=520
@@ -434,47 +420,21 @@ with tab2:
     fig_l_growth.update_yaxes(title_text="生長函數 $\\beta$", range=[0.0, 1.05], secondary_y=True)
     render_plotly_chart(fig_l_growth, key="dw0d_l_temp_growth_combo_chart")
 
-    st.markdown("#### 覆蓋模式比較疊圖")
-    st.caption("單次覆蓋模式以固定初始覆蓋率逐點計算；迭代覆蓋模式以前一光度狀態接續，實線為光度遞增、虛線為光度遞減。")
-    if sweep_mode_label == "單次覆蓋模式":
-        df_l_fixed = df_l
-        df_l_iterative = sweep_daisyworld_luminosity(
-            **sweep_args, initialization_mode="continuation"
-        )
-        df_l_iterative_down = sweep_daisyworld_luminosity(
-            **{
-                **sweep_args,
-                "l_min": 1.65,
-                "l_max": 0.6,
-                "aw_init": float(df_l_iterative["白雛菊覆蓋率"].iloc[-1]),
-                "ab_init": float(df_l_iterative["黑雛菊覆蓋率"].iloc[-1]),
-            },
-            initialization_mode="continuation"
-        )
-    else:
-        df_l_fixed = sweep_daisyworld_luminosity(
-            **sweep_args, initialization_mode="fixed"
-        )
-        df_l_iterative = df_l
-        df_l_iterative_down = df_l_down
+    st.markdown("#### 迭代覆蓋模式支線疊圖")
+    st.caption("前一光度點的物種覆蓋率會作為下一點的初始狀態；實線為光度遞增、虛線為光度遞減。")
 
     fig_l_mode_comparison = go.Figure()
-    fig_l_mode_comparison.add_trace(go.Scatter(
-        x=df_l_fixed["L"], y=df_l_fixed["調控溫度 (℃)"],
-        mode="lines", line=dict(color="#f59e0b", width=3),
-        name="單次覆蓋：光度遞增"
-    ))
     for branch_df, direction, dash in [
-        (df_l_iterative, "光度遞增", "solid"),
-        (df_l_iterative_down, "光度遞減", "dash"),
+        (df_l, "光度遞增", "solid"),
+        (df_l_down, "光度遞減", "dash"),
     ]:
         fig_l_mode_comparison.add_trace(go.Scatter(
             x=branch_df["L"], y=branch_df["調控溫度 (℃)"],
-            mode="lines", line=dict(color="#22c55e", width=3, dash=dash),
+            mode="lines", line=dict(color="#2563eb", width=3, dash=dash),
             name=f"迭代覆蓋：{direction}"
         ))
     fig_l_mode_comparison.update_layout(get_plotly_layout(
-        "單次與迭代覆蓋模式：光度－恆溫調節曲線",
+        "迭代覆蓋模式：光度－恆溫調節曲線",
         "太陽光度 L", "調控溫度 (℃)",
         x_range=[0.6, 1.65], y_range=[0.0, 60.0], height=480
     ))
@@ -489,10 +449,10 @@ with tab3:
     fig_beta = go.Figure()
     fig_beta.add_trace(go.Scatter(
         x=t_range, y=beta_vals,
-        mode="lines", line=dict(color="#00e5ff", width=3), name="生長係數 $\\beta(T)$"
+        mode="lines", line=dict(color="#2563eb", width=3), name="生長係數 $\\beta(T)$"
     ))
-    fig_beta.add_vline(x=22.5, line_dash="dash", line_color="#22c55e", annotation_text="最適生長點 22.5℃")
-    fig_beta.add_hline(y=gamma_val, line_dash="dot", line_color="#ef4444", annotation_text=f"死亡率臨界 \\gamma = {gamma_val}")
+    fig_beta.add_vline(x=22.5, line_dash="dash", line_color="#2563eb", annotation_text="最適生長點 22.5℃")
+    fig_beta.add_hline(y=gamma_val, line_dash="dot", line_color="#d97706", annotation_text=f"死亡率臨界 \\gamma = {gamma_val}")
     growth_name = "帽型（倒 V）" if growth_function == "hat" else "二次型"
     fig_beta.update_layout(get_plotly_layout(f"{growth_name}生長函數 (最適溫度 22.5℃，可生存區間 5℃ ~ 40℃)", "溫度 (℃)", "生長率 $\\beta$", x_range=[0.0, 45.0], y_range=[0.0, 1.05]))
     render_plotly_chart(fig_beta, key="dw0d_beta_chart")

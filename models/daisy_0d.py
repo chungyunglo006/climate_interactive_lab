@@ -257,16 +257,12 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
                                 q=20.0, gamma=0.3, dt=0.1, itera_per_l=150,
                                 physics_mode="lovelock", epsilon=0.62,
                                 aw_init=0.01, ab_init=0.01,
-                                initialization_mode="continuation", growth_function="quadratic"):
+                                growth_function="quadratic"):
     """
     Sweeps luminosity L to generate classic Daisyworld temperature regulation curve.
-    initialization_mode:
-        "fixed"        — each luminosity starts from the same aw_init / ab_init.
-        "continuation" — each luminosity starts from the previous point's final coverage.
+    Each luminosity starts from the previous point's final daisy coverage.
     epsilon: 灰體大氣放射率，僅在 physics_mode="grey" 時有效
     """
-    if initialization_mode not in ("fixed", "continuation"):
-        raise ValueError("initialization_mode must be 'fixed' or 'continuation'")
     _validate_albedo_order(alpha_b, alpha_u, alpha_w)
 
     sigma = 5.670374e-8
@@ -280,8 +276,8 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
     curr_ab = ab_init
 
     for l_val in l_vals:
-        point_aw = curr_aw if initialization_mode == "continuation" else aw_init
-        point_ab = curr_ab if initialization_mode == "continuation" else ab_init
+        point_aw = curr_aw
+        point_ab = curr_ab
         df, _ = run_daisyworld(S0=S0, L=l_val, alpha_w=alpha_w, alpha_b=alpha_b, alpha_u=alpha_u,
                                q=q, gamma=gamma, aw_init=point_aw, ab_init=point_ab,
                                dt=dt, itera=itera_per_l, physics_mode=physics_mode, epsilon=epsilon,
@@ -314,9 +310,8 @@ def sweep_daisyworld_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
             t_dead = (((S0 * l_val * (1.0 - alpha_u)) / sigma) ** 0.25) - 273.15
         t_nobio_eq.append(t_dead)
 
-        if initialization_mode == "continuation":
-            curr_aw = max(0.001, last_aw)
-            curr_ab = max(0.001, last_ab)
+        curr_aw = max(0.001, last_aw)
+        curr_ab = max(0.001, last_ab)
 
     return pd.DataFrame({
         "L": l_vals,
@@ -338,14 +333,12 @@ def sweep_daisyworld_grey_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
                                      q=20.0, gamma=0.3, dt=0.1, itera_per_l=150,
                                      physics_mode="lovelock", epsilon=0.62,
                                      growth_function="quadratic", aw_init=0.01,
-                                     ab_init=0.01, ag_init=0.01,
-                                     initialization_mode="continuation"):
+                                     ab_init=0.01, ag_init=0.01):
     """
-    Sweeps luminosity L for 3-species Grey Daisyworld.
+    Sweeps luminosity L for 3-species Grey Daisyworld, carrying coverage
+    forward from one luminosity point to the next.
     epsilon: 灰體大氣放射率，僅在 physics_mode="grey" 時有效
     """
-    if initialization_mode not in ("fixed", "continuation"):
-        raise ValueError("initialization_mode must be 'fixed' or 'continuation'")
     _validate_albedo_order(alpha_b, alpha_u, alpha_w, alpha_g)
 
     sigma = 5.670374e-8
@@ -358,9 +351,9 @@ def sweep_daisyworld_grey_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
     curr_aw, curr_ab, curr_ag = aw_init, ab_init, ag_init
 
     for l_val in l_vals:
-        point_aw = curr_aw if initialization_mode == "continuation" else aw_init
-        point_ab = curr_ab if initialization_mode == "continuation" else ab_init
-        point_ag = curr_ag if initialization_mode == "continuation" else ag_init
+        point_aw = curr_aw
+        point_ab = curr_ab
+        point_ag = curr_ag
         df, _ = run_daisyworld_with_grey(S0=S0, L=l_val, alpha_w=alpha_w, alpha_b=alpha_b,
                                          alpha_g=alpha_g, alpha_u=alpha_u, q=q, gamma=gamma,
                                          aw_init=point_aw, ab_init=point_ab, ag_init=point_ag,
@@ -390,10 +383,9 @@ def sweep_daisyworld_grey_luminosity(S0=917.0, l_min=0.6, l_max=1.6, num_l=60,
             t_dead = (((S0 * l_val * (1.0 - alpha_u)) / sigma) ** 0.25) - 273.15
         t_nobio_eq.append(t_dead)
 
-        if initialization_mode == "continuation":
-            curr_aw = max(0.001, last_aw)
-            curr_ab = max(0.001, last_ab)
-            curr_ag = max(0.001, last_ag)
+        curr_aw = max(0.001, last_aw)
+        curr_ab = max(0.001, last_ab)
+        curr_ag = max(0.001, last_ag)
 
     return pd.DataFrame({
         "L": l_vals,

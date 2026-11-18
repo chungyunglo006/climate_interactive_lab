@@ -220,7 +220,7 @@ with tab1:
             ))
             fig_cov3.add_trace(go.Scatter(
                 x=df_grey["時間"], y=df_grey["白雛菊覆蓋率"],
-                mode="lines", line=dict(color="#f8fafc", width=3), name="白雛菊 (散熱)"
+                mode="lines", line=dict(color="#7c3aed", width=3), name="白雛菊 (散熱)"
             ))
             fig_cov3.add_trace(go.Scatter(
                 x=df_grey["時間"], y=df_grey["灰雛菊覆蓋率"],
@@ -237,13 +237,13 @@ with tab1:
             fig_temp3 = go.Figure()
             fig_temp3.add_trace(go.Scatter(
                 x=df_grey["時間"], y=df_grey["行星平均溫度 (℃)"],
-                mode="lines", line=dict(color="#22c55e", width=3), name="行星平均溫度 $T_p$"
+                mode="lines", line=dict(color="#2563eb", width=3), name="行星平均溫度 $T_p$"
             ))
             fig_temp3.add_trace(go.Scatter(
                 x=df_grey["時間"], y=df_grey["灰雛菊溫度 (℃)"],
                 mode="lines", line=dict(color="#94a3b8", width=2, dash="dash"), name="灰雛菊局地溫度 $T_g$"
             ))
-            fig_temp3.add_hline(y=t_nobio, line_dash="dash", line_color="#ef4444", annotation_text=f"無生物基線 ({t_nobio:.1f}℃)")
+            fig_temp3.add_hline(y=t_nobio, line_dash="dash", line_color="#d97706", annotation_text=f"無生物基線 ({t_nobio:.1f}℃)")
             fig_temp3.update_layout(get_plotly_layout("行星平均溫度與物種局部溫度", "時間", "溫度 (℃)", y_range=[0.0, 50.0]))
             render_plotly_chart(fig_temp3, key="dw0d_grey_temp_chart")
 
@@ -252,52 +252,43 @@ with tab2:
     st.subheader("太陽光度連續掃描：雙物種 vs 三物種恆溫平台對比")
     st.markdown("觀察加入灰雛菊後，恆溫調節平台的範圍與穩定性是否改變。")
 
-    sweep_mode_label = st.radio(
-        "覆蓋率掃描模式",
-        ["單次覆蓋模式", "迭代覆蓋模式"],
-        horizontal=True,
-        key="daisygrey0d_sweep_initialization"
-    )
     sweep_args = dict(
         S0=s0, l_min=0.6, l_max=1.65, num_l=45,
         alpha_w=alpha_w, alpha_b=alpha_b, alpha_g=alpha_g, alpha_u=alpha_u,
         q=q_val, gamma=gamma_val, physics_mode=physics_mode,
         growth_function=growth_function, aw_init=aw_init,
         ab_init=ab_init, ag_init=ag_init,
-        initialization_mode="continuation" if sweep_mode_label == "迭代覆蓋模式" else "fixed"
     )
     with st.spinner("計算三物種光度掃描中..."):
         df_l_grey = sweep_daisyworld_grey_luminosity(
             **sweep_args
         )
-        df_l_grey_down = None
-        if sweep_mode_label == "迭代覆蓋模式":
-            df_l_grey_down = sweep_daisyworld_grey_luminosity(
-                **{
-                    **sweep_args,
-                    "l_min": 1.65,
-                    "l_max": 0.6,
-                    "aw_init": float(df_l_grey["白雛菊覆蓋率"].iloc[-1]),
-                    "ab_init": float(df_l_grey["黑雛菊覆蓋率"].iloc[-1]),
-                    "ag_init": float(df_l_grey["灰雛菊覆蓋率"].iloc[-1]),
-                    "initialization_mode": "continuation",
-                }
-            )
+        df_l_grey_down = sweep_daisyworld_grey_luminosity(
+            **{
+                **sweep_args,
+                "l_min": 1.65,
+                "l_max": 0.6,
+                "aw_init": float(df_l_grey["白雛菊覆蓋率"].iloc[-1]),
+                "ab_init": float(df_l_grey["黑雛菊覆蓋率"].iloc[-1]),
+                "ag_init": float(df_l_grey["灰雛菊覆蓋率"].iloc[-1]),
+            }
+        )
 
     l_fig = go.Figure()
-    branches = [(df_l_grey, "光度遞增", "solid")]
-    if df_l_grey_down is not None:
-        branches.append((df_l_grey_down, "光度遞減", "dash"))
-    st.caption("實線為光度遞增、虛線為光度遞減；迭代模式會從前一光度狀態接續覆蓋率。")
+    branches = [
+        (df_l_grey, "光度遞增", "solid"),
+        (df_l_grey_down, "光度遞減", "dash"),
+    ]
+    st.caption("每一光度點沿用前一狀態的物種覆蓋率；實線為光度遞增、虛線為光度遞減。")
     for branch_df, direction, dash in branches:
         l_fig.add_trace(go.Scatter(
             x=branch_df["L"], y=branch_df["調控溫度 (℃)"],
-            mode="lines", line=dict(color="#00e5ff", width=3.5, dash=dash),
+            mode="lines", line=dict(color="#2563eb", width=3.5, dash=dash),
             name=f"{direction}：三物種調控溫度"
         ))
     l_fig.add_trace(go.Scatter(
         x=df_l_grey["L"], y=df_l_grey["無生物溫度 (℃)"],
-        mode="lines", line=dict(color="#ef4444", width=2, dash="dash"), name="無生物死星基線"
+        mode="lines", line=dict(color="#d97706", width=2, dash="dash"), name="無生物死星基線"
     ))
     l_fig.update_layout(get_plotly_layout("光度 L vs 行星溫度 (含灰雛菊)", "太陽光度 L", "溫度 (℃)", x_range=[0.6, 1.65], y_range=[0.0, 60.0]))
     render_plotly_chart(l_fig, key="dw0d_grey_l_fig")
@@ -305,50 +296,26 @@ with tab2:
     cov_fig = go.Figure()
     for branch_df, direction, dash in branches:
         cov_fig.add_trace(go.Scatter(x=branch_df["L"], y=branch_df["黑雛菊覆蓋率"], mode="lines", name=f"{direction}：黑雛菊", line=dict(color="#475569", dash=dash)))
-        cov_fig.add_trace(go.Scatter(x=branch_df["L"], y=branch_df["白雛菊覆蓋率"], mode="lines", name=f"{direction}：白雛菊", line=dict(color="#f8fafc", dash=dash)))
+        cov_fig.add_trace(go.Scatter(x=branch_df["L"], y=branch_df["白雛菊覆蓋率"], mode="lines", name=f"{direction}：白雛菊", line=dict(color="#7c3aed", dash=dash)))
         cov_fig.add_trace(go.Scatter(x=branch_df["L"], y=branch_df["灰雛菊覆蓋率"], mode="lines", name=f"{direction}：灰雛菊", line=dict(color="#94a3b8", dash=dash)))
     cov_fig.update_layout(get_plotly_layout("三物種平衡覆蓋率隨光度之分佈", "太陽光度 L", "覆蓋率", x_range=[0.6, 1.65], y_range=[0.0, 1.0]))
     render_plotly_chart(cov_fig, key="dw0d_grey_cov_fig")
 
-    st.markdown("#### 覆蓋模式比較疊圖")
-    st.caption("單次覆蓋模式以固定初始覆蓋率逐點計算；迭代覆蓋模式以前一光度狀態接續，實線為光度遞增、虛線為光度遞減。")
-    if sweep_mode_label == "單次覆蓋模式":
-        df_l_grey_fixed = df_l_grey
-        iterative_args = {**sweep_args, "initialization_mode": "continuation"}
-        df_l_grey_iterative = sweep_daisyworld_grey_luminosity(**iterative_args)
-        df_l_grey_iterative_down = sweep_daisyworld_grey_luminosity(
-            **{
-                **iterative_args,
-                "l_min": 1.65,
-                "l_max": 0.6,
-                "aw_init": float(df_l_grey_iterative["白雛菊覆蓋率"].iloc[-1]),
-                "ab_init": float(df_l_grey_iterative["黑雛菊覆蓋率"].iloc[-1]),
-                "ag_init": float(df_l_grey_iterative["灰雛菊覆蓋率"].iloc[-1]),
-            }
-        )
-    else:
-        fixed_args = {**sweep_args, "initialization_mode": "fixed"}
-        df_l_grey_fixed = sweep_daisyworld_grey_luminosity(**fixed_args)
-        df_l_grey_iterative = df_l_grey
-        df_l_grey_iterative_down = df_l_grey_down
+    st.markdown("#### 迭代覆蓋模式支線疊圖")
+    st.caption("前一光度點的物種覆蓋率會作為下一點的初始狀態；實線為光度遞增、虛線為光度遞減。")
 
     comparison_fig = go.Figure()
-    comparison_fig.add_trace(go.Scatter(
-        x=df_l_grey_fixed["L"], y=df_l_grey_fixed["調控溫度 (℃)"],
-        mode="lines", line=dict(color="#f59e0b", width=3),
-        name="單次覆蓋：光度遞增"
-    ))
     for branch_df, direction, dash in [
-        (df_l_grey_iterative, "光度遞增", "solid"),
-        (df_l_grey_iterative_down, "光度遞減", "dash"),
+        (df_l_grey, "光度遞增", "solid"),
+        (df_l_grey_down, "光度遞減", "dash"),
     ]:
         comparison_fig.add_trace(go.Scatter(
             x=branch_df["L"], y=branch_df["調控溫度 (℃)"],
-            mode="lines", line=dict(color="#22c55e", width=3, dash=dash),
+            mode="lines", line=dict(color="#2563eb", width=3, dash=dash),
             name=f"迭代覆蓋：{direction}"
         ))
     comparison_fig.update_layout(get_plotly_layout(
-        "單次與迭代覆蓋模式：光度－恆溫調節曲線",
+        "迭代覆蓋模式：光度－恆溫調節曲線",
         "太陽光度 L", "調控溫度 (℃)",
         x_range=[0.6, 1.65], y_range=[0.0, 60.0], height=480
     ))

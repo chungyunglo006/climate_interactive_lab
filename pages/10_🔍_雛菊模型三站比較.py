@@ -234,8 +234,8 @@ st.caption(
 fig = go.Figure()
 for frame, name, color, dash in [
     (ginger, "Ginger JS 方程重播（無大氣）", "#f59e0b", "solid"),
-    (wisconsin_original, "Wisconsin 原始 JS（零初值後強制 1%）", "#ef4444", "dash"),
-    (wisconsin_seeded, "Wisconsin 方程＋顯式種源（診斷對照）", "#22c55e", "solid"),
+    (wisconsin_original, "Wisconsin 原始 JS（零初值後強制 1%）", "#d97706", "dash"),
+    (wisconsin_seeded, "Wisconsin 方程＋顯式種源（診斷對照）", "#2563eb", "solid"),
     (local, f"本地 Python（{local_physics_label}）", "#38bdf8", "solid"),
 ]:
     fig.add_trace(go.Scatter(

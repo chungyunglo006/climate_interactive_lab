@@ -19,21 +19,20 @@ code, kbd, samp, pre {
     font-family: 'JetBrains Mono', monospace !important;
 }
 
-/* Glassmorphism Hero Banner */
+/* Light hero banner */
 .hero-container {
-    background: linear-gradient(135deg, rgba(21, 28, 44, 0.85) 0%, rgba(11, 15, 25, 0.95) 100%);
-    border: 1px solid rgba(0, 229, 255, 0.2);
+    background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    border: 1px solid rgba(37, 99, 235, 0.16);
     border-radius: 16px;
     padding: 24px 30px;
     margin-bottom: 24px;
-    box-shadow: 0 10px 30px -10px rgba(0, 229, 255, 0.15);
-    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.2);
 }
 
 .hero-title {
     font-size: 2.2rem;
     font-weight: 800;
-    background: linear-gradient(90deg, #ffffff 0%, #00e5ff 60%, #7c4dff 100%);
+    background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 60%, #7c3aed 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 8px;
@@ -41,7 +40,7 @@ code, kbd, samp, pre {
 
 .hero-subtitle {
     font-size: 1.05rem;
-    color: #94a3b8;
+    color: #475569;
     line-height: 1.5;
 }
 
@@ -51,16 +50,16 @@ code, kbd, samp, pre {
     font-size: 0.75rem;
     font-weight: 600;
     border-radius: 9999px;
-    background: rgba(0, 229, 255, 0.12);
-    color: #00e5ff;
-    border: 1px solid rgba(0, 229, 255, 0.3);
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
     margin-right: 8px;
 }
 
 /* Custom Card Container */
 .stat-card {
-    background: rgba(21, 28, 44, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 16px 20px;
     margin-bottom: 12px;
@@ -68,14 +67,14 @@ code, kbd, samp, pre {
 }
 
 .stat-card:hover {
-    border-color: rgba(0, 229, 255, 0.4);
+    border-color: #93c5fd;
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
 }
 
 .stat-label {
     font-size: 0.85rem;
-    color: #94a3b8;
+    color: #64748b;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-weight: 600;
@@ -84,14 +83,14 @@ code, kbd, samp, pre {
 .stat-value {
     font-size: 1.6rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #0f172a;
     margin-top: 4px;
 }
 
 /* Sidebar Styling */
 [data-testid="stSidebar"] {
-    background-color: #0d121f !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    background-color: #f8fafc !important;
+    border-right: 1px solid #e2e8f0;
 }
 
 /* Button & Slider Accents */
@@ -102,7 +101,7 @@ code, kbd, samp, pre {
 }
 
 .stButton > button:hover {
-    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.18);
 }
 
 /* Eliminate Streamlit rerun opacity flickering / grey ghosting */
@@ -186,13 +185,13 @@ def render_stat_card(label, value, subtext=""):
 
 
 def get_plotly_layout(title="", xaxis_title="", yaxis_title="", height=480, x_range=None, y_range=None):
-    """Returns a unified, ultra-clean dark Plotly layout with fixed ranges & uirevision to prevent chart flickering."""
+    """Returns a unified light Plotly layout with fixed ranges and stable UI revision."""
     x_dict = dict(
         title=xaxis_title,
-        gridcolor="rgba(255,255,255,0.07)",
-        zerolinecolor="rgba(255,255,255,0.15)",
+        gridcolor="rgba(148,163,184,0.22)",
+        zerolinecolor="rgba(100,116,139,0.35)",
         showline=True,
-        linecolor="rgba(255,255,255,0.1)"
+        linecolor="rgba(100,116,139,0.4)"
     )
     if x_range is not None:
         x_dict["range"] = x_range
@@ -201,10 +200,10 @@ def get_plotly_layout(title="", xaxis_title="", yaxis_title="", height=480, x_ra
 
     y_dict = dict(
         title=yaxis_title,
-        gridcolor="rgba(255,255,255,0.07)",
-        zerolinecolor="rgba(255,255,255,0.15)",
+        gridcolor="rgba(148,163,184,0.22)",
+        zerolinecolor="rgba(100,116,139,0.35)",
         showline=True,
-        linecolor="rgba(255,255,255,0.1)"
+        linecolor="rgba(100,116,139,0.4)"
     )
     if y_range is not None:
         y_dict["range"] = y_range
@@ -212,18 +211,18 @@ def get_plotly_layout(title="", xaxis_title="", yaxis_title="", height=480, x_ra
         y_dict["fixedrange"] = True
 
     return dict(
-        title=dict(text=title, font=dict(family="Plus Jakarta Sans", size=16, color="#f8fafc")),
+        title=dict(text=title, font=dict(family="Plus Jakarta Sans", size=16, color="#1e293b")),
         uirevision="constant",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(15, 23, 42, 0.45)",
-        font=dict(family="Plus Jakarta Sans", color="#94a3b8"),
+        paper_bgcolor="#ffffff",
+        plot_bgcolor="#ffffff",
+        font=dict(family="Plus Jakarta Sans", color="#334155"),
         xaxis=x_dict,
         yaxis=y_dict,
         legend=dict(
-            bgcolor="rgba(15, 23, 42, 0.6)",
-            bordercolor="rgba(255,255,255,0.1)",
+            bgcolor="#ffffff",
+            bordercolor="#e2e8f0",
             borderwidth=1,
-            font=dict(size=12, color="#cbd5e1")
+            font=dict(size=12, color="#334155")
         ),
         margin=dict(l=55, r=30, t=50, b=50),
         height=height,

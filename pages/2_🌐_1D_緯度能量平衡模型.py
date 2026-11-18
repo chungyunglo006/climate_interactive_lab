@@ -171,8 +171,8 @@ with tab1:
             fig_t = go.Figure()
             fig_t.add_trace(go.Scatter(
                 x=df_1d["緯度 (度)"], y=df_1d["最終溫度 (℃)"],
-                mode="lines+markers", marker=dict(size=8, color="#ef4444"),
-                line=dict(color="#ef4444", width=3), name="平衡溫度 (℃)"
+                mode="lines+markers", marker=dict(size=8, color="#d97706"),
+                line=dict(color="#d97706", width=3), name="平衡溫度 (℃)"
             ))
             fig_t.add_hline(y=tcrit, line_dash="dash", line_color="#38bdf8", annotation_text=f"結冰臨界線 {tcrit}℃")
             fig_t.update_layout(get_plotly_layout("緯度 vs 平衡溫度", "緯度 (度)", "溫度 (℃)", x_range=[-90, 90], y_range=[-60, 45]))
@@ -182,8 +182,8 @@ with tab1:
             fig_a = go.Figure()
             fig_a.add_trace(go.Scatter(
                 x=df_1d["緯度 (度)"], y=df_1d["最終反照率 (Albedo)"],
-                mode="lines+markers", marker=dict(size=8, color="#00e5ff", symbol="square"),
-                line=dict(color="#00e5ff", width=2.5), name="反照率 (Albedo)"
+                mode="lines+markers", marker=dict(size=8, color="#2563eb", symbol="square"),
+                line=dict(color="#2563eb", width=2.5), name="反照率 (Albedo)"
             ))
             fig_a.update_layout(get_plotly_layout("緯度 vs 階梯反照率", "緯度 (度)", "反照率 (Albedo)", x_range=[-90, 90], y_range=[0.0, 1.0]))
             render_plotly_chart(fig_a, key="ebm1d_a_chart")
@@ -209,7 +209,7 @@ with tab2:
             mode="lines+markers", marker=dict(size=9, color="#f97316"),
             line=dict(color="#f97316", width=3), name=f"步數 {selected_step} 溫度"
         ))
-        fig_step_t.add_hline(y=tcrit, line_dash="dash", line_color="#00e5ff", annotation_text=f"Tcrit = {tcrit}℃")
+        fig_step_t.add_hline(y=tcrit, line_dash="dash", line_color="#2563eb", annotation_text=f"Tcrit = {tcrit}℃")
         fig_step_t.update_layout(get_plotly_layout(
             f"迭代步 {selected_step} 溫度分佈 (均溫: {step_data['mean_t']:.2f} ℃)",
             "緯度 (度)", "溫度 (℃)", x_range=[-90, 90], y_range=[-60, 45]
@@ -256,8 +256,8 @@ with tab3:
         fig_sw_t = go.Figure()
         fig_sw_t.add_trace(go.Scatter(
             x=param_keys, y=mean_temps,
-            mode="lines+markers", marker=dict(size=6, color="#22c55e"),
-            line=dict(color="#22c55e", width=2.5), name="全球平均溫度 (℃)"
+            mode="lines+markers", marker=dict(size=6, color="#2563eb"),
+            line=dict(color="#2563eb", width=2.5), name="全球平均溫度 (℃)"
         ))
         fig_sw_t.update_layout(get_plotly_layout(f"{x_label} vs 全球均溫", x_label, "全球均溫 (℃)"))
         render_plotly_chart(fig_sw_t, key="ebm1d_sw_t_chart")

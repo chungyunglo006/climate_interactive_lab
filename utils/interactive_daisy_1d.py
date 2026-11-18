@@ -17,7 +17,7 @@ def get_interactive_daisy1d_html(
     opt_atmo_sel = "selected" if physics_mode == "atmosphere" else ""
     opt_airless_sel = "selected" if physics_mode == "airless" else ""
     badge_text = "🌍 地球溫室大氣模式：包含長波溫室效應與經向大氣熱輸送 (K)，赤道熱量輸送至兩極，全球宜居帶寬廣。" if physics_mode == "atmosphere" else "🌻 無大氣模式 (如月球)：無大氣熱輸送 (K=0) 且無溫室效應，各緯度獨立進行純黑體輻射平衡，赤道酷熱、兩極極寒！"
-    badge_border = "#22c55e" if physics_mode == "atmosphere" else "#00e5ff"
+    badge_border = "#2563eb" if physics_mode == "atmosphere" else "#2563eb"
     html_code = f"""
 <!DOCTYPE html>
 <html lang="zh-TW">
@@ -40,18 +40,18 @@ input, select, textarea {{
 
 body {{
     background-color: transparent;
-    color: #f8fafc;
+    color: #1e293b;
     overflow-x: hidden;
     padding: 10px 4px 20px 4px;
 }}
 
 .control-panel {{
-    background: linear-gradient(135deg, rgba(21, 28, 44, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
-    border: 1px solid rgba(0, 229, 255, 0.25);
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(37, 99, 235, 0.18);
     border-radius: 14px;
     padding: 18px 20px;
     margin-bottom: 18px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
 }}
 
 .panel-header {{
@@ -60,13 +60,13 @@ body {{
     align-items: center;
     margin-bottom: 16px;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid #e2e8f0;
 }}
 
 .panel-title {{
     font-size: 1.05rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #1e293b;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -87,7 +87,7 @@ body {{
 
 .ctrl-label {{
     font-size: 0.8rem;
-    color: #94a3b8;
+    color: #64748b;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -103,7 +103,7 @@ body {{
 
 input[type="range"] {{
     flex: 1;
-    accent-color: #00e5ff;
+    accent-color: #2563eb;
     cursor: pointer;
     height: 6px;
     background: rgba(255, 255, 255, 0.1);
@@ -114,21 +114,21 @@ input[type="range"] {{
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.88rem;
     font-weight: 600;
-    color: #00e5ff;
+    color: #2563eb;
     width: 85px;
     text-align: right;
-    background: rgba(0, 229, 255, 0.08);
+    background: #eff6ff;
     padding: 4px 8px;
     border-radius: 6px;
-    border: 1px solid rgba(0, 229, 255, 0.3);
+    border: 1px solid rgba(37, 99, 235, 0.25);
     outline: none;
     transition: all 0.2s;
 }}
 
 .val-input:focus {{
-    border-color: #00e5ff;
-    background: rgba(0, 229, 255, 0.18);
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+    border-color: #2563eb;
+    background: #dbeafe;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
 }}
 
 .action-row {{
@@ -137,12 +137,12 @@ input[type="range"] {{
     gap: 12px;
     margin-top: 16px;
     padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid #e2e8f0;
     align-items: center;
 }}
 
 .btn {{
-    background: linear-gradient(135deg, #00e5ff 0%, #0284c7 100%);
+    background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
     color: #020617;
     border: none;
     padding: 8px 18px;
@@ -158,19 +158,19 @@ input[type="range"] {{
 
 .btn:hover {{
     transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
 }}
 
 .btn-secondary {{
-    background: rgba(255, 255, 255, 0.08);
-    color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
 }}
 
 select, input[type="number"].inline-input {{
-    background: #0f172a;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #f8fafc;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
     padding: 6px 10px;
     border-radius: 6px;
     font-size: 0.85rem;
@@ -178,7 +178,7 @@ select, input[type="number"].inline-input {{
 }}
 
 select:focus, input[type="number"].inline-input:focus {{
-    border-color: #00e5ff;
+    border-color: #2563eb;
 }}
 
 .stats-grid {{
@@ -195,8 +195,8 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .stat-card {{
-    background: rgba(21, 28, 44, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 14px 16px;
     backdrop-filter: blur(8px);
@@ -204,7 +204,7 @@ select:focus, input[type="number"].inline-input:focus {{
 
 .stat-title {{
     font-size: 0.75rem;
-    color: #94a3b8;
+    color: #64748b;
     font-weight: 600;
     text-transform: uppercase;
 }}
@@ -212,7 +212,7 @@ select:focus, input[type="number"].inline-input:focus {{
 .stat-val {{
     font-size: 1.45rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #1e293b;
     margin-top: 4px;
     font-family: 'JetBrains Mono', monospace;
 }}
@@ -237,7 +237,7 @@ select:focus, input[type="number"].inline-input:focus {{
 
 .chart-card {{
     background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 16px;
     position: relative;
@@ -254,7 +254,7 @@ select:focus, input[type="number"].inline-input:focus {{
 .chart-title {{
     font-size: 0.95rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #1e293b;
 }}
 
 .chart-legend {{
@@ -267,7 +267,7 @@ select:focus, input[type="number"].inline-input:focus {{
     display: flex;
     align-items: center;
     gap: 5px;
-    color: #94a3b8;
+    color: #64748b;
 }}
 
 .legend-color {{
@@ -294,14 +294,14 @@ canvas {{
     position: absolute;
     display: none;
     background: rgba(15, 23, 42, 0.95);
-    border: 1px solid #00e5ff;
+    border: 1px solid #2563eb;
     padding: 8px 12px;
     border-radius: 8px;
     pointer-events: none;
     font-size: 0.78rem;
     font-family: 'JetBrains Mono', monospace;
-    color: #f8fafc;
-    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.25);
+    color: #1e293b;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
     z-index: 100;
 }}
 </style>
@@ -412,8 +412,8 @@ canvas {{
 
     
     <!-- Advanced Experimental Parameters Collapsible Panel -->
-    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: rgba(15, 23, 42, 0.7); border: 1px dashed rgba(0, 229, 255, 0.35); border-radius: 10px;">
-        <div style="font-size: 0.82rem; font-weight: 700; color: #00e5ff; margin-bottom: 12px;">⚙️ 進階實驗變數面板 (初始覆蓋率、裸地反照率與步長參數微調)</div>
+    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: rgba(15, 23, 42, 0.7); border: 1px dashed rgba(37, 99, 235, 0.35); border-radius: 10px;">
+        <div style="font-size: 0.82rem; font-weight: 700; color: #2563eb; margin-bottom: 12px;">⚙️ 進階實驗變數面板 (初始覆蓋率、裸地反照率與步長參數微調)</div>
         <div class="ctrl-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
             <div class="ctrl-item">
                 <span class="ctrl-label"><span>白雛菊初始覆蓋 aw,init</span><span>初始比例</span></span>
@@ -460,17 +460,17 @@ canvas {{
 <div class="stats-grid">
     <div class="stat-card">
         <div class="stat-title">雛菊調節全球均溫</div>
-        <div class="stat-val" id="stat_mean_t" style="color: #22c55e;">-- ℃</div>
+        <div class="stat-val" id="stat_mean_t" style="color: #2563eb;">-- ℃</div>
         <div class="stat-sub" id="stat_gaea_eval">空間調節評估中...</div>
     </div>
     <div class="stat-card">
         <div class="stat-title">無生物死星全球均溫</div>
-        <div class="stat-val" id="stat_dead_t" style="color: #ef4444;">-- ℃</div>
+        <div class="stat-val" id="stat_dead_t" style="color: #d97706;">-- ℃</div>
         <div class="stat-sub" id="stat_diff_t">溫差: -- ℃</div>
     </div>
     <div class="stat-card">
         <div class="stat-title">赤道白雛菊覆蓋率 (6°N)</div>
-        <div class="stat-val" id="stat_eq_w" style="color: #f8fafc;">-- %</div>
+        <div class="stat-val" id="stat_eq_w" style="color: #94a3b8;">-- %</div>
         <div class="stat-sub">赤道強光散熱</div>
     </div>
     <div class="stat-card">
@@ -500,9 +500,9 @@ canvas {{
         <div class="chart-header">
             <div class="chart-title">🌡️ 各緯度溫度剖面 vs 無生物死星對比</div>
             <div class="chart-legend">
-                <div class="legend-item"><div class="legend-color" style="background: #22c55e;"></div> 雛菊調節剖面</div>
-                <div class="legend-item"><div class="legend-color" style="background: #ef4444; border-top: 1px dashed;"></div> 死星對照剖面</div>
-                <div class="legend-item"><div class="legend-color" style="background: #00e5ff; border-top: 1px dotted;"></div> 最適 22.5℃</div>
+                <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> 雛菊調節剖面</div>
+                <div class="legend-item"><div class="legend-color" style="background: #d97706; border-top: 1px dashed;"></div> 死星對照剖面</div>
+                <div class="legend-item"><div class="legend-color" style="background: #2563eb; border-top: 1px dotted;"></div> 最適 22.5℃</div>
             </div>
         </div>
         <div class="canvas-container" id="container2">
@@ -798,12 +798,12 @@ function drawStaticBackgrounds() {{
     const yOpt = margin.top + plotH * (1.0 - (22.5 - yMin2) / (yMax2 - yMin2));
     ctxBg2.save();
     ctxBg2.setLineDash([3, 3]);
-    ctxBg2.strokeStyle = '#00e5ff';
+    ctxBg2.strokeStyle = '#2563eb';
     ctxBg2.beginPath();
     ctxBg2.moveTo(margin.left, yOpt);
     ctxBg2.lineTo(margin.left + plotW, yOpt);
     ctxBg2.stroke();
-    ctxBg2.fillStyle = '#00e5ff';
+    ctxBg2.fillStyle = '#2563eb';
     ctxBg2.textAlign = 'left';
     ctxBg2.fillText('最適點 22.5℃', margin.left + 8, yOpt - 7);
     ctxBg2.restore();
@@ -876,7 +876,7 @@ function renderDynamicTraces() {{
     // 3. White Daisy (Equatorial species)
     ctxFg1.shadowBlur = 8;
     ctxFg1.shadowColor = '#ffffff';
-    ctxFg1.strokeStyle = '#f8fafc';
+    ctxFg1.strokeStyle = '#94a3b8';
     ctxFg1.lineWidth = 3.0;
     ctxFg1.beginPath();
     for (let i = 0; i < lats.length; i++) {{
@@ -898,7 +898,7 @@ function renderDynamicTraces() {{
     ctxFg2.clip();
 
     // Abiotic Baseline (Red dash)
-    ctxFg2.strokeStyle = '#ef4444';
+    ctxFg2.strokeStyle = '#d97706';
     ctxFg2.lineWidth = 2.2;
     ctxFg2.setLineDash([5, 4]);
     ctxFg2.beginPath();
@@ -913,8 +913,8 @@ function renderDynamicTraces() {{
 
     // Regulated Planet Temperature (Green)
     ctxFg2.shadowBlur = 8;
-    ctxFg2.shadowColor = '#22c55e';
-    ctxFg2.strokeStyle = '#22c55e';
+    ctxFg2.shadowColor = '#2563eb';
+    ctxFg2.strokeStyle = '#2563eb';
     ctxFg2.lineWidth = 3.2;
     ctxFg2.beginPath();
     for (let i = 0; i < lats.length; i++) {{
@@ -936,16 +936,16 @@ function renderDynamicTraces() {{
 
     if (d.eqW > 0.15 && d.poleB > 0.15) {{
         statGaeaEval.innerText = '🌐 完美分帶：赤道降溫 + 極區保溫';
-        statMeanT.style.color = '#22c55e';
+        statMeanT.style.color = '#2563eb';
     }} else if (d.eqW > 0.20) {{
         statGaeaEval.innerText = '☀️ 高溫驅動全球白雛菊優勢';
-        statMeanT.style.color = '#00e5ff';
+        statMeanT.style.color = '#2563eb';
     }} else if (d.poleB > 0.20) {{
         statGaeaEval.innerText = '❄️ 寒冷驅動全球黑雛菊優勢';
         statMeanT.style.color = '#f59e0b';
     }} else {{
         statGaeaEval.innerText = '💀 空間生態枯萎滅絕';
-        statMeanT.style.color = '#ef4444';
+        statMeanT.style.color = '#d97706';
     }}
 }}
 
@@ -1015,11 +1015,11 @@ function togglePlay() {{
     state.isPlaying = !state.isPlaying;
     if (state.isPlaying) {{
         btnTogglePlay.innerText = '⏸️ 暫停動態演變';
-        btnTogglePlay.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+        btnTogglePlay.style.background = 'linear-gradient(135deg, #d97706 0%, #b91c1c 100%)';
         animFrameId = requestAnimationFrame(animationStep);
     }} else {{
         btnTogglePlay.innerText = '▶️ 開始動態演變';
-        btnTogglePlay.style.background = 'linear-gradient(135deg, #00e5ff 0%, #0284c7 100%)';
+        btnTogglePlay.style.background = 'linear-gradient(135deg, #2563eb 0%, #0284c7 100%)';
         if (animFrameId) cancelAnimationFrame(animFrameId);
     }}
 }}
@@ -1068,12 +1068,12 @@ if (selPhysicsMode) {{
         if (state.physicsMode === 'atmosphere') {{
             if (physicsModeBadge) {{
                 physicsModeBadge.innerHTML = '🌍 地球溫室大氣模式：包含長波溫室效應與經向大氣熱輸送 (K)，赤道熱量輸送至兩極，全球宜居帶寬廣。';
-                physicsModeBadge.style.borderLeftColor = '#22c55e';
+                physicsModeBadge.style.borderLeftColor = '#2563eb';
             }}
         }} else {{
             if (physicsModeBadge) {{
                 physicsModeBadge.innerHTML = '🌻 無大氣模式 (如月球)：無大氣熱輸送 (K=0) 且無溫室效應，各緯度獨立進行純黑體輻射平衡，赤道酷熱、兩極極寒！';
-                physicsModeBadge.style.borderLeftColor = '#00e5ff';
+                physicsModeBadge.style.borderLeftColor = '#2563eb';
             }}
         }}
         runSimulation();
@@ -1129,7 +1129,7 @@ function exportSnapshotPng() {{
     ctx.fillRect(0, 0, totalW, totalH);
 
     ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = '#00e5ff';
+    ctx.fillStyle = '#2563eb';
     const modeName = state.physicsMode === 'atmosphere' ? '大氣溫室+經向熱擴散模式' : '無大氣純黑體輻射模式';
     ctx.fillText(`1D 緯度經典雛菊世界空間模擬實測 - [${{modeName}}]`, pad, pad + 18);
 
@@ -1171,7 +1171,7 @@ function updateRecordFrame() {{
     recordCtx.fillStyle = '#0b1120';
     recordCtx.fillRect(0, 0, 1200, 680);
 
-    recordCtx.fillStyle = '#00e5ff';
+    recordCtx.fillStyle = '#2563eb';
     recordCtx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
     recordCtx.fillText('1D Latitude Daisyworld Simulation Lab', 25, 35);
     recordCtx.fillStyle = '#94a3b8';
@@ -1236,7 +1236,7 @@ function startRecording() {{
     mediaRecorder.start(100);
     isRecording = true;
     btnRecordVideo.innerText = '⏹️ 停止並下載動畫';
-    btnRecordVideo.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+    btnRecordVideo.style.background = 'linear-gradient(135deg, #d97706 0%, #b91c1c 100%)';
 
     if (!state.isPlaying) togglePlay();
 }}
@@ -1253,7 +1253,7 @@ function stopRecording() {{
 btnToggleAdv.addEventListener('click', () => {{
     const isHidden = advancedPanel.style.display === 'none';
     advancedPanel.style.display = isHidden ? 'block' : 'none';
-    btnToggleAdv.style.background = isHidden ? 'rgba(0, 229, 255, 0.25)' : '';
+    btnToggleAdv.style.background = isHidden ? 'rgba(37, 99, 235, 0.25)' : '';
     btnToggleAdv.innerText = isHidden ? '🔼 收合進階參數' : '⚙️ 進階參數';
 }});
 

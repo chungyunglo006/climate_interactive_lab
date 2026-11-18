@@ -204,7 +204,7 @@ with tab1:
             fig_temp.add_trace(go.Scatter(
                 x=df_sim["時間 (年)"], y=df_sim["溫度 (℃)"],
                 mode="lines+markers", marker=dict(size=4),
-                line=dict(color="#00e5ff", width=2.5), name="地表溫度 (℃)"
+                line=dict(color="#2563eb", width=2.5), name="地表溫度 (℃)"
             ))
             fig_temp.add_hline(y=t_ice - 273.15, line_dash="dash", line_color="#38bdf8", annotation_text=f"冰封臨界溫 {t_ice-273.15:.1f}℃")
             fig_temp.add_hline(y=t_land - 273.15, line_dash="dash", line_color="#4ade80", annotation_text=f"無冰臨界溫 {t_land-273.15:.1f}℃")
@@ -222,7 +222,7 @@ with tab1:
             ))
             fig_rad.add_trace(go.Scatter(
                 x=df_sim["時間 (年)"], y=df_sim["出射能量 (W/m²)"],
-                mode="lines", line=dict(color="#ef4444", width=2), name="釋放長波輻射 $R_{out}$"
+                mode="lines", line=dict(color="#d97706", width=2), name="釋放長波輻射 $R_{out}$"
             ))
             fig_rad.add_trace(go.Scatter(
                 x=df_sim["時間 (年)"], y=df_sim["能量不平衡量 (W/m²)"],
@@ -310,7 +310,7 @@ with tab2:
         y1 = epsilon * sigma * (s1 ** 4)
         fig_eq.add_trace(go.Scatter(
             x=[s1], y=[y1], mode="markers+text",
-            marker=dict(color="#22c55e", size=14, symbol="circle"),
+            marker=dict(color="#2563eb", size=14, symbol="circle"),
             text=[f"狀態① 溫暖穩定 ({s1:.1f} K)"], textposition="top left",
             name="狀態① 溫暖穩定態"
         ))
@@ -357,17 +357,17 @@ with tab3:
     fig_bifur = go.Figure()
     fig_bifur.add_trace(go.Scatter(
         x=bifur["stable_s0"], y=bifur["stable_T"],
-        mode="markers", marker=dict(color="#22c55e", size=3),
+        mode="markers", marker=dict(color="#2563eb", size=3),
         name="穩定平衡分支 (Stable Branch)"
     ))
     fig_bifur.add_trace(go.Scatter(
         x=bifur["unstable_s0"], y=bifur["unstable_T"],
-        mode="markers", marker=dict(color="#ef4444", size=3),
+        mode="markers", marker=dict(color="#d97706", size=3),
         name="不穩定平衡分支 (Unstable Branch)"
     ))
 
     # Mark current S0 position
-    fig_bifur.add_vline(x=s0, line_dash="dash", line_color="#00e5ff", annotation_text=f"目前 S0: {s0:.0f} W/m²")
+    fig_bifur.add_vline(x=s0, line_dash="dash", line_color="#2563eb", annotation_text=f"目前 S0: {s0:.0f} W/m²")
     fig_bifur.add_vline(x=1288.6, line_dash="dot", line_color="#38bdf8", annotation_text="第1臨界崩潰點 ~1288.6 W/m²")
     fig_bifur.add_vline(x=1682.5, line_dash="dot", line_color="#c084fc", annotation_text="第2解凍臨界點 ~1682.5 W/m²")
 
@@ -415,7 +415,7 @@ with tab4:
                     fig_dyn_t = go.Figure()
                     fig_dyn_t.add_trace(go.Scatter(
                         x=df_dyn["時間 (年)"], y=df_dyn["溫度 (℃)"],
-                        mode="lines", line=dict(color="#00e5ff", width=3),
+                        mode="lines", line=dict(color="#2563eb", width=3),
                         name="地表溫度連續瞬降曲線 (℃)"
                     ))
                     fig_dyn_t.add_hline(y=t_ice - 273.15, line_dash="dash", line_color="#38bdf8", annotation_text=f"結冰臨界線 {t_ice-273.15:.1f}℃")
@@ -468,7 +468,7 @@ with tab4:
                 fig_col.add_trace(go.Scatter(
                     x=s0_list, y=tw_list,
                     mode="lines+markers", marker=dict(size=4),
-                    line=dict(color="#ef4444", width=3),
+                    line=dict(color="#d97706", width=3),
                     name="溫暖地表起始軌跡 (Warm-Start Branch)"
                 ))
                 fig_col.add_trace(go.Scatter(

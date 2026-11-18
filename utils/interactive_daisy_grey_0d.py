@@ -26,7 +26,7 @@ def get_interactive_daisy_grey_0d_html(
     opt_lovelock_sel = "selected" if physics_mode == "lovelock" else ""
     opt_stull_sel = "selected" if physics_mode == "stull" else ""
     badge_text = "🌻 Lovelock (1983)：S₀=917 W/m² (等效無大氣單一常數，光度 L=1.0 正處於三物種共存恆溫區)。" if physics_mode == "lovelock" else "🌍 Stull (2000)：S₀=1368 W/m² + 單層溫室效應 (T_s⁴ = 2T_e⁴) + 水平傳輸 Tr=0.6。在現代地球溫室下觀察灰雛菊競爭！"
-    badge_border = "#00e5ff" if physics_mode == "lovelock" else "#22c55e"
+    badge_border = "#2563eb" if physics_mode == "lovelock" else "#2563eb"
     html_code = f"""
 <!DOCTYPE html>
 <html lang="zh-TW">
@@ -49,18 +49,18 @@ input, select, textarea {{
 
 body {{
     background-color: transparent;
-    color: #f8fafc;
+    color: #1e293b;
     overflow-x: hidden;
     padding: 10px 4px 20px 4px;
 }}
 
 .control-panel {{
-    background: linear-gradient(135deg, rgba(21, 28, 44, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
-    border: 1px solid rgba(0, 229, 255, 0.25);
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(37, 99, 235, 0.18);
     border-radius: 14px;
     padding: 18px 20px;
     margin-bottom: 18px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
 }}
 
 .panel-header {{
@@ -69,13 +69,13 @@ body {{
     align-items: center;
     margin-bottom: 16px;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid #e2e8f0;
 }}
 
 .panel-title {{
     font-size: 1.05rem;
     font-weight: 700;
-    color: #00e5ff;
+    color: #2563eb;
     letter-spacing: -0.3px;
 }}
 
@@ -95,7 +95,7 @@ body {{
     display: flex;
     justify-content: space-between;
     font-size: 0.8rem;
-    color: #94a3b8;
+    color: #64748b;
     font-weight: 600;
 }}
 
@@ -119,10 +119,10 @@ input[type="range"]::-webkit-slider-thumb {{
     -webkit-appearance: none;
     width: 16px;
     height: 16px;
-    background: #00e5ff;
+    background: #2563eb;
     border-radius: 50%;
     cursor: pointer;
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.6);
     transition: transform 0.1s;
 }}
 
@@ -132,9 +132,9 @@ input[type="range"]::-webkit-slider-thumb:hover {{
 
 .val-input {{
     width: 72px;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid rgba(0, 229, 255, 0.3);
-    color: #00e5ff;
+    background: #ffffff;
+    border: 1px solid rgba(37, 99, 235, 0.25);
+    color: #2563eb;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.85rem;
     font-weight: 600;
@@ -146,9 +146,9 @@ input[type="range"]::-webkit-slider-thumb:hover {{
 }}
 
 .val-input:focus {{
-    border-color: #00e5ff;
-    background: rgba(0, 229, 255, 0.18);
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+    border-color: #2563eb;
+    background: #dbeafe;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
 }}
 
 .action-row {{
@@ -157,12 +157,12 @@ input[type="range"]::-webkit-slider-thumb:hover {{
     gap: 10px;
     margin-top: 16px;
     padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid #e2e8f0;
     align-items: center;
 }}
 
 .btn {{
-    background: linear-gradient(135deg, #00e5ff 0%, #0284c7 100%);
+    background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
     color: #020617;
     border: none;
     padding: 7px 16px;
@@ -178,13 +178,13 @@ input[type="range"]::-webkit-slider-thumb:hover {{
 
 .btn:hover {{
     transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
 }}
 
 .btn-secondary {{
-    background: rgba(255, 255, 255, 0.08);
-    color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
 }}
 
 .btn-secondary:hover {{
@@ -193,9 +193,9 @@ input[type="range"]::-webkit-slider-thumb:hover {{
 }}
 
 select, input[type="number"].inline-input {{
-    background: #0f172a;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #f8fafc;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
     padding: 6px 10px;
     border-radius: 6px;
     font-size: 0.82rem;
@@ -203,7 +203,7 @@ select, input[type="number"].inline-input {{
 }}
 
 select:focus, input[type="number"].inline-input:focus {{
-    border-color: #00e5ff;
+    border-color: #2563eb;
 }}
 
 /* Wisconsin AOS Dashboard 3-Box Grid */
@@ -222,7 +222,7 @@ select:focus, input[type="number"].inline-input:focus {{
 
 .dash-box {{
     background: linear-gradient(135deg, rgba(21, 28, 44, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 12px;
     display: flex;
@@ -236,7 +236,7 @@ select:focus, input[type="number"].inline-input:focus {{
 .dash-box-title {{
     font-size: 0.78rem;
     font-weight: 700;
-    color: #94a3b8;
+    color: #64748b;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 8px;
@@ -249,7 +249,7 @@ select:focus, input[type="number"].inline-input:focus {{
     max-height: 145px;
     overflow-y: auto;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid #e2e8f0;
     background: rgba(10, 15, 29, 0.6);
 }}
 
@@ -262,7 +262,7 @@ select:focus, input[type="number"].inline-input:focus {{
 
 .auto-table th {{
     background: rgba(15, 23, 42, 0.95);
-    color: #94a3b8;
+    color: #64748b;
     padding: 5px 6px;
     text-align: right;
     position: sticky;
@@ -286,7 +286,7 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .auto-table tr:hover {{
-    background: rgba(0, 229, 255, 0.08);
+    background: #eff6ff;
 }}
 
 /* Stat Cards */
@@ -302,12 +302,12 @@ select:focus, input[type="number"].inline-input:focus {{
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 10px;
     padding: 12px 14px;
-    border-left: 3px solid #00e5ff;
+    border-left: 3px solid #2563eb;
 }}
 
 .stat-title {{
     font-size: 0.72rem;
-    color: #94a3b8;
+    color: #64748b;
     text-transform: uppercase;
     font-weight: 600;
 }}
@@ -330,7 +330,7 @@ select:focus, input[type="number"].inline-input:focus {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(15, 23, 42, 0.8);
+    background: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 10px;
     padding: 6px 14px;
@@ -347,7 +347,7 @@ select:focus, input[type="number"].inline-input:focus {{
 .view-btn {{
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #94a3b8;
+    color: #64748b;
     padding: 5px 12px;
     border-radius: 6px;
     font-size: 0.78rem;
@@ -357,10 +357,10 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .view-btn.active {{
-    background: rgba(0, 229, 255, 0.2);
-    border-color: #00e5ff;
-    color: #00e5ff;
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
+    background: rgba(37, 99, 235, 0.2);
+    border-color: #2563eb;
+    color: #2563eb;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.25);
 }}
 
 /* Charts Grid */
@@ -371,11 +371,11 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .chart-card {{
-    background: linear-gradient(135deg, rgba(21, 28, 44, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 16px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
 }}
 
 .chart-header {{
@@ -388,7 +388,7 @@ select:focus, input[type="number"].inline-input:focus {{
 .chart-title {{
     font-size: 0.92rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #1e293b;
 }}
 
 .chart-legend {{
@@ -401,7 +401,7 @@ select:focus, input[type="number"].inline-input:focus {{
     display: flex;
     align-items: center;
     gap: 4px;
-    color: #94a3b8;
+    color: #64748b;
 }}
 
 .legend-color {{
@@ -428,14 +428,14 @@ canvas {{
     position: absolute;
     display: none;
     background: rgba(15, 23, 42, 0.95);
-    border: 1px solid #00e5ff;
+    border: 1px solid #2563eb;
     padding: 8px 12px;
     border-radius: 8px;
     pointer-events: none;
     font-size: 0.78rem;
     font-family: 'JetBrains Mono', monospace;
-    color: #f8fafc;
-    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.25);
+    color: #1e293b;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
     z-index: 100;
 }}
 </style>
@@ -534,8 +534,8 @@ canvas {{
     </div>
 
     <!-- Advanced Experimental Parameters Collapsible Panel -->
-    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: rgba(15, 23, 42, 0.7); border: 1px dashed rgba(0, 229, 255, 0.35); border-radius: 10px;">
-        <div style="font-size: 0.82rem; font-weight: 700; color: #00e5ff; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: rgba(15, 23, 42, 0.7); border: 1px dashed rgba(37, 99, 235, 0.35); border-radius: 10px;">
+        <div style="font-size: 0.82rem; font-weight: 700; color: #2563eb; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
             <span>⚙️ 進階實驗變數面板 (三物種初始覆蓋率與數值微調 - 支援滑桿與數字直接輸入)</span>
         </div>
         <div class="ctrl-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
@@ -615,7 +615,7 @@ canvas {{
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
             <div class="dash-box-title" style="margin-bottom: 0;">📋 平衡狀態自動紀錄表</div>
             <div style="display: flex; gap: 6px; align-items: center;">
-                <span id="lbl_point_count" style="font-size: 0.72rem; color: #00e5ff; font-family: 'JetBrains Mono', monospace;">0 筆紀錄</span>
+                <span id="lbl_point_count" style="font-size: 0.72rem; color: #2563eb; font-family: 'JetBrains Mono', monospace;">0 筆紀錄</span>
                 <button class="btn btn-secondary" id="btn_clear_points" style="font-size: 0.72rem; padding: 3px 8px;">🧹 清除</button>
                 <button class="btn btn-secondary" id="btn_export_csv" style="font-size: 0.72rem; padding: 3px 8px;">📥 匯出</button>
             </div>
@@ -645,7 +645,7 @@ canvas {{
 <div class="stats-grid">
     <div class="stat-card">
         <div class="stat-title">調節後行星均溫 (T_p)</div>
-        <div class="stat-val" id="stat_tp" style="color: #22c55e;">-- ℃</div>
+        <div class="stat-val" id="stat_tp" style="color: #2563eb;">-- ℃</div>
         <div class="stat-sub" id="stat_gaea_eval">三物種共存評估中...</div>
     </div>
     <div class="stat-card">
@@ -655,7 +655,7 @@ canvas {{
     </div>
     <div class="stat-card">
         <div class="stat-title">白雛菊覆蓋率 (散熱)</div>
-        <div class="stat-val" id="stat_aw" style="color: #f8fafc;">-- %</div>
+        <div class="stat-val" id="stat_aw" style="color: #94a3b8;">-- %</div>
         <div class="stat-sub" id="stat_tw">局地溫: -- ℃</div>
     </div>
     <div class="stat-card">
@@ -697,9 +697,9 @@ canvas {{
         <div class="chart-header">
             <div class="chart-title" id="title_chart2">🌡️ 蓋亞恆溫調控相圖曲線 (Luminosity vs 平衡溫度)</div>
             <div class="chart-legend" id="legend_chart2">
-                <div class="legend-item"><div class="legend-color" style="background: #22c55e;"></div> 調節 Tp</div>
-                <div class="legend-item"><div class="legend-color" style="background: #ef4444; border-top: 1px dashed;"></div> 死星基線</div>
-                <div class="legend-item"><div class="legend-color" style="background: #00e5ff; border-radius: 50%;"></div> 當前 L</div>
+                <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> 調節 Tp</div>
+                <div class="legend-item"><div class="legend-color" style="background: #d97706; border-top: 1px dashed;"></div> 死星基線</div>
+                <div class="legend-item"><div class="legend-color" style="background: #2563eb; border-radius: 50%;"></div> 當前 L</div>
             </div>
         </div>
         <div class="canvas-container" id="container2">
@@ -988,7 +988,7 @@ function drawPlanetDisk() {{
 
     // White Daisy slice
     const angleW = aw * Math.PI * 2;
-    ctxPlanet.fillStyle = '#f8fafc';
+    ctxPlanet.fillStyle = '#94a3b8';
     ctxPlanet.beginPath();
     ctxPlanet.moveTo(cx, cy);
     ctxPlanet.arc(cx, cy, r, -Math.PI / 2 + angleG, -Math.PI / 2 + angleG + angleW);
@@ -1021,7 +1021,7 @@ function drawPlanetDisk() {{
     ctxPlanet.arc(cx, cy, r, 0, Math.PI * 2);
     ctxPlanet.stroke();
 
-    planetDiskCaption.innerHTML = `灰: <b style="color:#94a3b8;">${{(ag*100).toFixed(1)}}%</b> | 白: <b style="color:#f8fafc;">${{(aw*100).toFixed(1)}}%</b> | 黑: <b style="color:#475569;">${{(ab*100).toFixed(1)}}%</b>`;
+    planetDiskCaption.innerHTML = `灰: <b style="color:#94a3b8;">${{(ag*100).toFixed(1)}}%</b> | 白: <b style="color:#94a3b8;">${{(aw*100).toFixed(1)}}%</b> | 黑: <b style="color:#475569;">${{(ab*100).toFixed(1)}}%</b>`;
 }}
 
 // Draw Precision Mercury Thermometer
@@ -1057,7 +1057,7 @@ function drawThermometer() {{
 
     ticks.forEach(tv => {{
         const y = getY(tv);
-        ctxThermo.strokeStyle = tv === 0 ? '#38bdf8' : (tv === 20 ? '#22c55e' : 'rgba(255, 255, 255, 0.15)');
+        ctxThermo.strokeStyle = tv === 0 ? '#38bdf8' : (tv === 20 ? '#2563eb' : 'rgba(255, 255, 255, 0.15)');
         ctxThermo.lineWidth = tv === 0 ? 1.5 : 1;
         ctxThermo.beginPath();
         ctxThermo.moveTo(tubeX - 8, y);
@@ -1071,13 +1071,13 @@ function drawThermometer() {{
     // Optimal 22.5 degC line
     const yOpt = getY(22.5);
     ctxThermo.setLineDash([2, 2]);
-    ctxThermo.strokeStyle = '#00e5ff';
+    ctxThermo.strokeStyle = '#2563eb';
     ctxThermo.beginPath();
     ctxThermo.moveTo(tubeX + tubeW + 2, yOpt);
     ctxThermo.lineTo(tubeX + tubeW + 14, yOpt);
     ctxThermo.stroke();
     ctxThermo.setLineDash([]);
-    ctxThermo.fillStyle = '#00e5ff';
+    ctxThermo.fillStyle = '#2563eb';
     ctxThermo.textAlign = 'left';
     ctxThermo.fillText('22.5°', tubeX + tubeW + 16, yOpt);
 
@@ -1087,14 +1087,14 @@ function drawThermometer() {{
 
     // Dead planet marker
     const yDead = Math.max(tubeY, Math.min(tubeY + tubeH, getY(d.Tnobio)));
-    ctxThermo.fillStyle = '#ef4444';
+    ctxThermo.fillStyle = '#d97706';
     ctxThermo.fillRect(tubeX + tubeW / 2, yDead, tubeW / 2, (tubeY + tubeH) - yDead);
 
     // Mercury column
     const yBio = Math.max(tubeY, Math.min(tubeY + tubeH, getY(d.finalTp)));
     const gradMerc = ctxThermo.createLinearGradient(tubeX, 0, tubeX + tubeW / 2, 0);
     gradMerc.addColorStop(0, '#4ade80');
-    gradMerc.addColorStop(1, '#22c55e');
+    gradMerc.addColorStop(1, '#2563eb');
     ctxThermo.fillStyle = gradMerc;
     ctxThermo.fillRect(tubeX, yBio, tubeW / 2, (tubeY + tubeH) - yBio);
 
@@ -1106,7 +1106,7 @@ function drawThermometer() {{
     // Bulb
     ctxThermo.beginPath();
     ctxThermo.arc(tubeX + tubeW / 2, bulbY, bulbR, 0, Math.PI * 2);
-    ctxThermo.fillStyle = '#22c55e';
+    ctxThermo.fillStyle = '#2563eb';
     ctxThermo.fill();
     ctxThermo.strokeStyle = 'rgba(255, 255, 255, 0.4)';
     ctxThermo.lineWidth = 1.5;
@@ -1114,9 +1114,9 @@ function drawThermometer() {{
 
     ctxThermo.textAlign = 'left';
     ctxThermo.font = '10px "Plus Jakarta Sans", sans-serif';
-    ctxThermo.fillStyle = '#22c55e';
+    ctxThermo.fillStyle = '#2563eb';
     ctxThermo.fillText(`Tp: ${{d.finalTp.toFixed(1)}}℃`, tubeX + tubeW + 12, tubeY + 20);
-    ctxThermo.fillStyle = '#ef4444';
+    ctxThermo.fillStyle = '#d97706';
     ctxThermo.fillText(`死星: ${{d.Tnobio.toFixed(1)}}℃`, tubeX + tubeW + 12, tubeY + 36);
 }}
 
@@ -1154,15 +1154,15 @@ function updateTablePoints() {{
     const curL = parseFloat(state.l_val.toFixed(2));
     state.recordedPoints.forEach(p => {{
         const isCur = Math.abs(p.l - curL) < 0.005;
-        const rowStyle = isCur ? 'style="background: rgba(0, 229, 255, 0.16); font-weight: bold;"' : '';
+        const rowStyle = isCur ? 'style="background: rgba(37, 99, 235, 0.16); font-weight: bold;"' : '';
         html += `<tr ${{rowStyle}}>
-            <td style="color: #00e5ff; font-weight: 600;">${{p.l.toFixed(2)}}</td>
+            <td style="color: #2563eb; font-weight: 600;">${{p.l.toFixed(2)}}</td>
             <td style="color: #94a3b8;">${{(p.ag * 100).toFixed(1)}}%</td>
-            <td style="color: #f8fafc;">${{(p.aw * 100).toFixed(1)}}%</td>
+            <td style="color: #94a3b8;">${{(p.aw * 100).toFixed(1)}}%</td>
             <td style="color: #475569;">${{(p.ab * 100).toFixed(1)}}%</td>
             <td style="color: #d97706;">${{(p.au * 100).toFixed(1)}}%</td>
-            <td style="color: #22c55e;">${{p.Tp.toFixed(2)}}℃</td>
-            <td style="color: #ef4444;">${{p.Tnobio.toFixed(1)}}℃</td>
+            <td style="color: #2563eb;">${{p.Tp.toFixed(2)}}℃</td>
+            <td style="color: #d97706;">${{p.Tnobio.toFixed(1)}}℃</td>
         </tr>`;
     }});
     tablePointsBody.innerHTML = html;
@@ -1195,9 +1195,9 @@ function setChartView(view) {{
         titleChart1.innerText = '⚪ 各光度平衡覆蓋率相圖曲線 (三物種演替消長)';
         titleChart2.innerText = '🌡️ 蓋亞恆溫調控相圖曲線 (Luminosity vs 平衡溫度)';
         legendChart2.innerHTML = `
-            <div class="legend-item"><div class="legend-color" style="background: #22c55e;"></div> 調節 Tp</div>
-            <div class="legend-item"><div class="legend-color" style="background: #ef4444; border-top: 1px dashed;"></div> 死星基線</div>
-            <div class="legend-item"><div class="legend-color" style="background: #00e5ff; border-radius: 50%;"></div> 當前 L</div>
+            <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> 調節 Tp</div>
+            <div class="legend-item"><div class="legend-color" style="background: #d97706; border-top: 1px dashed;"></div> 死星基線</div>
+            <div class="legend-item"><div class="legend-color" style="background: #2563eb; border-radius: 50%;"></div> 當前 L</div>
         `;
         viewModeHint.innerText = '隨著太陽光度演變，自動即時記錄三物種平衡點並直接描繪出相圖消長與恆溫倒 U 型曲線！';
     }} else {{
@@ -1206,11 +1206,11 @@ function setChartView(view) {{
         titleChart1.innerText = '⚪ 三物種覆蓋率時間消長 (Time Dynamics)';
         titleChart2.innerText = '🌡️ 行星與物種溫度時間動態 (Time Dynamics)';
         legendChart2.innerHTML = `
-            <div class="legend-item"><div class="legend-color" style="background: #22c55e;"></div> 行星均溫 Tp</div>
+            <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> 行星均溫 Tp</div>
             <div class="legend-item"><div class="legend-color" style="background: #f8fafc;"></div> 白雛菊 Tw</div>
             <div class="legend-item"><div class="legend-color" style="background: #64748b;"></div> 黑雛菊 Tb</div>
             <div class="legend-item"><div class="legend-color" style="background: #94a3b8; border-top: 1px dashed;"></div> 灰雛菊 Tg</div>
-            <div class="legend-item"><div class="legend-color" style="background: #ef4444; border-top: 1px dashed;"></div> 死星基線</div>
+            <div class="legend-item"><div class="legend-color" style="background: #d97706; border-top: 1px dashed;"></div> 死星基線</div>
         `;
         viewModeHint.innerText = `展示當前光度下 ${{state.itera}} 步時間動態數值演變歷程。`;
     }}
@@ -1262,14 +1262,14 @@ function drawStaticBackgrounds() {{
         const x1 = margin.left + plotW * ((1.0 - lMin) / (lMax - lMin));
         ctxBg1.save();
         ctxBg1.setLineDash([2, 4]);
-        ctxBg1.strokeStyle = 'rgba(0, 229, 255, 0.25)';
+        ctxBg1.strokeStyle = 'rgba(37, 99, 235, 0.25)';
         ctxBg1.beginPath();
         ctxBg1.moveTo(x1, margin.top);
         ctxBg1.lineTo(x1, margin.top + plotH);
         ctxBg1.stroke();
         ctxBg1.restore();
 
-        ctxBg1.fillStyle = '#00e5ff';
+        ctxBg1.fillStyle = '#2563eb';
         ctxBg1.font = '11px "Plus Jakarta Sans", sans-serif';
         ctxBg1.fillText('太陽光度 L (Luminosity)', margin.left + plotW / 2, margin.top + plotH + 24);
     }} else {{
@@ -1317,12 +1317,12 @@ function drawStaticBackgrounds() {{
     const yOpt = margin.top + plotH * (1.0 - (22.5 - yMin2) / (yMax2 - yMin2));
     ctxBg2.save();
     ctxBg2.setLineDash([3, 3]);
-    ctxBg2.strokeStyle = '#00e5ff';
+    ctxBg2.strokeStyle = '#2563eb';
     ctxBg2.beginPath();
     ctxBg2.moveTo(margin.left, yOpt);
     ctxBg2.lineTo(margin.left + plotW, yOpt);
     ctxBg2.stroke();
-    ctxBg2.fillStyle = '#00e5ff';
+    ctxBg2.fillStyle = '#2563eb';
     ctxBg2.textAlign = 'left';
     ctxBg2.fillText('最適生長點 22.5℃', margin.left + 8, yOpt - 7);
     ctxBg2.restore();
@@ -1344,14 +1344,14 @@ function drawStaticBackgrounds() {{
         const x1 = margin.left + plotW * ((1.0 - lMin) / (lMax - lMin));
         ctxBg2.save();
         ctxBg2.setLineDash([2, 4]);
-        ctxBg2.strokeStyle = 'rgba(0, 229, 255, 0.25)';
+        ctxBg2.strokeStyle = 'rgba(37, 99, 235, 0.25)';
         ctxBg2.beginPath();
         ctxBg2.moveTo(x1, margin.top);
         ctxBg2.lineTo(x1, margin.top + plotH);
         ctxBg2.stroke();
         ctxBg2.restore();
 
-        ctxBg2.fillStyle = '#00e5ff';
+        ctxBg2.fillStyle = '#2563eb';
         ctxBg2.font = '11px "Plus Jakarta Sans", sans-serif';
         ctxBg2.fillText('太陽光度 L (Luminosity)', margin.left + plotW / 2, margin.top + plotH + 24);
     }} else {{
@@ -1435,7 +1435,7 @@ function renderDynamicTraces() {{
             // White Daisy
             ctxFg1.shadowBlur = 8;
             ctxFg1.shadowColor = '#ffffff';
-            ctxFg1.strokeStyle = '#f8fafc';
+            ctxFg1.strokeStyle = '#94a3b8';
             ctxFg1.lineWidth = 3.0;
             ctxFg1.beginPath();
             pts.forEach((p, i) => {{
@@ -1454,7 +1454,7 @@ function renderDynamicTraces() {{
                 ctxFg1.arc(x, margin.top + plotH * (1.0 - p.ag), 2.5, 0, Math.PI * 2);
                 ctxFg1.fill();
 
-                ctxFg1.fillStyle = '#f8fafc';
+                ctxFg1.fillStyle = '#94a3b8';
                 ctxFg1.beginPath();
                 ctxFg1.arc(x, margin.top + plotH * (1.0 - p.aw), 2.5, 0, Math.PI * 2);
                 ctxFg1.fill();
@@ -1476,7 +1476,7 @@ function renderDynamicTraces() {{
         if (xCur1 >= margin.left && xCur1 <= margin.left + plotW) {{
             ctxFg1.save();
             ctxFg1.setLineDash([3, 3]);
-            ctxFg1.strokeStyle = '#00e5ff';
+            ctxFg1.strokeStyle = '#2563eb';
             ctxFg1.lineWidth = 1.5;
             ctxFg1.beginPath();
             ctxFg1.moveTo(xCur1, margin.top);
@@ -1488,7 +1488,7 @@ function renderDynamicTraces() {{
             const yCurW = margin.top + plotH * (1.0 - d.finalAw);
             const yCurB = margin.top + plotH * (1.0 - d.finalAb);
             const yCurU = margin.top + plotH * (1.0 - d.finalAu);
-            ctxFg1.fillStyle = '#00e5ff';
+            ctxFg1.fillStyle = '#2563eb';
             [yCurG, yCurW, yCurB, yCurU].forEach(yPos => {{
                 ctxFg1.beginPath();
                 ctxFg1.arc(xCur1, yPos, 4.0, 0, Math.PI * 2);
@@ -1507,7 +1507,7 @@ function renderDynamicTraces() {{
 
         if (pts.length > 0) {{
             // Abiotic Baseline
-            ctxFg2.strokeStyle = '#ef4444';
+            ctxFg2.strokeStyle = '#d97706';
             ctxFg2.lineWidth = 2.0;
             ctxFg2.setLineDash([5, 4]);
             ctxFg2.beginPath();
@@ -1521,8 +1521,8 @@ function renderDynamicTraces() {{
 
             // Regulated Temperature
             ctxFg2.shadowBlur = 10;
-            ctxFg2.shadowColor = '#22c55e';
-            ctxFg2.strokeStyle = '#22c55e';
+            ctxFg2.shadowColor = '#2563eb';
+            ctxFg2.strokeStyle = '#2563eb';
             ctxFg2.lineWidth = 3.2;
             ctxFg2.beginPath();
             pts.forEach((p, i) => {{
@@ -1536,12 +1536,12 @@ function renderDynamicTraces() {{
             // Dots
             pts.forEach(p => {{
                 const x = margin.left + plotW * ((p.l - lMin) / (lMax - lMin));
-                ctxFg2.fillStyle = '#ef4444';
+                ctxFg2.fillStyle = '#d97706';
                 ctxFg2.beginPath();
                 ctxFg2.arc(x, margin.top + plotH * (1.0 - (p.Tnobio - yMin2) / (yMax2 - yMin2)), 2.5, 0, Math.PI * 2);
                 ctxFg2.fill();
 
-                ctxFg2.fillStyle = '#22c55e';
+                ctxFg2.fillStyle = '#2563eb';
                 ctxFg2.beginPath();
                 ctxFg2.arc(x, margin.top + plotH * (1.0 - (p.Tp - yMin2) / (yMax2 - yMin2)), 3.5, 0, Math.PI * 2);
                 ctxFg2.fill();
@@ -1552,7 +1552,7 @@ function renderDynamicTraces() {{
         if (xCur2 >= margin.left && xCur2 <= margin.left + plotW) {{
             ctxFg2.save();
             ctxFg2.setLineDash([3, 3]);
-            ctxFg2.strokeStyle = '#00e5ff';
+            ctxFg2.strokeStyle = '#2563eb';
             ctxFg2.lineWidth = 1.5;
             ctxFg2.beginPath();
             ctxFg2.moveTo(xCur2, margin.top);
@@ -1562,9 +1562,9 @@ function renderDynamicTraces() {{
 
             const yCurTp = margin.top + plotH * (1.0 - (d.finalTp - yMin2) / (yMax2 - yMin2));
             const yCurDead = margin.top + plotH * (1.0 - (d.Tnobio - yMin2) / (yMax2 - yMin2));
-            ctxFg2.fillStyle = '#00e5ff';
+            ctxFg2.fillStyle = '#2563eb';
             ctxFg2.shadowBlur = 8;
-            ctxFg2.shadowColor = '#00e5ff';
+            ctxFg2.shadowColor = '#2563eb';
             ctxFg2.beginPath();
             ctxFg2.arc(xCur2, yCurTp, 5.5, 0, Math.PI * 2);
             ctxFg2.fill();
@@ -1628,7 +1628,7 @@ function renderDynamicTraces() {{
         // White Daisy
         ctxFg1.shadowBlur = 8;
         ctxFg1.shadowColor = '#ffffff';
-        ctxFg1.strokeStyle = '#f8fafc';
+        ctxFg1.strokeStyle = '#94a3b8';
         ctxFg1.lineWidth = 3.0;
         ctxFg1.beginPath();
         for (let i = 0; i < d.t.length; i++) {{
@@ -1649,7 +1649,7 @@ function renderDynamicTraces() {{
 
         const yDead = margin.top + plotH * (1.0 - (d.Tnobio - yMin2) / (yMax2 - yMin2));
         ctxFg2.setLineDash([5, 4]);
-        ctxFg2.strokeStyle = '#ef4444';
+        ctxFg2.strokeStyle = '#d97706';
         ctxFg2.lineWidth = 2.0;
         ctxFg2.beginPath();
         ctxFg2.moveTo(margin.left, yDead);
@@ -1671,7 +1671,7 @@ function renderDynamicTraces() {{
         ctxFg2.setLineDash([]);
 
         // White daisy local temperature
-        ctxFg2.strokeStyle = '#f8fafc';
+        ctxFg2.strokeStyle = '#94a3b8';
         ctxFg2.lineWidth = 2.2;
         ctxFg2.beginPath();
         for (let i = 0; i < d.t.length; i++) {{
@@ -1694,8 +1694,8 @@ function renderDynamicTraces() {{
 
         // Planet temp
         ctxFg2.shadowBlur = 8;
-        ctxFg2.shadowColor = '#22c55e';
-        ctxFg2.strokeStyle = '#22c55e';
+        ctxFg2.shadowColor = '#2563eb';
+        ctxFg2.strokeStyle = '#2563eb';
         ctxFg2.lineWidth = 3.2;
         ctxFg2.beginPath();
         for (let i = 0; i < d.t.length; i++) {{
@@ -1718,10 +1718,10 @@ function renderDynamicTraces() {{
 
     if (d.finalAg > 0.05 && (d.finalAw > 0.02 || d.finalAb > 0.02)) {{
         statGaeaEval.innerText = '🌿 灰雛菊大繁盛 (三物種穩定競爭)';
-        statTp.style.color = '#22c55e';
+        statTp.style.color = '#2563eb';
     }} else if (d.finalAw <= 0.015 && d.finalAb <= 0.015 && d.finalAg <= 0.015) {{
         statGaeaEval.innerText = '💀 生態崩潰：雛菊全數滅絕 (死星態)';
-        statTp.style.color = '#ef4444';
+        statTp.style.color = '#d97706';
     }} else {{
         statGaeaEval.innerText = '⚡ 邊緣調節或兩物種偏勝';
         statTp.style.color = '#f59e0b';
@@ -1800,11 +1800,11 @@ function togglePlay() {{
     state.isPlaying = !state.isPlaying;
     if (state.isPlaying) {{
         btnTogglePlay.innerText = '⏸️ 暫停動態演變';
-        btnTogglePlay.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+        btnTogglePlay.style.background = 'linear-gradient(135deg, #d97706 0%, #b91c1c 100%)';
         animFrameId = requestAnimationFrame(animationStep);
     }} else {{
         btnTogglePlay.innerText = '▶️ 開始動態演變';
-        btnTogglePlay.style.background = 'linear-gradient(135deg, #00e5ff 0%, #0284c7 100%)';
+        btnTogglePlay.style.background = 'linear-gradient(135deg, #2563eb 0%, #0284c7 100%)';
         if (animFrameId) cancelAnimationFrame(animFrameId);
     }}
 }}
@@ -1874,11 +1874,11 @@ selPhysicsMode.addEventListener('change', e => {{
     if (state.physicsMode === 'stull') {{
         state.s0 = 1368.0;
         physicsModeBadge.innerHTML = '🌍 Stull (2000)：S₀=1368 W/m² + 單層溫室效應 (T_s⁴ = 2T_e⁴) + 水平傳輸 Tr=0.6。在現代地球溫室下觀察灰雛菊競爭！';
-        physicsModeBadge.style.borderLeftColor = '#22c55e';
+        physicsModeBadge.style.borderLeftColor = '#2563eb';
     }} else {{
         state.s0 = 917.0;
         physicsModeBadge.innerHTML = '🌻 Lovelock (1983)：S₀=917 W/m² (等效無大氣單一常數，光度 L=1.0 正處於三物種共存恆溫區)。';
-        physicsModeBadge.style.borderLeftColor = '#00e5ff';
+        physicsModeBadge.style.borderLeftColor = '#2563eb';
     }}
     runSimulation();
     renderDynamicTraces();
@@ -1906,7 +1906,7 @@ function exportSnapshotPng() {{
     ctx.fillRect(0, 0, totalW, totalH);
 
     ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = '#00e5ff';
+    ctx.fillStyle = '#2563eb';
     const modeName = state.physicsMode === 'stull' ? 'Wisconsin Stull (2000) 溫室大氣模式' : 'Lovelock (1983) 等效無大氣模式';
     ctx.fillText(`Daisyworld 0D 灰雛菊三物種世界實測 - [${{modeName}}]`, pad, pad + 18);
 
@@ -1948,7 +1948,7 @@ function updateRecordFrame() {{
     recordCtx.fillStyle = '#0b1120';
     recordCtx.fillRect(0, 0, 1200, 680);
 
-    recordCtx.fillStyle = '#00e5ff';
+    recordCtx.fillStyle = '#2563eb';
     recordCtx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
     recordCtx.fillText('Daisyworld Dynamic Evolution Lab (0D Grey - 3 Species)', 25, 35);
     recordCtx.fillStyle = '#94a3b8';
@@ -2015,7 +2015,7 @@ function startRecording() {{
     mediaRecorder.start(100);
     isRecording = true;
     btnRecordVideo.innerText = '⏹️ 停止並下載動畫';
-    btnRecordVideo.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+    btnRecordVideo.style.background = 'linear-gradient(135deg, #d97706 0%, #b91c1c 100%)';
 
     if (!state.isPlaying) togglePlay();
 }}
@@ -2043,7 +2043,7 @@ btnViewTimeseries.addEventListener('click', () => setChartView('timeseries'));
 btnToggleAdv.addEventListener('click', () => {{
     const isHidden = advancedPanel.style.display === 'none';
     advancedPanel.style.display = isHidden ? 'block' : 'none';
-    btnToggleAdv.style.background = isHidden ? 'rgba(0, 229, 255, 0.25)' : '';
+    btnToggleAdv.style.background = isHidden ? 'rgba(37, 99, 235, 0.25)' : '';
     btnToggleAdv.innerText = isHidden ? '🔼 收合進階參數' : '⚙️ 進階參數';
 }});
 
@@ -2102,7 +2102,7 @@ fg1.addEventListener('mousemove', e => {{
                 tooltip.style.display = 'block';
                 tooltip.style.left = (e.clientX + 14) + 'px';
                 tooltip.style.top = (e.clientY - 25) + 'px';
-                tooltip.innerHTML = `<b style="color: #00e5ff;">平衡光度 L: ${{closest.l.toFixed(2)}}</b><br>灰雛菊: ${{(closest.ag * 100).toFixed(1)}}%<br>白雛菊: ${{(closest.aw * 100).toFixed(1)}}%<br>黑雛菊: ${{(closest.ab * 100).toFixed(1)}}%<br>裸地: ${{(closest.au * 100).toFixed(1)}}%`;
+                tooltip.innerHTML = `<b style="color: #2563eb;">平衡光度 L: ${{closest.l.toFixed(2)}}</b><br>灰雛菊: ${{(closest.ag * 100).toFixed(1)}}%<br>白雛菊: ${{(closest.aw * 100).toFixed(1)}}%<br>黑雛菊: ${{(closest.ab * 100).toFixed(1)}}%<br>裸地: ${{(closest.au * 100).toFixed(1)}}%`;
                 return;
             }}
         }} else {{
@@ -2145,7 +2145,7 @@ fg2.addEventListener('mousemove', e => {{
                 tooltip.style.left = (e.clientX + 14) + 'px';
                 tooltip.style.top = (e.clientY - 25) + 'px';
                 const diff = closest.Tp - closest.Tnobio;
-                tooltip.innerHTML = `<b style="color: #00e5ff;">平衡光度 L: ${{closest.l.toFixed(2)}}</b><br>調控均溫: <span style="color:#22c55e;">${{closest.Tp.toFixed(2)}}℃</span><br>死星基線: <span style="color:#ef4444;">${{closest.Tnobio.toFixed(1)}}℃</span><br>調節溫差: ${{(diff >= 0 ? '+' : '')}}${{diff.toFixed(2)}}℃`;
+                tooltip.innerHTML = `<b style="color: #2563eb;">平衡光度 L: ${{closest.l.toFixed(2)}}</b><br>調控均溫: <span style="color:#2563eb;">${{closest.Tp.toFixed(2)}}℃</span><br>死星基線: <span style="color:#d97706;">${{closest.Tnobio.toFixed(1)}}℃</span><br>調節溫差: ${{(diff >= 0 ? '+' : '')}}${{diff.toFixed(2)}}℃`;
                 return;
             }}
         }} else {{

@@ -194,8 +194,8 @@ with tab1:
         ))
         fig_3sp.add_trace(go.Scatter(
             x=lats_grey_1d, y=final_g["aw"],
-            mode="lines+markers", marker=dict(size=8, color="#f8fafc"),
-            line=dict(color="#f8fafc", width=3), name="白雛菊 (赤道優勢降溫)"
+            mode="lines+markers", marker=dict(size=8, color="#7c3aed"),
+            line=dict(color="#7c3aed", width=3), name="白雛菊 (赤道優勢降溫)"
         ))
         fig_3sp.add_trace(go.Scatter(
             x=lats_grey_1d, y=final_g["ag"],
@@ -220,15 +220,15 @@ with tab2:
     fig_t_g = go.Figure()
     fig_t_g.add_trace(go.Scatter(
         x=lats_grey_1d, y=final_g["temp"],
-        mode="lines+markers", marker=dict(size=9, color="#22c55e"),
-        line=dict(color="#22c55e", width=3.5), name="三物種雛菊調控溫度"
+        mode="lines+markers", marker=dict(size=9, color="#2563eb"),
+        line=dict(color="#2563eb", width=3.5), name="三物種雛菊調控溫度"
     ))
     fig_t_g.add_trace(go.Scatter(
         x=lats_grey_1d, y=temp_nobio_g,
-        mode="lines+markers", marker=dict(size=8, color="#ef4444"),
-        line=dict(color="#ef4444", width=2.5, dash="dash"), name="無生命行星溫度剖面"
+        mode="lines+markers", marker=dict(size=8, color="#d97706"),
+        line=dict(color="#d97706", width=2.5, dash="dash"), name="無生命行星溫度剖面"
     ))
-    fig_t_g.add_hline(y=22.5, line_dash="dot", line_color="#00e5ff", annotation_text="最適生長溫度 (22.5℃)")
+    fig_t_g.add_hline(y=22.5, line_dash="dot", line_color="#2563eb", annotation_text="最適生長溫度 (22.5℃)")
     fig_t_g.update_layout(get_plotly_layout(
         "各緯度溫度剖面對比 (含灰雛菊生態系 vs 死星基線)",
         "緯度 (度)", "溫度 (℃)", height=500,
@@ -246,7 +246,7 @@ with tab3:
     with s_c1:
         f_s = go.Figure()
         f_s.add_trace(go.Scatter(x=lats_grey_1d, y=step_data["ab"], mode="lines+markers", name="黑雛菊", line=dict(color="#475569")))
-        f_s.add_trace(go.Scatter(x=lats_grey_1d, y=step_data["aw"], mode="lines+markers", name="白雛菊", line=dict(color="#f8fafc")))
+        f_s.add_trace(go.Scatter(x=lats_grey_1d, y=step_data["aw"], mode="lines+markers", name="白雛菊", line=dict(color="#7c3aed")))
         f_s.add_trace(go.Scatter(x=lats_grey_1d, y=step_data["ag"], mode="lines+markers", name="灰雛菊", line=dict(color="#94a3b8", dash="dash")))
         f_s.update_layout(get_plotly_layout(f"步數 {selected_idx} 物種分佈", "緯度 (度)", "覆蓋率", x_range=[-90, 90], y_range=[0.0, 1.0]))
         render_plotly_chart(f_s, key="dw1d_grey_f_s_chart")

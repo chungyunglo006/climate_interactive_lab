@@ -40,18 +40,18 @@ input, select, textarea, .val-input {{
 
 body {{
     background-color: transparent;
-    color: #f8fafc;
+    color: #1e293b;
     overflow-x: hidden;
     padding: 6px 4px 14px 4px;
 }}
 
 .control-panel {{
-    background: linear-gradient(135deg, rgba(21, 28, 44, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
-    border: 1px solid rgba(0, 229, 255, 0.25);
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(37, 99, 235, 0.18);
     border-radius: 14px;
     padding: 18px 20px;
     margin-bottom: 18px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.08);
 }}
 
 .panel-header {{
@@ -60,13 +60,13 @@ body {{
     align-items: center;
     margin-bottom: 16px;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid #e2e8f0;
 }}
 
 .panel-title {{
     font-size: 1.05rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #1e293b;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -87,7 +87,7 @@ body {{
 
 .ctrl-label {{
     font-size: 0.8rem;
-    color: #94a3b8;
+    color: #64748b;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -103,7 +103,7 @@ body {{
 
 input[type="range"] {{
     flex: 1;
-    accent-color: #00e5ff;
+    accent-color: #2563eb;
     cursor: pointer;
     height: 6px;
     background: rgba(255, 255, 255, 0.1);
@@ -114,21 +114,21 @@ input[type="range"] {{
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.88rem;
     font-weight: 600;
-    color: #00e5ff;
+    color: #2563eb;
     width: 85px;
     text-align: right;
-    background: rgba(0, 229, 255, 0.08);
+    background: #eff6ff;
     padding: 4px 8px;
     border-radius: 6px;
-    border: 1px solid rgba(0, 229, 255, 0.3);
+    border: 1px solid rgba(37, 99, 235, 0.25);
     outline: none;
     transition: all 0.2s;
 }}
 
 .val-input:focus {{
-    border-color: #00e5ff;
-    background: rgba(0, 229, 255, 0.18);
-    box-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+    border-color: #2563eb;
+    background: #dbeafe;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
 }}
 
 .action-row {{
@@ -137,12 +137,12 @@ input[type="range"] {{
     gap: 12px;
     margin-top: 16px;
     padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid #e2e8f0;
     align-items: center;
 }}
 
 .btn {{
-    background: linear-gradient(135deg, #00e5ff 0%, #0284c7 100%);
+    background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
     color: #020617;
     border: none;
     padding: 8px 18px;
@@ -158,19 +158,19 @@ input[type="range"] {{
 
 .btn:hover {{
     transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
 }}
 
 .btn-secondary {{
-    background: rgba(255, 255, 255, 0.08);
-    color: #f8fafc;
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
 }}
 
 select, input[type="number"].inline-input {{
-    background: #0f172a;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #f8fafc;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
     padding: 6px 10px;
     border-radius: 6px;
     font-size: 0.85rem;
@@ -178,7 +178,7 @@ select, input[type="number"].inline-input {{
 }}
 
 select:focus, input[type="number"].inline-input:focus {{
-    border-color: #00e5ff;
+    border-color: #2563eb;
 }}
 
 .stats-grid {{
@@ -195,8 +195,8 @@ select:focus, input[type="number"].inline-input:focus {{
 }}
 
 .stat-card {{
-    background: rgba(21, 28, 44, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 14px 16px;
     backdrop-filter: blur(8px);
@@ -204,7 +204,7 @@ select:focus, input[type="number"].inline-input:focus {{
 
 .stat-title {{
     font-size: 0.75rem;
-    color: #94a3b8;
+    color: #64748b;
     font-weight: 600;
     text-transform: uppercase;
 }}
@@ -212,7 +212,7 @@ select:focus, input[type="number"].inline-input:focus {{
 .stat-val {{
     font-size: 1.45rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #1e293b;
     margin-top: 4px;
     font-family: 'JetBrains Mono', monospace;
 }}
@@ -237,7 +237,7 @@ select:focus, input[type="number"].inline-input:focus {{
 
 .chart-card {{
     background: rgba(15, 23, 42, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid #e2e8f0;
     border-radius: 14px;
     padding: 16px;
     position: relative;
@@ -254,7 +254,7 @@ select:focus, input[type="number"].inline-input:focus {{
 .chart-title {{
     font-size: 0.95rem;
     font-weight: 700;
-    color: #f8fafc;
+    color: #1e293b;
 }}
 
 .chart-legend {{
@@ -267,7 +267,7 @@ select:focus, input[type="number"].inline-input:focus {{
     display: flex;
     align-items: center;
     gap: 5px;
-    color: #94a3b8;
+    color: #64748b;
 }}
 
 .legend-color {{
@@ -294,14 +294,14 @@ canvas {{
     position: absolute;
     display: none;
     background: rgba(15, 23, 42, 0.95);
-    border: 1px solid #00e5ff;
+    border: 1px solid #2563eb;
     padding: 8px 12px;
     border-radius: 8px;
     pointer-events: none;
     font-size: 0.78rem;
     font-family: 'JetBrains Mono', monospace;
-    color: #f8fafc;
-    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.25);
+    color: #1e293b;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
     z-index: 100;
 }}
 </style>
@@ -403,8 +403,8 @@ canvas {{
         <input type="number" class="inline-input" id="num_anim_speed" value="0.002" step="0.001" min="0.0005" max="0.05" style="width: 85px;">
     </div>
     <!-- Advanced Experimental Parameters Collapsible Panel -->
-    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: rgba(15, 23, 42, 0.7); border: 1px dashed rgba(0, 229, 255, 0.35); border-radius: 10px;">
-        <div style="font-size: 0.82rem; font-weight: 700; color: #00e5ff; margin-bottom: 12px;">⚙️ 進階實驗變數面板 (長波出射反饋與數值模擬參數微調)</div>
+    <div id="advanced_panel" style="display: none; margin-top: 14px; padding: 14px 18px; background: rgba(15, 23, 42, 0.7); border: 1px dashed rgba(37, 99, 235, 0.35); border-radius: 10px;">
+        <div style="font-size: 0.82rem; font-weight: 700; color: #2563eb; margin-bottom: 12px;">⚙️ 進階實驗變數面板 (長波出射反饋與數值模擬參數微調)</div>
         <div class="ctrl-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
             <div class="ctrl-item">
                 <span class="ctrl-label"><span>長波反饋斜率 B</span><span>W/m²/℃</span></span>
@@ -434,7 +434,7 @@ canvas {{
 <div class="stats-grid">
     <div class="stat-card">
         <div class="stat-title">全球面積加權均溫</div>
-        <div class="stat-val" id="stat_mean_t" style="color: #00e5ff;">-- ℃</div>
+        <div class="stat-val" id="stat_mean_t" style="color: #2563eb;">-- ℃</div>
         <div class="stat-sub" id="stat_climate_state">狀態評估中...</div>
     </div>
     <div class="stat-card">
@@ -459,7 +459,7 @@ canvas {{
         <div class="chart-header">
             <div class="chart-title">🌐 緯度 vs 平衡溫度剖面</div>
             <div class="chart-legend">
-                <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> 平衡溫度 (℃)</div>
+                <div class="legend-item"><div class="legend-color" style="background: #d97706;"></div> 平衡溫度 (℃)</div>
                 <div class="legend-item"><div class="legend-color" style="background: #38bdf8; border-top: 1px dashed;"></div> 結冰臨界 (T_crit)</div>
             </div>
         </div>
@@ -473,7 +473,7 @@ canvas {{
         <div class="chart-header">
             <div class="chart-title">🧊 緯度 vs 階梯反照率分佈 (Albedo Step)</div>
             <div class="chart-legend">
-                <div class="legend-item"><div class="legend-color" style="background: #00e5ff;"></div> 階梯反照率 (Albedo)</div>
+                <div class="legend-item"><div class="legend-color" style="background: #2563eb;"></div> 階梯反照率 (Albedo)</div>
             </div>
         </div>
         <div class="canvas-container" id="container2">
@@ -757,8 +757,8 @@ function renderDynamicTraces() {{
     ctxFg1.clip();
 
     ctxFg1.shadowBlur = 8;
-    ctxFg1.shadowColor = '#ef4444';
-    ctxFg1.strokeStyle = '#ef4444';
+    ctxFg1.shadowColor = '#d97706';
+    ctxFg1.strokeStyle = '#d97706';
     ctxFg1.lineWidth = 3.0;
     ctxFg1.beginPath();
 
@@ -774,7 +774,7 @@ function renderDynamicTraces() {{
     lats.forEach((lat, i) => {{
         const x = getX(lat);
         const y = margin.top + plotH * (1.0 - (tempVals[i] - yMin1) / (yMax1 - yMin1));
-        ctxFg1.fillStyle = '#ef4444';
+        ctxFg1.fillStyle = '#d97706';
         ctxFg1.beginPath();
         ctxFg1.arc(x, y, 4, 0, Math.PI * 2);
         ctxFg1.fill();
@@ -791,8 +791,8 @@ function renderDynamicTraces() {{
     ctxFg2.clip();
 
     ctxFg2.shadowBlur = 8;
-    ctxFg2.shadowColor = '#00e5ff';
-    ctxFg2.strokeStyle = '#00e5ff';
+    ctxFg2.shadowColor = '#2563eb';
+    ctxFg2.strokeStyle = '#2563eb';
     ctxFg2.lineWidth = 2.8;
     ctxFg2.beginPath();
 
@@ -807,7 +807,7 @@ function renderDynamicTraces() {{
     lats.forEach((lat, i) => {{
         const x = getX(lat);
         const y = margin.top + plotH * (1.0 - albedoVals[i]);
-        ctxFg2.fillStyle = '#00e5ff';
+        ctxFg2.fillStyle = '#2563eb';
         ctxFg2.fillRect(x - 3.5, y - 3.5, 7, 7);
     }});
     ctxFg2.restore();
@@ -823,7 +823,7 @@ function renderDynamicTraces() {{
         statMeanT.style.color = '#38bdf8';
     }} else if (d.iceEdge < 90) {{
         statClimateState.innerText = '🌿 現代極區冰蓋態 (Seasonal Polar Cap)';
-        statMeanT.style.color = '#00e5ff';
+        statMeanT.style.color = '#2563eb';
     }} else {{
         statClimateState.innerText = '☀️ 無冰超溫暖水世界 (Ice-Free Waterworld)';
         statMeanT.style.color = '#fbbf24';
@@ -892,11 +892,11 @@ function togglePlay() {{
     state.isPlaying = !state.isPlaying;
     if (state.isPlaying) {{
         btnTogglePlay.innerText = '⏸️ 暫停動態演變';
-        btnTogglePlay.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+        btnTogglePlay.style.background = 'linear-gradient(135deg, #d97706 0%, #b91c1c 100%)';
         animFrameId = requestAnimationFrame(animationStep);
     }} else {{
         btnTogglePlay.innerText = '▶️ 開始動態演變';
-        btnTogglePlay.style.background = 'linear-gradient(135deg, #00e5ff 0%, #0284c7 100%)';
+        btnTogglePlay.style.background = 'linear-gradient(135deg, #2563eb 0%, #0284c7 100%)';
         if (animFrameId) cancelAnimationFrame(animFrameId);
     }}
 }}
@@ -995,7 +995,7 @@ function exportSnapshotPng() {{
     ctx.fillRect(0, 0, totalW, totalH);
 
     ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = '#00e5ff';
+    ctx.fillStyle = '#2563eb';
     ctx.fillText('1D 緯度能量平衡模型 (1D EBM) 空間剖面實測', pad, pad + 18);
 
     ctx.font = '12px "JetBrains Mono", monospace';
@@ -1036,7 +1036,7 @@ function updateRecordFrame() {{
     recordCtx.fillStyle = '#0b1120';
     recordCtx.fillRect(0, 0, 1200, 680);
 
-    recordCtx.fillStyle = '#00e5ff';
+    recordCtx.fillStyle = '#2563eb';
     recordCtx.font = 'bold 20px "Plus Jakarta Sans", sans-serif';
     recordCtx.fillText('1D Latitude Energy Balance Model Simulation Lab', 25, 35);
     recordCtx.fillStyle = '#94a3b8';
@@ -1101,7 +1101,7 @@ function startRecording() {{
     mediaRecorder.start(100);
     isRecording = true;
     btnRecordVideo.innerText = '⏹️ 停止並下載動畫';
-    btnRecordVideo.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+    btnRecordVideo.style.background = 'linear-gradient(135deg, #d97706 0%, #b91c1c 100%)';
 
     if (!state.isPlaying) togglePlay();
 }}
@@ -1118,7 +1118,7 @@ function stopRecording() {{
 btnToggleAdv.addEventListener('click', () => {{
     const isHidden = advancedPanel.style.display === 'none';
     advancedPanel.style.display = isHidden ? 'block' : 'none';
-    btnToggleAdv.style.background = isHidden ? 'rgba(0, 229, 255, 0.25)' : '';
+    btnToggleAdv.style.background = isHidden ? 'rgba(37, 99, 235, 0.25)' : '';
     btnToggleAdv.innerText = isHidden ? '🔼 收合進階參數' : '⚙️ 進階參數';
 }});
 
