@@ -17,10 +17,6 @@ pages = {
         st.Page("pages/1_🌍_0D_能量平衡模型.py", title="0D 能量平衡模型", icon="🌍", url_path="1_🌍_0D_能量平衡模型"),
         st.Page("pages/3_🌼_0D_經典雛菊世界.py", title="0D 經典雛菊世界", icon="🌼", url_path="3_🌼_0D_經典雛菊世界"),
         st.Page("pages/4_⚪_0D_灰雛菊世界.py", title="0D 灰雛菊世界", icon="⚪", url_path="4_⚪_0D_灰雛菊世界"),
-        st.Page("pages/9_🌼_0D_雙雛菊初始條件動態比較.py", title="0D 初始條件比較", icon="🌱", url_path="9_🌼_0D_雙雛菊初始條件動態比較"),
-    ],
-    "工具與判讀": [
-        st.Page("pages/10_🔍_雛菊模型三站比較.py", title="雛菊模型三站比較", icon="🔍", url_path="10_🔍_雛菊模型三站比較"),
     ],
 }
 

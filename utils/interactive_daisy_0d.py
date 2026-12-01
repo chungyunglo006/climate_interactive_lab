@@ -12,9 +12,10 @@ from utils.media_export import inject_media_export_controls
 def get_interactive_daisy0d_html(
     s0=917.0, l_val=1.0, alpha_w=0.75, alpha_b=0.25, alpha_u=0.5,
     q_val=20.0, gamma_val=0.3, aw_init=0.01, ab_init=0.01, dt=0.1, itera=150,
-    physics_mode="lovelock", epsilon=0.62, growth_function="quadratic"
+    physics_mode="lovelock", epsilon=0.62, growth_function="quadratic",
+    single_point_only=False
 ):
-    """Generates self-contained hardware-accelerated interactive canvas HTML for 0D Daisyworld."""
+    """Generates an interactive Daisyworld canvas, optionally limited to a single luminosity point."""
     if growth_function not in ("quadratic", "hat"):
         raise ValueError("growth_function must be 'quadratic' or 'hat'")
 
@@ -30,6 +31,48 @@ def get_interactive_daisy0d_html(
     else:
         badge_text = "🌍 Stull (2000)：S₀=1368 W/m² + 單層溫室效應 (T_s⁴ = 2T_e⁴) + 水平傳輸 Tr=0.6。"
         badge_border = "#2563eb"
+    compact_styles = ""
+    if single_point_only:
+        compact_styles = """
+.single-point .control-panel .panel-header > div,
+.single-point .control-panel .ctrl-grid .ctrl-item:not(:first-child),
+.single-point .control-panel .action-row,
+.single-point #advanced_panel,
+.single-point .planet-dashboard-grid > .dash-box:nth-child(3),
+.single-point .chart-view-switch-bar,
+.single-point .charts-grid,
+.single-point #tooltip {
+    display: none !important;
+}
+.single-point .control-panel {
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+.single-point .panel-header {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+}
+.single-point .ctrl-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+.single-point .planet-dashboard-grid {
+    grid-template-columns: minmax(200px, 1fr) minmax(150px, 0.8fr);
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+.single-point .planet-dashboard-grid > .dash-box {
+    min-width: 0;
+}
+@media (max-width: 520px) {
+    .single-point .planet-dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 8px;
+    }
+}
+"""
     html_code = f"""
 <!DOCTYPE html>
 <html lang="zh-TW">
@@ -156,7 +199,7 @@ input[type="number"].val-input:focus {{
 
 .btn {{
     background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
-    color: #04101e;
+    color: #ffffff;
     font-weight: 700;
     border: none;
     border-radius: 8px;
@@ -175,7 +218,7 @@ input[type="number"].val-input:focus {{
 
 .btn-secondary {{
     background: #f1f5f9;
-    color: #e2e8f0;
+    color: #334155;
     border: 1px solid #cbd5e1;
 }}
 
@@ -447,9 +490,10 @@ canvas {{
     box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
     z-index: 100;
 }}
+{compact_styles}
 </style>
 </head>
-<body>
+<body class="{'single-point' if single_point_only else ''}">
 
 <div class="control-panel">
     <div class="panel-header">
@@ -727,6 +771,7 @@ canvas {{
 
 <script>
 const SIGMA = 5.670374e-8;
+const singlePointOnly = {'true' if single_point_only else 'false'};
 let state = {{
     s0: {s0},
     l_val: {l_val},
@@ -967,7 +1012,7 @@ function runSimulation() {{
 
     drawPlanetDisk();
     drawThermometer();
-    autoRecordEquilibrium();
+    if (!singlePointOnly) autoRecordEquilibrium();
 }}
 
 // Draw Wisconsin AOS Feature 1: Planetary Live Disk
@@ -1957,4 +2002,6 @@ setTimeout(resizeCanvases, 50);
 </body>
 </html>
 """
+    if single_point_only:
+        return html_code
     return inject_media_export_controls(html_code)

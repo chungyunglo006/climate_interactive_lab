@@ -12,14 +12,11 @@
 2. **多個獨立可調整的互動實驗網站 (`pages/`)**：
    - 每個實驗均可作為**獨立網站**啟動，亦可透過統一導覽門戶 (`app.py`) 自由切換。
    - 提供 0D 實驗的即時參數調整、時間序列動態演化與光度掃描分析。
-3. **0D 雙雛菊初始條件動態比較 (`pages/9`)**：
-   - 沿用經典雛菊世界互動畫布，可調整模型參數與動畫演變變數，切換固定初值或前次平衡覆蓋率延續策略。
+3. **經典雛菊世界互動分析 (`pages/3`)**：
+   - 提供單點互動畫布、延續前一光度覆蓋率的迭代掃描、數學公式說明與溫度生長函數圖頁籤。
 4. **維度頁面暫時停用**：
    - 1D/2D 頁面與專用動畫匯出頁面原始碼保留，但目前不顯示於網站導覽。
-5. **雛菊模型三站比較與判讀 (`pages/10`)**：
-   - 對照 Ginger Booth、Wisconsin Stull 範例與本地 0D Daisyworld 的方程、物理假設及數值更新。
-   - 互動重播公開 JavaScript 的實際行為，並檢查族群下限與覆蓋率限制。
-6. **現代化工程環境**：
+5. **現代化工程環境**：
    - 使用高效 Python 套件管理器 **`uv`**（Python 3.11 環境）與 **Git** 版本控制。
 
 ---
@@ -35,7 +32,7 @@ climate_interactive_lab/
 ├── main.py                       # CLI 啟動中樞 (支援獨立啟動各實驗或全站)
 ├── test_models.py                # 物理模型單元驗證測試
 ├── utils/
-│   └── ui.py                     # 現代化 Dark Theme、CSS 樣式與統一 Plotly 佈局
+│   └── ui.py                     # 淺色主題、CSS 樣式與統一 Plotly 佈局
 ├── models/                       # 核心科學計算模組
 │   ├── __init__.py
 │   ├── ebm_0d.py                 # 零維 EBM、三平衡態求根、S-curve 分歧圖、崩潰模擬
@@ -44,8 +41,6 @@ climate_interactive_lab/
     ├── 1_🌍_0D_能量平衡模型.py
     ├── 3_🌼_0D_經典雛菊世界.py
     ├── 4_⚪_0D_灰雛菊世界.py
-    ├── 9_🌼_0D_雙雛菊初始條件動態比較.py
-    └── 10_🔍_雛菊模型三站比較.py
     # 1D/2D 頁面與動畫匯出頁面原始碼保留，暫不啟用
 ```
 
@@ -78,8 +73,6 @@ uv run streamlit run app.py
 | **1** | 0D 能量平衡模型 (EBM) | `uv run python main.py --page 1` |
 | **3** | 0D 經典雙物種雛菊世界 (Daisyworld) | `uv run python main.py --page 3` |
 | **4** | 0D 灰雛菊世界 (Grey Daisyworld) | `uv run python main.py --page 4` |
-| **9** | 0D 雙雛菊初始條件動態比較 | `uv run python main.py --page 9` |
-| **10** | 雛菊模型三站比較與判讀 | `uv run python main.py --page 10` |
 
 ### 3. 執行數值物理驗證測試
 
